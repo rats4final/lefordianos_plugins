@@ -17,6 +17,11 @@ Funciona en servidores **Windows y Linux**: el paquete trae las dos versiones de
 
 ## 1. Armar el paquete
 
+**Atajo: descargarlo ya armado.** Cada versión tiene un zip con el paquete ya armado en
+[Releases](https://github.com/rats4final/lefordianos_plugins/releases/latest) (`lefordianos-lite-<versión>.zip`). Descomprímelo y ve al paso 2; donde esta guía dice
+`build/lite/left4dead2/`, usa la carpeta `left4dead2/` del zip. Python y git solo hacen falta para
+armarlo tú mismo, que es lo que hace el resto de este paso.
+
 Desde la carpeta de este repo:
 
 ```bash
@@ -26,7 +31,7 @@ python3 tools/get_extensions.py  # la primera vez: descarga las extensiones que 
 python3 tools/build_lite.py      # arma el paquete
 ```
 
-El resultado queda en `build/lite/left4dead2/` (unos 22 MB, 179 plugins), más `build/lite/CONTENTS.txt`
+El resultado queda en `build/lite/left4dead2/` (unos 22 MB, 186 plugins), más `build/lite/CONTENTS.txt`
 con la lista de plugins. Si falta algo, o algo existe solo para una plataforma, el armado termina con
 avisos.
 
@@ -74,6 +79,13 @@ y en la consola del servidor:
   funcionando.
 - `sm plugins list`: busca plugins marcados como fallidos.
 - Los errores quedan en `addons/sourcemod/logs/errors_<fecha>.log`.
+
+Si tienes este repo al lado del servidor, dos herramientas hacen esa revisión por ti:
+`python3 tools/smoke_test.py <carpeta del servidor>` arranca el servidor medio minuto en un puerto libre
+y lista cada plugin o extensión que no cargó (apaga el servidor antes); y después de una noche de juego,
+`python3 tools/log_report.py <carpeta del servidor>` resume el log de errores: una línea por problema,
+cuáles son nuevos, y qué se registró justo antes de un crash.
+
 - Si los jugadores no pueden entrar ("No Steam logon", "bogus payload data", "la sesión ya no está
   disponible"): ver [docs/CONNECTION.es.md](../../docs/CONNECTION.es.md).
 

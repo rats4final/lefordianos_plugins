@@ -68,7 +68,15 @@ python3 tools/extract_vscript.py <carpeta del juego> <script>   # muestra un VSc
 python3 -m unittest discover -s tools/tests   # tests de las herramientas de empaquetado y de Stripper
 python3 tools/check_docs.py       # los docs y las frases en inglés y español van a la par
 python3 tools/upstream_diff.py    # ¿cambió un original del que llevamos una copia parcheada? (tools/patched.txt)
+
+# El servidor
+python3 tools/smoke_test.py       # antes de una noche: arranca el servidor un momento y revisa que todo cargó
+python3 tools/log_report.py       # después de una noche: el log de errores en pocas líneas (qué es nuevo, qué hubo antes de un crash)
+python3 tools/make_release.py <versión>   # hace el zip del paquete armado (GitHub lo hace por cada etiqueta de versión)
 ```
+
+**¿Solo quieres instalarlo?** Descarga el zip ya armado desde
+[Releases](https://github.com/rats4final/lefordianos_plugins/releases/latest) y sigue la guía de instalación.
 
 GitHub corre los tests, la revisión de docs y las dos compilaciones en cada push, en Linux y Windows
 (`.github/workflows/build.yml`), así un cambio que deja de compilar se ve antes de la noche de juego.

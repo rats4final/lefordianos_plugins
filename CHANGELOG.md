@@ -2,7 +2,7 @@
 
 # Changelog
 
-What was built, by date. Nothing here has been tested on a real server yet. Details and reasons are
+What was built, by date. Details and reasons are
 in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](docs/BENEFITS.md).
 
 ## 2026-12-05
@@ -13,6 +13,17 @@ in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](d
   phrases. Harry's changes are to plugins we don't use.
 - **SourceMod compiler** moved to 1.12.0-git7264, so every plugin we compile was rebuilt. Actions stays on
   3.9.2 (4.x removed functions our plugins need).
+- **Taaannnk!!** (mutation19) was played with friends: works well, no issues.
+- **The server looks after itself** (in the server repo): if it crashes it starts again by itself after
+  10 seconds (press Q in that time to keep it stopped), and `console.log` is put aside once it passes
+  50 MB, keeping the 5 newest old ones, instead of growing forever.
+- **Before a night: `tools/smoke_test.py`.** Starts the server for half a minute on a spare port and
+  lists every plugin or extension that did not load, so a broken update shows up before friends join.
+- **After a night: `tools/log_report.py`.** Turns thousands of error-log lines into one line per problem:
+  which plugin, where, how often, on which maps, whether it is new, and what was logged right before the
+  server died. On the 2026-11-13 log it points straight at the vomit fix that was crashing us.
+- **Ready-made download:** every version now has a zip of the built package on the repo's Releases page,
+  so installing no longer needs Python, git or the reference repos.
 - **Housekeeping** (nothing changes in game):
   - **Build check on GitHub**: every push runs the tools' tests, the English/Spanish check, and builds
     our plugins and the whole lite package on Linux and Windows, so a broken build shows up at once.

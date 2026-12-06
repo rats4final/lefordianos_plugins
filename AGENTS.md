@@ -49,6 +49,11 @@ python3 tools/sync_server.py      # copy build/lite into the server repo ../l4d2
 python3 -m unittest discover -s tools/tests   # tests for build_lite.py and make_stripper.py
 python3 tools/check_docs.py       # every doc has a Spanish twin with the same headings; every phrase has an es copy
 python3 tools/upstream_diff.py    # did upstream change a plugin we carry a patched copy of? (--ours/--theirs/--ported <name>)
+
+# The server (found by itself: $LEF_SERVER, ../l4d2-server, the owner's F: clone; or pass a path)
+python3 tools/smoke_test.py       # before a night: starts srcds ~25 s on port 27099, lists plugins/extensions that didn't load (server must be stopped)
+python3 tools/log_report.py       # after a night: errors_*.log grouped per problem, NEW ones, what came before the server died (--nights N, --date, --all)
+python3 tools/make_release.py <version>   # zip of build/lite; .github/workflows/release.yml runs it for every v* tag and publishes a GitHub release
 ```
 
 After moving a pin in `refs.txt`: run `upstream_diff.py` (port what changed, then `--ported`),
@@ -114,6 +119,13 @@ After moving a pin in `refs.txt`: run `upstream_diff.py` (port what changed, the
 - Harry Potter's repos (L4D1_2-Plugins, Sourcemod-Plugins) stopped shipping compiled `.smx` (2026-10-26):
   manifest lines for them are `sp`, and `build_lite.py` compiles them against his shared
   `scripting_1.12/include/` (newer actions.inc, sceneprocessor, localizer...).
+- **An empty L4D2 server doesn't tick**: no timers, no `OnConfigsExecuted`, no `RequestFrame` until a player
+  connects (`sv_hibernate_when_empty 0` and SourceTV don't help). Only load-time forwards run
+  (`OnPluginStart`, `OnAllPluginsLoaded`, `OnMapStart`). That's why `smoke_test.py` stops the server from
+  outside, and why it can't see errors that need players.
+- From WSL, killing a `.exe` you started doesn't stop the Windows program: use `taskkill.exe /PID`.
+- GitHub Actions on Windows: a `run:` step with several commands only fails if the **last** one fails
+  (PowerShell). One command per step.
 - The Valve wiki and AlliedModders block scripted fetches (bot checks); the Internet Archive copy of
   the wiki's L4D2 cvar list works (`web.archive.org/web/2025/<url>`).
 
@@ -172,4 +184,6 @@ stagger" report, Crash Course c9m2 transition, Big Wat Night, the "bogus payload
 **Parked:** tickrate, 9+ players, demo auto-recording, the Vanilla+ confogl mode, stats-based balance
 levels, Family Sharing detection, Ready-Up on demand, the gameplay modes in IDEAS.
 
-**Next step:** the owner keeps playing and reports the error log and what felt wrong.
+**The owner's routine:** before a night, `smoke_test.py`; after it, `log_report.py` (exit code 1 = something
+new) plus what felt wrong. The server restarts itself after a crash and rotates `console.log`
+(`start-server.bat` in l4d2-server). Releases: tag `vYYYY.MM.DD` and push it; GitHub builds the zip.

@@ -2,7 +2,7 @@
 
 # Registro de cambios
 
-Lo que se hizo, por fecha. Nada de esto se probó todavía en un servidor real. Los detalles y razones
+Lo que se hizo, por fecha. Los detalles y razones
 están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores está en
 [docs/BENEFITS.es.md](docs/BENEFITS.es.md).
 
@@ -14,6 +14,19 @@ están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores es
   suman frases en turco, ucraniano e italiano. Los cambios de Harry son en plugins que no usamos.
 - **Compilador de SourceMod** pasado a 1.12.0-git7264, así que se recompilaron todos los plugins que
   compilamos. Actions sigue en 3.9.2 (la 4.x quitó funciones que necesitan nuestros plugins).
+- **Taaannnk!!** (mutation19) se jugó con amigos: anda bien, sin problemas.
+- **El servidor se cuida solo** (en el repo del servidor): si crashea vuelve a arrancar solo a los
+  10 segundos (aprieta Q en ese tiempo para dejarlo apagado), y `console.log` se aparta cuando pasa de
+  50 MB, dejando los 5 viejos más nuevos, en vez de crecer para siempre.
+- **Antes de una noche: `tools/smoke_test.py`.** Arranca el servidor medio minuto en un puerto libre y
+  lista cada plugin o extensión que no cargó, así una actualización rota se ve antes de que entren los
+  amigos.
+- **Después de una noche: `tools/log_report.py`.** Convierte miles de líneas del log de errores en una
+  línea por problema: qué plugin, dónde, cuántas veces, en qué mapas, si es nuevo, y qué se registró
+  justo antes de que el servidor muriera. En el log del 2026-11-13 señala directo al arreglo de vómito
+  que nos crasheaba.
+- **Descarga lista:** cada versión ahora tiene un zip del paquete armado en la página de Releases del
+  repo, así instalar ya no necesita Python, git ni los repos de referencia.
 - **Orden de la casa** (no cambia nada en el juego):
   - **Revisión automática en GitHub**: cada push corre los tests de las herramientas, la revisión
     inglés/español, y compila nuestros plugins y todo el paquete lite en Linux y Windows, así una

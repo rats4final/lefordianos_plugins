@@ -417,8 +417,10 @@ competitivas más pesadas.
 
 ### Ideas para el servidor (2026-11-11)
 
-- **Rotar `console.log` solo**: `start-server.bat` lo renombra cuando pasa de ~50 MB y borra los viejos.
-- **Reiniciar el servidor solo si se cae**: un bucle en `start-server.bat` en vez de "presione una tecla".
+- **Rotar `console.log` solo** y **reiniciar el servidor solo si se cae**: hecho el 2026-12-05
+  (`start-server.bat` + `rotate-log.ps1` en el repo del servidor). Todavía sin cubrir: un servidor que
+  se congela sin cerrarse (un vigilante tendría que preguntarle algo cada minuto y matarlo cuando deje
+  de responder).
 - **Un nombre fijo en vez de la IP** (DNS dinámico gratis, p. ej. DuckDNS): si la IP pública cambia, el MOTD
   y el `connect` de los amigos siguen funcionando.
 - **Top 10 de `!rank` en el MOTD**: `lef_ranks` escribe una página HTML en `web/public/` al terminar cada
@@ -492,6 +494,8 @@ Qué significa para nosotros:
 
 ## Hecho
 
+- **Herramientas para cuidar el servidor** (2026-12-05): `tools/smoke_test.py` (¿carga todo? se corre antes de una noche), `tools/log_report.py` (el log de errores en pocas líneas, se corre después de una noche), reinicio tras un crash y rotación de `console.log` en el repo del servidor, un zip ya armado del paquete en GitHub Releases, y una revisión de compilación en cada push.
+- **Taaannnk!!** (mutation19) jugado con amigos, anda, sin problemas (2026-12-05).
 - **Repos de referencia actualizados otra vez** (2026-11-11): arreglo del charger 1.11 de ZoneMod (un superviviente estampado por un charger no puede disparar ni empujar en el instante antes de los golpes en el suelo), el arreglo de Ellis/hunter cubre cuando un jugador toma un bot, bloqueo de objetos en c10m2, menos errores por comandos desde la consola (`pause` 6.9.2 y `l4d_tank_control_eq` 0.0.30 portados a nuestras copias, `bequiet`, `l4d2lib`, `ratemonitor` deja a los espectadores ver los rates). Sin probar con jugadores.
 - **Repos de referencia actualizados** (2026-11-08): todas las versiones fijadas pasaron a su último commit. Los 21 plugins de Harry Potter ahora se compilan desde el código (borró sus compilados; `build_lite.py` usa su `scripting_1.12/include/` común). ZoneMod 2.9.2: `l4d2_vomit_collision_fix` reemplaza a `l4d_vomit_trace_patch`, `fix_pill_pass` a `pill_passer`, nuevos `l4d2_fix_ladder_collision`, `l4d2_fullupdate_fix`, `l4d2_voice_mechanics_fix`, arreglos nuevos de mapas de Stripper; `pause` 6.9.1 pasado a nuestra copia. Ningún cvar que usamos cambió de nombre. Sin probar con jugadores.
 - **lef_tanktime** + **lef_mode_plugins** (2026-11-08): Tank!Time! para mutation19, portado con Left4DHooks; sus cambios de Stripper los combina `make_stripper.py`, sus VScripts rehechos sobre los scripts actuales de Valve; los plugins de tank/jefes de versus apagados en ese modo. Sin probar con jugadores.

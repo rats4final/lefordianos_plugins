@@ -68,7 +68,15 @@ python3 tools/extract_vscript.py <game dir> <script>   # print one of Valve's VS
 python3 -m unittest discover -s tools/tests   # tests for the packaging and Stripper tools
 python3 tools/check_docs.py       # English and Spanish docs and phrases are in step
 python3 tools/upstream_diff.py    # did an original change that we carry a patched copy of? (tools/patched.txt)
+
+# The server
+python3 tools/smoke_test.py       # before a night: start the server briefly, check every plugin and extension loaded
+python3 tools/log_report.py       # after a night: the error log in a few lines (what is new, what came before a crash)
+python3 tools/make_release.py <version>   # zip the built package (GitHub does this for every version tag)
 ```
+
+**Just want to install it?** Download the ready-made zip from
+[Releases](https://github.com/rats4final/lefordianos_plugins/releases/latest) and follow the install guide.
 
 GitHub runs the tests, the docs check and both builds on every push, on Linux and Windows
 (`.github/workflows/build.yml`), so a change that stops compiling shows up before game night.

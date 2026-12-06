@@ -17,6 +17,11 @@ Works on **Windows and Linux** servers: the package has both builds of every ext
 
 ## 1. Build the package
 
+**Shortcut: download it ready-made.** Every version has a zip with the package already built at
+[Releases](https://github.com/rats4final/lefordianos_plugins/releases/latest) (`lefordianos-lite-<version>.zip`). Unzip it and go to step 2; where this guide says
+`build/lite/left4dead2/`, use the zip's `left4dead2/` folder. Python and git are only needed to build
+it yourself, which is what the rest of this step does.
+
 From this repo's folder:
 
 ```bash
@@ -26,7 +31,7 @@ python3 tools/get_extensions.py  # first time: downloads extensions we ship (RES
 python3 tools/build_lite.py      # builds the package
 ```
 
-The result is `build/lite/left4dead2/` (about 22 MB, 179 plugins), plus `build/lite/CONTENTS.txt`
+The result is `build/lite/left4dead2/` (about 22 MB, 186 plugins), plus `build/lite/CONTENTS.txt`
 with the plugin list. The build stops with warnings if anything is missing or only exists for one
 platform.
 
@@ -73,6 +78,13 @@ server console:
 - `sm exts list`: shows **Actions**, **BuiltinVotes**, **CollisionHook**, **REST in Pawn**, **Source Scramble**, all running.
 - `sm plugins list`: look for plugins marked as failed.
 - Errors are logged in `addons/sourcemod/logs/errors_<date>.log`.
+
+If you have this repo next to the server, two tools do that checking for you:
+`python3 tools/smoke_test.py <server folder>` starts the server for half a minute on a spare port and
+lists every plugin or extension that did not load (stop the server first); and after a night of play,
+`python3 tools/log_report.py <server folder>` sums up the error log: one line per problem, which ones
+are new, and what was logged right before a crash.
+
 - Players can't join ("No Steam logon", "bogus payload data", "session no longer available"):
   see [docs/CONNECTION.md](../../docs/CONNECTION.md).
 

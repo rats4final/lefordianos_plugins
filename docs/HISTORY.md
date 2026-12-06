@@ -146,3 +146,8 @@ tank_witch_spawn_notify and votemode (LANG_SERVER errors, same cause as cannounc
 **2026-12-05:** the owner reports Taaannnk!! (mutation19, `lef_tanktime` + `lef_mode_plugins`) was played with
 friends: works well, no issues. Same day: housekeeping (build check on GitHub, tool tests, `upstream_diff.py`,
 `check_docs.py`, GPL-3.0 license, `lef_teams_panel` split into files, this file split out of AGENTS.md).
+Later the same day: `log_report.py` (run on the real logs: 2026-11-13 shows the vomit fix errors right before
+both server deaths), `smoke_test.py` (first try waited for `OnConfigsExecuted` + a timer and never got a report:
+an empty L4D2 server doesn't tick; now the helper reports from `OnAllPluginsLoaded`/`OnMapStart` and the tool
+stops the server; first real run: 205 plugins running, clean), crash restart + log rotation in l4d2-server, and
+GitHub releases with the built zip. The build check's first run found a real Windows bug in `get_sourcemod.py`.
