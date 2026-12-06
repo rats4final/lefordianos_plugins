@@ -1,0 +1,83 @@
+# Checks every push: do the tools' tests pass, are English and Spanish in step, does every plugin
+# compile, and does the whole lite package build without warnings, on Linux and on Windows.
+# Comprueba cada push: tests de las herramientas, ingles y espanol a la par, que todo compile y
+# que el paquete lite se arme sin avisos, en Linux y en Windows.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      # The reference repos normally live next to this repo; here they go in their own folder.
+      REFS: ${{ github.workspace }}/refs
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lefordianos_plugins
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests for the build tools
+        working-directory: lefordianos_plugins
+        run: python -m unittest discover -s tools/tests
+
+      - name: English and Spanish in step
+        working-directory: lefordianos_plugins
+        run: python tools/check_docs.py
+
+      - name: Reference repos (cached until a pin or the manifest changes)
+        uses: actions/cache@v4
+        with:
+          path: refs
+          key: refs-${{ runner.os }}-${{ hashFiles('lefordianos_plugins/tools/refs.txt', 'lefordianos_plugins/configs/lite/manifest.txt') }}
+
+      - name: Fetch reference repos, compiler and extensions
+        working-directory: lefordianos_plugins
+        run: |
+          python tools/fetch_refs.py --build --shallow
+          python tools/get_sourcemod.py
+          python tools/get_extensions.py
+
+      - name: Compile our plugins
+        working-directory: lefordianos_plugins
+        run: python tools/build.py
+
+      - name: Build the lite package (fails on any warning)
+        working-directory: lefordianos_plugins
+        run: python tools/build_lite.py
+
+      # Linux only: Windows checks files out with other line endings, which would look like changes.
+      - name: Stripper files are up to date
+        if: runner.os == 'Linux'
+        working-directory: lefordianos_plugins
+        run: |
+          python tools/make_stripper.py
+          git diff --exit-code -- configs/lite/left4dead2/cfg/stripper
+
+      - name: Keep the package list
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contents-${{ runner.os }}
+          path: lefordianos_plugins/build/lite/CONTENTS.txt
+          if-no-files-found: ignore
