@@ -13,6 +13,21 @@ in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](d
   phrases. Harry's changes are to plugins we don't use.
 - **SourceMod compiler** moved to 1.12.0-git7264, so every plugin we compile was rebuilt. Actions stays on
   3.9.2 (4.x removed functions our plugins need).
+- **Housekeeping** (nothing changes in game):
+  - **Build check on GitHub**: every push runs the tools' tests, the English/Spanish check, and builds
+    our plugins and the whole lite package on Linux and Windows, so a broken build shows up at once.
+  - **Tests for the tools** (`tools/tests/`): the packager and the Stripper generator both had silent
+    bugs before (missed gamedata files, entries that changed mode); now those cases are tested.
+  - **`tools/upstream_diff.py`**: tells us when an original changed that we keep a patched copy of
+    (`pause`, `l4d2_playstats`...), and shows what to bring over. The six copies are up to date.
+  - **`tools/check_docs.py`**: every doc has its Spanish twin with the same sections, every phrase has
+    its Spanish copy. It found two phrases missing in the teams panel's Spanish file ("BOT" and the
+    empty-team dash), now added.
+  - **License**: GPL-3.0, the license of SourceMod plugins.
+  - **`lef_teams_panel`** source split into one file per job (panel, `!swapwith`, balance, admin
+    menu...). Same code, easier to change. Compiles; not yet run on the server in this form.
+  - **Docs**: AGENTS.md is a third shorter (its dated notes moved to `docs/HISTORY.md`), IDEAS lost its
+    repeated sections, and `lef_comeback_bonus` now says clearly that it is parked.
 
 ## 2026-11-16
 

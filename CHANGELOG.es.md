@@ -14,6 +14,24 @@ están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores es
   suman frases en turco, ucraniano e italiano. Los cambios de Harry son en plugins que no usamos.
 - **Compilador de SourceMod** pasado a 1.12.0-git7264, así que se recompilaron todos los plugins que
   compilamos. Actions sigue en 3.9.2 (la 4.x quitó funciones que necesitan nuestros plugins).
+- **Orden de la casa** (no cambia nada en el juego):
+  - **Revisión automática en GitHub**: cada push corre los tests de las herramientas, la revisión
+    inglés/español, y compila nuestros plugins y todo el paquete lite en Linux y Windows, así una
+    compilación rota se ve enseguida.
+  - **Tests de las herramientas** (`tools/tests/`): el empaquetador y el generador de Stripper ya tuvieron
+    bugs silenciosos (archivos de gamedata que faltaban, entradas que cambiaban de modo); ahora esos casos
+    están probados.
+  - **`tools/upstream_diff.py`**: avisa cuando cambió un original del que guardamos una copia parcheada
+    (`pause`, `l4d2_playstats`...), y muestra qué hay que traer. Las seis copias están al día.
+  - **`tools/check_docs.py`**: cada doc tiene su gemelo en español con las mismas secciones, cada frase
+    tiene su copia en español. Encontró dos frases que faltaban en el archivo en español del panel de
+    equipos ("BOT" y el guion de equipo vacío), ya agregadas.
+  - **Licencia**: GPL-3.0, la licencia de los plugins de SourceMod.
+  - **`lef_teams_panel`**: el código se dividió en un archivo por tarea (panel, `!swapwith`, balance,
+    menú de admin...). El mismo código, más fácil de cambiar. Compila; todavía no corrió en el servidor
+    en esta forma.
+  - **Docs**: AGENTS.md es un tercio más corto (sus notas con fecha pasaron a `docs/HISTORY.md`), IDEAS
+    perdió sus secciones repetidas, y `lef_comeback_bonus` ahora dice claro que está en pausa.
 
 ## 2026-11-16
 

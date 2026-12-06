@@ -28,7 +28,7 @@ Cada documento tiene su versión en español al lado (`*.es.md`); el selector de
 | [`lef_teams_panel`](plugins/lef_teams_panel/README.es.md) | Panel `!teams`, pedidos de cambio `!swapwith` y un menú de admin "Gestión de equipos". |
 | [`lef_boss_spawns`](plugins/lef_boss_spawns/README.es.md) | Probabilidad de tank/witch por mapa, mismo lugar de aparición para ambos equipos, % anunciado. |
 | [`lef_score_info`](plugins/lef_score_info/README.es.md) | Explica los puntajes de versus: cuánto vale el mapa, la diferencia, qué hace falta para remontar, mapas ganados. No cambia puntos. |
-| [`lef_comeback_bonus`](plugins/lef_comeback_bonus/README.es.md) | El equipo que va perdiendo gana un bono limitado sobre la distancia que recorre. |
+| [`lef_comeback_bonus`](plugins/lef_comeback_bonus/README.es.md) | El equipo que va perdiendo gana un bono limitado sobre la distancia que recorre. En pausa: no va en el paquete lite. |
 | [`lef_admin_restore`](plugins/lef_admin_restore/README.es.md) | `!heal`, y `!restore` para deshacer lo que los compañeros le hicieron a un superviviente (vida, derribos, muertes, objetos). |
 | [`lef_saferoom_doors`](plugins/lef_saferoom_doors/README.es.md) | Anuncia quién abrió la puerta del refugio inicial y quién cerró la final con compañeros afuera. |
 | [`lef_t1_mode`](plugins/lef_t1_mode/README.es.md) | Modo solo armas T1 que se prende y apaga (cvar, admin o votación `!t1`), configurable. |
@@ -63,7 +63,15 @@ python3 tools/build_lite.py       # arma el paquete completo de la config lite e
 python3 tools/make_stripper.py    # regenera los archivos de Stripper lite desde los de ZoneMod
 python3 tools/sync_server.py      # copia el paquete lite al repo del servidor (../l4d2-server)
 python3 tools/extract_vscript.py <carpeta del juego> <script>   # muestra un VScript de Valve (descifrado)
+
+# Revisiones
+python3 -m unittest discover -s tools/tests   # tests de las herramientas de empaquetado y de Stripper
+python3 tools/check_docs.py       # los docs y las frases en inglés y español van a la par
+python3 tools/upstream_diff.py    # ¿cambió un original del que llevamos una copia parcheada? (tools/patched.txt)
 ```
+
+GitHub corre los tests, la revisión de docs y las dos compilaciones en cada push, en Linux y Windows
+(`.github/workflows/build.yml`), así un cambio que deja de compilar se ve antes de la noche de juego.
 
 La versión del compilador está fijada en `tools/SOURCEMOD_VERSION` (`python3 tools/get_sourcemod.py latest`
 la actualiza). Los archivos include de terceros (Left4DHooks, colors, builtinvotes, multicolors...) vienen de
@@ -85,3 +93,10 @@ Ver [CREDITS.es.md](CREDITS.es.md) para cada fuente, sus autores y enlaces.
 Están al lado de este repo, solo para leer: L4D2-Competitive-Rework (SirPlease), L4D1_2-Plugins
 (Harry Potter), MoYu_Server_Stupid_Plugins (Forgetest), Left4DHooks (Silvers),
 Practiceogl-Rework, l4d2_mission_manager, sourcetvsupport (shqke).
+
+## Licencia
+
+[GPL-3.0](LICENSE), la licencia de los plugins de SourceMod: puedes usar, cambiar y compartir esto,
+siempre que lo que compartas siga bajo la misma licencia y mantenga los créditos de los autores. Los
+plugins de otros autores que se guardan aquí (`alliedmodders/`, las copias parcheadas en `plugins/`)
+siguen siendo de ellos, bajo sus propios términos.

@@ -10,7 +10,7 @@ that changes game balance should be optional and off by default.
 ## In progress
 
 - **Lite config (no confogl)**: **package built** (`python3 tools/build_lite.py`, see
-  [configs/lite/INSTALL.md](configs/lite/INSTALL.md)); needs testing on the server. A plain-SourceMod server set: the competitive repo's bug fixes
+  [configs/lite/INSTALL.md](configs/lite/INSTALL.md)); in use on the owner's server since 2026-10-03. A plain-SourceMod server set: the competitive repo's bug fixes
   (`generalfixes.cfg`), the teams panel, and the QoL plugins we like. Per-mode settings come from
   Harry Potter's `gamemode-based_configs` (`cfg/sourcemod/gamemode_cvars/<mode>.cfg`, run on map
   start and on mode change); every mode file should set the same cvars, since it never undoes the
@@ -214,15 +214,13 @@ Made switchable: our patched copy in `plugins/l4d2_tank_horde_monitor` adds
 `l4d2_tank_horde_monitor_enable` (0 = vanilla) and a once-per-round rule reminder. Still undecided
 whether to turn it on; a vote for it will go in the `!votes` menu.
 
-### Balanced teams
+### Balanced teams (built 2026-10-02)
 Roster file with our SteamIDs, a name and a manual level 1–5 (randoms get a default level).
 `!balance` / admin menu "Balanced shuffle" tries every split of the players present (8 players = 70
-splits) and picks the most even one. Part of `lef_teams_panel`.
-
-### Balanced teams (built 2026-10-02)
-Built into `lef_teams_panel` as `sm_balanceteams` (admin menu and `!votes`). The roster lives in
-`configs/lef_roster.cfg` on the server (the package ships only `lef_roster.example.cfg`, so updates
-never overwrite it). Waiting for the SteamIDs and, optionally, levels.
+splits) and picks the most even one. Built into `lef_teams_panel` as `sm_balanceteams` (admin menu and
+`!votes`). The roster lives in `configs/lef_roster.cfg` on the server (the package ships only
+`lef_roster.example.cfg`, so updates never overwrite it). Since 2026-10-04 `lef_ranks` (team Elo from
+map wins) feeds the shuffle once a player has 5 ranked maps, so manual levels are optional.
 
 ### New ideas (2026-10-02): decided and built the same day
 Decisions: our own light start hold (not Ready-Up); for bots: strict balance on join, hints to
@@ -250,41 +248,22 @@ automated reading, need its name).
 - `AFK-On-Readyup`, `Lilac-SourceTV` (records a demo when LAC detects a cheater: fits the demo idea),
   `L4D2-Mission-Manager` (their mission manager fork).
 
-### New ideas (2026-10-02), as first proposed
-1. **Finale campaign vote**: ACS (already in the package) has its own plurality vote, `!mapvote`
-   (each player picks a campaign, `!mapvotes` shows the count, the winner plays next). The Yes/No vote
-   screen can't do "pick one of many", so keep ACS's vote, open its menu automatically when the finale
-   starts, and add it to `!menu`.
-2. **Show who voted**: no extra plugin needed. Clients send `Vote Yes` / `Vote No` for every vote on
-   screen (the game's own and BuiltinVotes'), and the `VotePass` / `VoteFail` messages mark the end, so
-   a listener can print "Yes: A, B — No: C" after each vote.
-3. **Bots on survivors get focused**: avoid uneven games first: a team size vote (2v2 / 3v3 / 4v4,
-   `survivor_limit` + `z_max_player_zombies`, from the next map); stricter balance on join
-   (`l4d_afk_commands_versus_teams_unbalance_limit 1`); tell spectators they can take the bot. A
-   damage reduction for bots would be a balance change, so only as an option, off by default.
-4. **Better survivor bots**: user is looking for plugins.
-5. **Holding an infected too long**: warning to the player (and optionally the team) after N seconds
+### New ideas (2026-10-02): what is left of the first proposal
+The eleven ideas as first proposed are in this file's git history (before 2026-12-05). Most were built
+the same day (previous section): finale campaign vote (now `lef_campaigns`), who voted, strict balance
+and hints for bots, the start panel and `!wait`, tank tips, Steam ban checks through REST in Pawn.
+Dropped: Steam hours on join (privacy) and the Dead Center mall route. Still open:
+
+1. **Team size vote** (2v2 / 3v3 / 4v4, `survivor_limit` + `z_max_player_zombies`, from the next map),
+   so a short-handed night doesn't mean bots on one side. See also the small modes in "Gameplay ideas".
+2. **Better survivor bots**: the owner is looking for plugins.
+3. **Holding an infected too long**: warning to the player (and optionally the team) after N seconds
    alive or in ghost mode without attacking. Warnings only.
-6. **Rushers and players left behind**: warnings by flow distance from the team, with exceptions (last
+4. **Rushers and players left behind**: warnings by flow distance from the team, with exceptions (last
    one alive, teammates incapped or pinned, crescendo/gauntlet events, finales). Harry's `no-rushing`
    teleports and slays, which is too harsh for us; borrow its distance logic only.
-7. **Dead Center mall route**: ZoneMod's `c1m3_mall.cfg` doesn't force a route (it only speeds up the
-   lower route's doors). Check in game with `stripper_dump` which route logic the map has, then decide
-   whether to add a random pick like The Parish.
-8. **Round start panel and waiting for players ("+1")**: Ready-Up (competitive) has an auto-start mode
-   (`l4d_ready_enabled 2`, nobody presses F1) and a panel footer other plugins can write to, but its
-   auto-start only waits for players still loading. Options: our own light "start hold" (survivors
-   can't leave the saferoom while a "+1 wait" vote is active, countdown, vote to extend, newcomer goes
-   to the smaller team) plus a start panel (tank/witch %, info) shown until someone leaves the saferoom,
-   SI attack or N seconds; or Ready-Up auto-start with our lines in its footer.
-9. **Tank tips**: when a player becomes the tank, a short hint with a few tips (wait for your team to
-   respawn and call the hit, avoid open areas, use hittables and rocks, don't chase into the saferoom).
-10. **Hours and VAC bans on join**: Harry's `vacbans` (Sourcemod-Plugins; needs the Socket extension
-   and a Steam Web API key) and Forgetest's `l4d2_playtime_interface` (MoYu; needs REST in Pawn and a
-   key). Private profiles hide hours.
-11. **REST in Pawn (ripext)**: an HTTP + JSON extension (Windows and Linux). With one API key it would
-   cover hours, bans, Discord messages (match recap, admin calls) and update checks. Cost: one more
-   extension to keep up to date.
+5. **More uses for REST in Pawn** (already shipped for `lef_steam_bans`): Discord messages (match
+   recap, admin calls) and update checks.
 
 ### Windows and Linux
 Everything must run on both:
@@ -292,8 +271,8 @@ Everything must run on both:
 - Plugins with gamedata (signatures/offsets): check each file has Windows **and** Linux entries.
 - Extensions and Metamod plugins need both `.so` and `.dll`: the competitive repo ships both for its
   extensions; lakwsh's l4dtoolz and Stripper:Source have both builds.
-- Our tools (`build.sh`, `tools/*.sh`) are bash: on Windows use Git Bash or WSL; a PowerShell
-  version can come later if needed.
+- Our tools are Python (`tools/*.py`), so they run the same on both; GitHub's build check runs them
+  on Linux and Windows on every push.
 
 ## Undo griefing: admin restore (built as `lef_admin_restore`, 2026-10-01)
 

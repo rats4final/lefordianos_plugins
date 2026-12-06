@@ -28,7 +28,7 @@ Every doc has a Spanish version next to it (`*.es.md`); the plugin picker is a s
 | [`lef_teams_panel`](plugins/lef_teams_panel/) | `!teams` panel, `!swapwith` swap requests, and a Team Management admin menu. |
 | [`lef_boss_spawns`](plugins/lef_boss_spawns/) | Per-map tank/witch chance, same spawn spot for both teams, flows announced. |
 | [`lef_score_info`](plugins/lef_score_info/) | Explains versus scores: map value, gap, what's needed to come back, map wins. No point changes. |
-| [`lef_comeback_bonus`](plugins/lef_comeback_bonus/) | The trailing team earns a capped bonus on the distance it covers. |
+| [`lef_comeback_bonus`](plugins/lef_comeback_bonus/) | The trailing team earns a capped bonus on the distance it covers. Parked: not in the lite package. |
 | [`lef_admin_restore`](plugins/lef_admin_restore/) | `!heal`, and `!restore` to undo what teammates did to a survivor (HP, incaps, team kills, items). |
 | [`lef_saferoom_doors`](plugins/lef_saferoom_doors/) | Announces who opened the start saferoom door and who closed the end one with teammates outside. |
 | [`lef_t1_mode`](plugins/lef_t1_mode/) | Switchable T1-only weapons mode (cvar, admin or `!t1` vote), configurable. |
@@ -63,7 +63,15 @@ python3 tools/build_lite.py       # build the full lite config package into buil
 python3 tools/make_stripper.py    # regenerate the lite Stripper files from ZoneMod's
 python3 tools/sync_server.py      # copy the lite package into the server repo (../l4d2-server)
 python3 tools/extract_vscript.py <game dir> <script>   # print one of Valve's VScripts (decrypted)
+
+# Checks
+python3 -m unittest discover -s tools/tests   # tests for the packaging and Stripper tools
+python3 tools/check_docs.py       # English and Spanish docs and phrases are in step
+python3 tools/upstream_diff.py    # did an original change that we carry a patched copy of? (tools/patched.txt)
 ```
+
+GitHub runs the tests, the docs check and both builds on every push, on Linux and Windows
+(`.github/workflows/build.yml`), so a change that stops compiling shows up before game night.
 
 The compiler version is pinned in `tools/SOURCEMOD_VERSION` (`python3 tools/get_sourcemod.py latest`
 updates it). Third-party include files (Left4DHooks, colors, builtinvotes, multicolors...) come from the
@@ -85,3 +93,9 @@ See [CREDITS.md](CREDITS.md) for every source, its authors and links.
 Kept next to this repo, read-only: L4D2-Competitive-Rework (SirPlease), L4D1_2-Plugins
 (Harry Potter), MoYu_Server_Stupid_Plugins (Forgetest), Left4DHooks (Silvers),
 Practiceogl-Rework, l4d2_mission_manager, sourcetvsupport (shqke).
+
+## License
+
+[GPL-3.0](LICENSE), the license of SourceMod plugins: you may use, change and share this, as long as
+what you share stays under the same license and keeps the authors' credits. Plugins by other authors
+kept here (`alliedmodders/`, the patched copies in `plugins/`) remain theirs, under their own terms.

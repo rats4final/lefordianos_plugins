@@ -4,6 +4,11 @@
 
 Gives the team that's behind a fair chance to come back in vanilla versus. Left 4 Dead 2, versus only.
 
+> **Parked: built, but not in the lite package.** It compiles and the rules below are what the code
+> does, but it has never run on a real server, and it changes the score, which goes against the
+> "vanilla feel" unless the group asks for it. To try it: add `ours lef_comeback_bonus` to
+> `configs/lite/manifest.txt` (it also needs `l4d2_penalty_bonus`) and rebuild.
+
 ## How it works
 
 1. **At the start of each map** it looks at the total scores. If a team is behind by at least

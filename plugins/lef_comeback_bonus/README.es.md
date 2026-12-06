@@ -5,6 +5,11 @@
 Le da al equipo que va perdiendo una oportunidad justa de remontar en el versus vanilla. Left 4 Dead 2,
 solo versus.
 
+> **En pausa: está hecho, pero no va en el paquete lite.** Compila y las reglas de abajo son lo que hace
+> el código, pero nunca corrió en un servidor de verdad, y cambia el puntaje, que va en contra de
+> "sentirse vanilla" salvo que el grupo lo pida. Para probarlo: agrega `ours lef_comeback_bonus` a
+> `configs/lite/manifest.txt` (también necesita `l4d2_penalty_bonus`) y vuelve a armar el paquete.
+
 ## Cómo funciona
 
 1. **Al empezar cada mapa** mira los puntajes totales. Si un equipo va perdiendo por al menos **100**
