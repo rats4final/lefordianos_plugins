@@ -1,0 +1,84 @@
+# Ready-made download: for every version tag (v2026.12.05) this builds the lite package and attaches
+# it as a zip to a GitHub release, so installing needs no Python and no reference repos.
+# Descarga lista: por cada etiqueta de version arma el paquete lite y lo adjunta como zip a un
+# release de GitHub, para instalar sin Python ni los repos de referencia.
+#
+#   git tag v2026.12.05 && git push origin v2026.12.05
+#
+# or the "Run workflow" button on GitHub (Actions > release), typing the version.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, e.g. v2026.12.05 (the tag is created if it doesn't exist)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      REFS: ${{ github.workspace }}/refs
+      VERSION: ${{ github.event.inputs.version || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lefordianos_plugins
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Reference repos (same cache as the build check)
+        uses: actions/cache@v4
+        with:
+          path: refs
+          key: refs-${{ runner.os }}-${{ hashFiles('lefordianos_plugins/tools/refs.txt', 'lefordianos_plugins/configs/lite/manifest.txt') }}
+
+      - name: Fetch reference repos
+        working-directory: lefordianos_plugins
+        run: python tools/fetch_refs.py --build --shallow
+
+      - name: Fetch the SourceMod compiler
+        working-directory: lefordianos_plugins
+        run: python tools/get_sourcemod.py
+
+      - name: Fetch extensions
+        working-directory: lefordianos_plugins
+        run: python tools/get_extensions.py
+
+      - name: Build the lite package (fails on any warning)
+        working-directory: lefordianos_plugins
+        run: python tools/build_lite.py
+
+      - name: Zip it
+        working-directory: lefordianos_plugins
+        run: python tools/make_release.py "$VERSION"
+
+      - name: Publish the release
+        working-directory: lefordianos_plugins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          zip="build/lefordianos-lite-${VERSION#v}.zip"
+          plugins=$(grep -c '\.smx$' build/lite/CONTENTS.txt)
+          {
+            echo "Lefordianos lite config, ready to copy onto a Left 4 Dead 2 server that has Metamod:Source and SourceMod 1.12 (Windows or Linux). ${plugins} plugins."
+            echo
+            echo "Download \`$(basename "$zip")\`, unzip it, and follow \`INSTALL.md\` from step 2 (the package is already built)."
+            echo "Paquete listo para copiar a un servidor con Metamod:Source y SourceMod 1.12 (Windows o Linux): descarga el zip, descomprimelo y sigue \`INSTALL.es.md\` desde el paso 2."
+            echo
+            echo "What changed: [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/CHANGELOG.md) · [CHANGELOG.es.md](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/CHANGELOG.es.md)"
+          } > notes.md
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" "$zip" --clobber
+          else
+            gh release create "$VERSION" "$zip" --target "$GITHUB_SHA" --title "Lefordianos lite ${VERSION#v}" --notes-file notes.md
+          fi
