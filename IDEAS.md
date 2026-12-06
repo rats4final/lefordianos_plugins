@@ -384,6 +384,16 @@ competitive configs.
 - **FastDL from the MOTD web server**: the karma sounds (and any custom file) download from port 27080; no
   hosting needed any more.
 
+- **Update news in our Discord** (owner's idea, 2026-12-05, for later): when the server gets a new version,
+  post what changed in a Discord channel, in plain words (the changelog entry for that date). Easiest
+  place to send it from: the release workflow on GitHub, or `update_server.py` after a successful
+  update; it needs a Discord webhook address kept as a secret, never in the repo. Could later grow
+  into the other Discord ideas (a "game on, 3/8 playing" message, the match recap).
+- **Other ideas from the same day, not started:** a weekly check on GitHub that tries the build against
+  the newest reference repos and says what changed; a `!bug <text>` command that saves a player's note
+  with the map, time and score next to the error log; a watchdog for a server that freezes without
+  closing.
+
 ### Left 4 Dead 2: Outbreak (to watch, 2026-11-11)
 
 A Valve-licensed, free community remake of L4D2's engine (announced 2026-10-11, release planned for 2027,
@@ -451,6 +461,7 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
 
 - **Server care tools** (2026-12-05): `tools/smoke_test.py` (does everything load? run before a night), `tools/log_report.py` (the error log in a few lines, run after a night), crash restart and `console.log` rotation in the server repo, a ready-made zip of the package on GitHub Releases, and a build check on every push.
 - **Taaannnk!!** (mutation19) played with friends, works, no issues (2026-12-05).
+- **Crash recovery** in `lef_match` 1.1.0 (map, mode, scores and teams come back after a crash or restart) and **safe update** (`tools/update_server.py`: pull, smoke test, roll back) (2026-12-05). The recovery is not yet tested with players.
 - **Reference repos updated again** (2026-11-11): ZoneMod's charger fix 1.11 (a survivor slammed by a charger can't shoot or shove in the instant before the pummel), Ellis/hunter fix covers bot takeovers, c10m2 item blocker, fewer console-command errors (`pause` 6.9.2 and `l4d_tank_control_eq` 0.0.30 ported to our copies, `bequiet`, `l4d2lib`, `ratemonitor` lets spectators check rates). Not yet tested with players.
 - **Reference repos updated** (2026-11-08): all pins moved to their latest commits. Harry Potter's 21 plugins now compile from source (he deleted his compiled files; `build_lite.py` uses his shared `scripting_1.12/include/`). ZoneMod 2.9.2: `l4d2_vomit_collision_fix` replaces `l4d_vomit_trace_patch`, `fix_pill_pass` replaces `pill_passer`, new `l4d2_fix_ladder_collision`, `l4d2_fullupdate_fix`, `l4d2_voice_mechanics_fix`, new Stripper map fixes; `pause` 6.9.1 ported to our copy. No cvar we set was renamed. Not yet tested with players.
 - **lef_tanktime** + **lef_mode_plugins** (2026-11-08): Tank!Time! for mutation19, ported with Left4DHooks; its Stripper changes merged by `make_stripper.py`, its VScripts rebuilt on today's Valve scripts; versus tank/boss plugins off in that mode. Not yet tested with players.

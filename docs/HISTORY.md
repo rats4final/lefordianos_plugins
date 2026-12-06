@@ -151,3 +151,9 @@ both server deaths), `smoke_test.py` (first try waited for `OnConfigsExecuted` +
 an empty L4D2 server doesn't tick; now the helper reports from `OnAllPluginsLoaded`/`OnMapStart` and the tool
 stops the server; first real run: 205 plugins running, clean), crash restart + log rotation in l4d2-server, and
 GitHub releases with the built zip. The build check's first run found a real Windows bug in `get_sourcemod.py`.
+Evening: `lef_match` 1.1.0 (crash recovery: state file `data/lef_match_state.txt`, `.txt` because the server
+repo tracks `data/*.cfg` and the file holds SteamIDs; everything waits for the first player because an empty
+server doesn't tick; **never run with players**) and `tools/update_server.py` (first real run on the F: clone
+pulled three waiting commits and passed). The package with `lef_match` 1.1.0 was pushed to l4d2-server but not
+pulled on F:, so the owner decides when the untested recovery goes live. The owner wants update news posted to
+their Discord later (IDEAS, server ideas).

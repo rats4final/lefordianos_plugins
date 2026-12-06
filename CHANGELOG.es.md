@@ -15,6 +15,15 @@ están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores es
 - **Compilador de SourceMod** pasado a 1.12.0-git7264, así que se recompilaron todos los plugins que
   compilamos. Actions sigue en 3.9.2 (la 4.x quitó funciones que necesitan nuestros plugins).
 - **Taaannnk!!** (mutation19) se jugó con amigos: anda bien, sin problemas.
+- **Un crash ya no cuesta la partida** (`lef_match` 1.1.0): más o menos una vez por minuto el plugin anota
+  el mapa, el modo de juego, los puntajes al empezar el capítulo y quién está en qué equipo. Si el
+  servidor muere y la gente vuelve dentro de los 20 minutos (`lef_match_recover_minutes`), vuelve a ese
+  mapa y modo, devuelve los puntos y pone a cada jugador que regresa en su equipo. El capítulo empieza
+  de nuevo. **Compila pero nunca corrió**: necesita una prueba con un amigo (pasos en el README del
+  plugin).
+- **Actualizar el servidor es un solo comando**: `tools/update_server.py` baja la versión nueva, arranca
+  el servidor medio minuto para revisar que todo carga, y si algo no carga, deja la carpeta como estaba.
+  Los ajustes cambiados a mano en el servidor no se tocan.
 - **El servidor se cuida solo** (en el repo del servidor): si crashea vuelve a arrancar solo a los
   10 segundos (aprieta Q en ese tiempo para dejarlo apagado), y `console.log` se aparta cuando pasa de
   50 MB, dejando los 5 viejos más nuevos, en vez de crecer para siempre.

@@ -14,6 +14,14 @@ in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](d
 - **SourceMod compiler** moved to 1.12.0-git7264, so every plugin we compile was rebuilt. Actions stays on
   3.9.2 (4.x removed functions our plugins need).
 - **Taaannnk!!** (mutation19) was played with friends: works well, no issues.
+- **A crash no longer costs the match** (`lef_match` 1.1.0): about once a minute the plugin writes down the
+  map, the game mode, the scores at the start of the chapter and who is on which team. If the server
+  dies and people come back within 20 minutes (`lef_match_recover_minutes`), it goes back to that map
+  and mode, gives the points back and puts each returning player on their team. The chapter starts
+  over. **It compiles but has never run**: it needs a test with a friend (steps in the plugin's README).
+- **Updating the server is one command**: `tools/update_server.py` pulls the new version, starts the
+  server for half a minute to check everything loads, and if something doesn't, puts the folder back as
+  it was. Settings changed by hand on the server are left alone.
 - **The server looks after itself** (in the server repo): if it crashes it starts again by itself after
   10 seconds (press Q in that time to keep it stopped), and `console.log` is put aside once it passes
   50 MB, keeping the 5 newest old ones, instead of growing forever.

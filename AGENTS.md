@@ -53,6 +53,7 @@ python3 tools/upstream_diff.py    # did upstream change a plugin we carry a patc
 # The server (found by itself: $LEF_SERVER, ../l4d2-server, the owner's F: clone; or pass a path)
 python3 tools/smoke_test.py       # before a night: starts srcds ~25 s on port 27099, lists plugins/extensions that didn't load (server must be stopped)
 python3 tools/log_report.py       # after a night: errors_*.log grouped per problem, NEW ones, what came before the server died (--nights N, --date, --all)
+python3 tools/update_server.py    # deploy step on the live clone: git pull --ff-only, smoke test, and back to the old commit if it fails (server must be stopped)
 python3 tools/make_release.py <version>   # zip of build/lite; .github/workflows/release.yml runs it for every v* tag and publishes a GitHub release
 ```
 
@@ -150,7 +151,8 @@ The full dated story (what broke, what was tried, why each choice was made) is i
 friends. Ours: `lef_teams_panel`, `lef_boss_spawns`, `lef_score_info`, `lef_admin_restore`,
 `lef_saferoom_doors`, `lef_t1_mode`, `lef_karma_sounds`, `lef_client_cvars`, `lef_votes`, `lef_menu`,
 `lef_round_start`, `lef_game_hints`, `lef_bot_protect`, `lef_steam_bans`, `lef_ranks`, `lef_campaigns`
-(replaced rikka's ACS), `lef_match`, `lef_tanktime` + `lef_mode_plugins` (Taaannnk!!, mutation19; played
+(replaced rikka's ACS), `lef_match` (1.1.0 also brings the match back after a crash: **never run, needs a
+real test with a friend**), `lef_tanktime` + `lef_mode_plugins` (Taaannnk!!, mutation19; played
 with friends, works, no issues: owner, 2026-12-05). Patched copies of other people's plugins are listed in `tools/patched.txt`.
 `lef_comeback_bonus` exists but is not in the package (a balance change nobody has chosen yet).
 
@@ -159,8 +161,10 @@ game folder `l4d2/left4dead2`, started by `start-server.bat`. It is a clone of t
 [rats4final/l4d2-server](https://github.com/rats4final/l4d2-server) (also cloned at `../l4d2-server`, with
 its own short `AGENTS.md`): SourceMod/MetaMod, the lite package, and the server's own files.
 
-- **Deploy = `build_lite.py`, `sync_server.py`, commit + push in l4d2-server, then `git pull` in the F:
-  clone with the server stopped.** Never copy straight to F:. `sync_server.py` tracks package files in
+- **Deploy = `build_lite.py`, `sync_server.py`, commit + push in l4d2-server, then `update_server.py`
+  with the server stopped** (it pulls in the F: clone, smoke-tests, and rolls back by itself if a
+  plugin doesn't load). Never copy straight to F:. Every build makes new `.smx` bytes, so each sync
+  shows ~85 changed plugins even when one changed. `sync_server.py` tracks package files in
   `lefordianos-package.txt` (removes ones that left the package) and skips plugins found in the server's
   `plugins/disabled/`.
 - The owner's own settings live in the server's `cfg/lefordianos/custom.cfg`; secrets (RCON, Steam API key)
@@ -177,13 +181,13 @@ its own short `AGENTS.md`): SourceMod/MetaMod, the lite package, and the server'
 
 **Waiting on the owner:** survivor bot AI plugins, karma sound files, FastDL host.
 
-**Still to verify with players:** votes and `!wait` with real people, the jockey "longer
+**Still to verify with players:** crash recovery (`lef_match` 1.1.0; test steps in its README), votes and `!wait` with real people, the jockey "longer
 stagger" report, Crash Course c9m2 transition, Big Wat Night, the "bogus payload data" lobby error
 (suspect: hairpin NAT, see [docs/CONNECTION.md](docs/CONNECTION.md)), "No Steam logon" waves.
 
 **Parked:** tickrate, 9+ players, demo auto-recording, the Vanilla+ confogl mode, stats-based balance
 levels, Family Sharing detection, Ready-Up on demand, the gameplay modes in IDEAS.
 
-**The owner's routine:** before a night, `smoke_test.py`; after it, `log_report.py` (exit code 1 = something
+**The owner's routine:** to update, `update_server.py`; before a night, `smoke_test.py`; after it, `log_report.py` (exit code 1 = something
 new) plus what felt wrong. The server restarts itself after a crash and rotates `console.log`
 (`start-server.bat` in l4d2-server). Releases: tag `vYYYY.MM.DD` and push it; GitHub builds the zip.

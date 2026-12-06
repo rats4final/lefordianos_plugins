@@ -70,6 +70,7 @@ python3 tools/check_docs.py       # English and Spanish docs and phrases are in 
 python3 tools/upstream_diff.py    # did an original change that we carry a patched copy of? (tools/patched.txt)
 
 # The server
+python3 tools/update_server.py    # update the live server: pull, test, and go back by itself if something doesn't load
 python3 tools/smoke_test.py       # before a night: start the server briefly, check every plugin and extension loaded
 python3 tools/log_report.py       # after a night: the error log in a few lines (what is new, what came before a crash)
 python3 tools/make_release.py <version>   # zip the built package (GitHub does this for every version tag)

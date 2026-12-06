@@ -70,6 +70,7 @@ python3 tools/check_docs.py       # los docs y las frases en inglés y español 
 python3 tools/upstream_diff.py    # ¿cambió un original del que llevamos una copia parcheada? (tools/patched.txt)
 
 # El servidor
+python3 tools/update_server.py    # actualiza el servidor: baja lo nuevo, lo prueba, y vuelve atrás solo si algo no carga
 python3 tools/smoke_test.py       # antes de una noche: arranca el servidor un momento y revisa que todo cargó
 python3 tools/log_report.py       # después de una noche: el log de errores en pocas líneas (qué es nuevo, qué hubo antes de un crash)
 python3 tools/make_release.py <versión>   # hace el zip del paquete armado (GitHub lo hace por cada etiqueta de versión)
