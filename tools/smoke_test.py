@@ -87,6 +87,22 @@ def windows_on_wsl(launcher):
     return launcher.lower().endswith(".exe") and os.name != "nt"
 
 
+def launch(cmd, folder, launcher):
+    """
+    Starts the server with a console of its own. A Windows server started without one (no keyboard
+    attached) shows an "Engine Error: CTextConsoleWin32::GetLine" box the moment it reads its console.
+    """
+    quiet = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    if windows_on_wsl(launcher):
+        # "start" opens a normal (minimized) console window for it and returns at once.
+        shell = shutil.which("cmd.exe") or "/mnt/c/Windows/System32/cmd.exe"
+        return subprocess.Popen([shell, "/c", "start", "Lefordianos smoke test", "/min",
+                                 os.path.basename(launcher)] + cmd[1:], cwd=folder, **quiet)
+    if os.name == "nt":
+        return subprocess.Popen(cmd, cwd=folder, creationflags=subprocess.CREATE_NEW_CONSOLE)
+    return subprocess.Popen(cmd, cwd=folder, **quiet)
+
+
 def norm(path):
     """Plugin paths compare the same with either slash and any letter case."""
     path = path.replace("\\", "/").lower()
@@ -213,8 +229,7 @@ def main():
     started = time.time()
     proc = None
     try:
-        proc = subprocess.Popen(cmd, cwd=folder, stdin=subprocess.DEVNULL,
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        proc = launch(cmd, folder, launcher)
         text = ""
         while time.time() - started < args.timeout:
             time.sleep(2)
