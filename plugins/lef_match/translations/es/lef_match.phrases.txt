@@ -20,6 +20,18 @@
 	{
 		"es"		"Equipos devueltos al orden de este capítulo."
 	}
+	"Recover Map"
+	{
+		"es"		"El servidor se reinició en medio de una partida. Volvemos a {olive}{1}{default} en {2} segundos; los puntajes y los equipos vuelven también."
+	}
+	"Scores Recovered"
+	{
+		"es"		"Partida recuperada después del reinicio. Supervivientes {olive}{1}{default}, infectados {olive}{2}{default}. Este capítulo empieza de nuevo."
+	}
+	"Teams Recovered"
+	{
+		"es"		"Partida recuperada después del reinicio: los jugadores vuelven a sus equipos a medida que regresan."
+	}
 	"No Lobby Message"
 	{
 		"es"		"Esta versión del juego no tiene forma de mandar a los jugadores al lobby."

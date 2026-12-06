@@ -13,6 +13,11 @@ Herramientas de admin para una partida de versus. Left 4 Dead 2.
   su primer mapa), cada equipo recupera los puntos que tenía **cuando empezó el capítulo que se estaba
   jugando** (el capítulo sin terminar no cuenta), y los equipos vuelven al lado en que empezaron ese
   capítulo.
+- **Recupera la partida después de un crash o un reinicio.** Las mismas notas van a un archivo más o
+  menos una vez por minuto. Si el servidor muere en medio de una partida y los jugadores vuelven dentro
+  de los 20 minutos, vuelve al mapa y al modo de juego que se estaban jugando, le da a cada equipo los
+  puntos que tenía cuando empezó ese capítulo, y pone a cada jugador que regresa en el equipo en que
+  estaba. El capítulo en sí empieza de nuevo.
 - **Reiniciar capítulo** (`!restartchapter`): reinicia el capítulo que se está jugando, con los
   puntajes.
 - **Volver al lobby** (`!returntolobby` / `!lobby`): manda a todos al lobby, como el voto "Volver al
@@ -35,6 +40,7 @@ un servidor vacío (todos volvieron al lobby, fin de la noche) empiezan de 0, co
 |---|---|---|
 | `lef_match_keep_scores` | `1` | Mantener los puntajes en cambios de mapa forzados dentro de la campaña. `0` = lo que hace el juego. |
 | `lef_match_delay` | `3` | Segundos de aviso antes de reiniciar o volver al lobby. |
+| `lef_match_recover_minutes` | `20` | Después de un crash o reinicio, recuperar la partida si los jugadores vuelven dentro de estos minutos. `0` = nunca. |
 
 ## Cómo funciona
 
@@ -47,6 +53,16 @@ un servidor vacío (todos volvieron al lobby, fin de la noche) empiezan de 0, co
   los pone `l4d2_setscores` del repo competitivo (más la copia del Versus Director, con Left4DHooks).
 - "Misma campaña" lo dice `l4d2_mission_manager` de Harry. Sin él, solo reiniciar el mismo mapa
   mantiene los puntajes.
+- Después de un crash: las notas (mapa, modo de juego, puntajes, quién está en qué equipo, la hora)
+  están en `addons/sourcemod/data/lef_match_state.txt`, que se reescribe más o menos una vez por minuto
+  y se borra cuando el servidor se vacía normalmente. Un servidor que arranca y encuentra un archivo
+  reciente espera al primer jugador (un servidor de L4D2 vacío no corre timers), avisa en el chat lo
+  que va a pasar, cambia a ese mapa y modo después de unos 10 segundos, y desde ahí es lo mismo que un
+  cambio de mapa forzado. Los jugadores que vuelven en los 5 minutos siguientes se mueven a su equipo
+  con `sm_moveplayer` de `lef_teams_panel`, si hay lugar. Apagar el servidor a propósito en medio de
+  una partida y volver a arrancarlo también cuenta: para empezar limpio, manda a todos al lobby antes,
+  o espera los 20 minutos. El archivo tiene SteamIDs: se queda en el servidor (`.txt` a propósito, para
+  que las reglas del repo del servidor para `data/*.cfg` no lo incluyan).
 - Volver al lobby: cuando pasa el voto del juego, el servidor (`Director::FinishScenarioExit` en
   `server.dll`) les manda a todos los jugadores un mensaje `DisconnectToLobby`. Este plugin manda el
   mismo mensaje.
@@ -57,4 +73,7 @@ Left4DHooks, colors.inc. Opcional: `l4d2_mission_manager` (misma campaña), `lef
 (devolver los equipos), el menú de admin.
 
 **Todavía no probado con jugadores** (2026-10-08): revisar el mensaje "puntajes mantenidos" en el chat
-y el marcador después del primer reinicio.
+y el marcador después del primer reinicio. La recuperación tras un crash (1.1.0, 2026-12-05) compila
+pero nunca corrió: no se puede hacer que un servidor vacío avance, así que necesita una prueba real. Con
+un amigo conectado y algunos puntos en el marcador, cierra la ventana del servidor, deja que reinicie,
+reconéctate, y fíjate en el aviso "volvemos a...", el cambio de mapa, los puntajes y los equipos.
