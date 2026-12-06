@@ -5,6 +5,15 @@
 What was built, by date. Nothing here has been tested on a real server yet. Details and reasons are
 in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](docs/BENEFITS.md).
 
+## 2026-12-05
+
+- **Reference repos updated** (all to latest; ZoneMod had no changes). What reaches the server: Lilac 1.7.21
+  adds an "Aim-Step" aimbot check (cheats that turn a fixed 4 degrees per tick to stay under the snap checks);
+  with `lilac_ban 0` it only writes to Lilac's log. SMAC 0.8.13 and Lilac add Turkish, Ukrainian and Italian
+  phrases. Harry's changes are to plugins we don't use.
+- **SourceMod compiler** moved to 1.12.0-git7264, so every plugin we compile was rebuilt. Actions stays on
+  3.9.2 (4.x removed functions our plugins need).
+
 ## 2026-11-16
 
 - **Vomit fix back, now fixed:** ZoneMod fixed the crash we reported (`l4d2_vomit_collision_fix` 1.1: on Windows

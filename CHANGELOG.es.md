@@ -6,6 +6,15 @@ Lo que se hizo, por fecha. Nada de esto se probó todavía en un servidor real. 
 están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores está en
 [docs/BENEFITS.es.md](docs/BENEFITS.es.md).
 
+## 2026-12-05
+
+- **Repos de referencia actualizados** (todos a lo último; ZoneMod no tuvo cambios). Lo que llega al servidor:
+  Lilac 1.7.21 agrega un chequeo de aimbot "Aim-Step" (trampas que giran 4 grados fijos por tick para no
+  saltar los chequeos de giro brusco); con `lilac_ban 0` solo escribe en el log de Lilac. SMAC 0.8.13 y Lilac
+  suman frases en turco, ucraniano e italiano. Los cambios de Harry son en plugins que no usamos.
+- **Compilador de SourceMod** pasado a 1.12.0-git7264, así que se recompilaron todos los plugins que
+  compilamos. Actions sigue en 3.9.2 (la 4.x quitó funciones que necesitan nuestros plugins).
+
 ## 2026-11-16
 
 - **Vuelve el arreglo del vómito, ya corregido:** ZoneMod arregló la caída que reportamos
