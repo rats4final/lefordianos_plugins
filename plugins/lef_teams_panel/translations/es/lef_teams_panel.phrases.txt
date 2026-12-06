@@ -48,6 +48,10 @@
 	{
 		"es"		"Infectados ({1}/{2})"
 	}
+	"Panel Nobody"
+	{
+		"es"		"   -"
+	}
 	"Panel Close"
 	{
 		"es"		"Cerrar"
@@ -71,6 +75,10 @@
 	"Status Not Here"
 	{
 		"es"		"no está"
+	}
+	"Bot"
+	{
+		"es"		"BOT"
 	}
 	"Already On Team"
 	{
