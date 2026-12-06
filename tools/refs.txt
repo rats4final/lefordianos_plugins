@@ -1,4 +1,4 @@
-# Reference repos: folder name, git URL, pinned commit. Used by tools/fetch-refs.sh.
+# Reference repos: folder name, git URL, pinned commit. Used by tools/fetch_refs.py.
 -L4D-L4D2-Enhanced-Throwables https://github.com/LuxLuma/-L4D-L4D2-Enhanced-Throwables 089464fb798450fb12008bf314256f4184e5234e
 Console_Spam_Patches https://github.com/SilvDev/Console_Spam_Patches d6044aef47487e33d386ca478920c79fd7b409d2
 Dissolve_Infected https://github.com/SilvDev/Dissolve_Infected 957b7167b815d7e3fe4439fa0bfdc58ee481749c

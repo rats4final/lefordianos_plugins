@@ -53,6 +53,11 @@ def warn(msg):
     print("  WARNING: " + msg)
 
 
+def read_text(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
 def copy_file(src, dst_rel):
     dst = os.path.join(OUT, dst_rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -92,7 +97,7 @@ def plugin_sources(sp):
 
 def wanted_names(sp, call_regex):
     """Quoted names passed to the calls matched by call_regex, resolving simple #defines."""
-    text = "".join(open(f, encoding="utf-8", errors="replace").read() for f in plugin_sources(sp))
+    text = "".join(read_text(f) for f in plugin_sources(sp))
     # #defines, including ones joined with SourcePawn's "..." operator:
     #   #define PLUGIN_NAME "x"   #define TRANSLATION_FILE PLUGIN_NAME ... ".phrases"
     raw = dict(re.findall(r'#define\s+(\w+)[ \t]+([^\n]+)', text))
@@ -233,7 +238,7 @@ def handle(kind, args):
 
 def check_platforms():
     for path in sorted(glob.glob(os.path.join(SM, "gamedata", "**", "*.txt"), recursive=True)):
-        text = open(path, encoding="utf-8", errors="replace").read().lower()
+        text = read_text(path).lower()
         has_linux = '"linux"' in text
         has_windows = '"windows"' in text
         name = os.path.relpath(path, SM)

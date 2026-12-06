@@ -1,0 +1,13 @@
+# Our patched copies of other people's plugins, and the upstream version each one was made from.
+# Used by tools/upstream_diff.py to tell when upstream changed a file we carry a copy of.
+#
+#   <folder in plugins/>  <upstream file, relative to the reference repos folder>  <base commit>
+#
+# "base commit" is the last upstream commit that changed that file when we made (or last ported)
+# our copy. After porting a new upstream version: python3 tools/upstream_diff.py --ported <folder>
+l4d2_playstats L4D2-Competitive-Rework/addons/sourcemod/scripting/l4d2_playstats.sp b7add725086ac52f95c7003749d20987fd20570c
+l4d2_tank_horde_monitor L4D2-Competitive-Rework/addons/sourcemod/scripting/l4d2_tank_horde_monitor.sp e34821a6df712d04e8f99bde6926b03767b62784
+l4d_tank_control_eq L4D2-Competitive-Rework/addons/sourcemod/scripting/l4d_tank_control_eq.sp 3c195b0c78a1c75f195b17a83360be7ba0cfa337
+l4d_thirdpersonshoulderblock L4D2-Competitive-Rework/addons/sourcemod/scripting/l4d_thirdpersonshoulderblock.sp 6bdfbd80dd79e1697955d0afeaa9b7e5169a5cc3
+pause L4D2-Competitive-Rework/addons/sourcemod/scripting/pause.sp 2e955dcca58f98df8e5b1bccdb45b77d5b5bd049
+si_class_announce L4D2-Competitive-Rework/addons/sourcemod/scripting/si_class_announce.sp e34821a6df712d04e8f99bde6926b03767b62784
