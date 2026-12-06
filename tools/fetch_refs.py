@@ -38,6 +38,8 @@ def build_repos():
                 continue
             for arg in shlex.split(line)[1:]:
                 arg = arg.replace("\\", "/")
+                if arg.startswith("./"):   # folders starting with "-" are written "./-name/..."
+                    arg = arg[2:]
                 if "/" in arg and not arg.startswith("@repo/"):
                     names.add(arg.split("/")[0])
     return names

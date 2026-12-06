@@ -55,7 +55,7 @@ def main():
         prefix = "addons/sourcemod/scripting/"
         if IS_WINDOWS:
             archive = zipfile.ZipFile(io.BytesIO(data))
-            members = [(m, m.filename) for m in archive.infolist()]
+            members = [(m, m.filename) for m in archive.infolist() if not m.is_dir()]
             read = lambda m: archive.read(m)  # noqa: E731
         else:
             archive = tarfile.open(fileobj=io.BytesIO(data), mode="r:gz")

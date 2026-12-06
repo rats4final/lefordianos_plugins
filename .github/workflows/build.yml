@@ -51,12 +51,18 @@ jobs:
           path: refs
           key: refs-${{ runner.os }}-${{ hashFiles('lefordianos_plugins/tools/refs.txt', 'lefordianos_plugins/configs/lite/manifest.txt') }}
 
-      - name: Fetch reference repos, compiler and extensions
+      # One command per step: on Windows a step with several commands only fails if the last one does.
+      - name: Fetch reference repos
         working-directory: lefordianos_plugins
-        run: |
-          python tools/fetch_refs.py --build --shallow
-          python tools/get_sourcemod.py
-          python tools/get_extensions.py
+        run: python tools/fetch_refs.py --build --shallow
+
+      - name: Fetch the SourceMod compiler
+        working-directory: lefordianos_plugins
+        run: python tools/get_sourcemod.py
+
+      - name: Fetch extensions
+        working-directory: lefordianos_plugins
+        run: python tools/get_extensions.py
 
       - name: Compile our plugins
         working-directory: lefordianos_plugins
