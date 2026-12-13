@@ -19,6 +19,9 @@ original se queda aquí, para poder compararlos siempre.
 | Merc1less | `l4d2_tanktime` (Tank!Time! 1.2.3 para mutation19: plugin, gamedata, traducciones, archivos de Stripper, VScripts; sin el binario ni su colors.inc) | [AlliedModders t=248745](https://forums.alliedmods.net/showthread.php?t=248745) | [`lef_tanktime`](../plugins/lef_tanktime/) |
 | Mart | Aviso de la alarma del Mall, contador de adrenalina, puerta de las alcantarillas de No Mercy para fantasmas | AlliedModders | — |
 | JustMadMan | `l4d2_who_vomit_me` | AlliedModders | — |
+| Mart | `l4d_survivordamagerestore` | AlliedModders | — |
+| Garphyield | `L4D2_WorldWideRankTracker` | AlliedModders | — |
+| CyberZoio (de SilverShot) | `l4d_lift_music` 1.6.1 | [GitHub](https://github.com/CyberZoio/cyberzoio-l4d2-plugins-public) | — |
 | BatoSaiX | `l4d2_sb_norevive` (1.7.2) | AlliedModders | — |
 | Haze_of_dream | `discord_server_status` (1.0) | AlliedModders | [`discord_server_status`](../plugins/discord_server_status/README.es.md) |
 
