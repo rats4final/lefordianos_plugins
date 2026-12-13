@@ -8,6 +8,15 @@ How it's written: one `## YYYY-MM-DD` section per update, newest on top, a few l
 (`tools/discord_news.py --dry-run` shows how it will look). Only the Spanish file
 ([NEWS.es.md](NEWS.es.md)) is posted; this English copy is for the repo.
 
+## 2026-12-13 (2)
+
+- **Commands in Spanish**: `!equipos`, `!pasar`, `!pedir` (the tank), `!votar`, `!rango`, `!puntos`, `!esperar`, `!pausa`, `!listo`... `!atajos` shows them all.
+- **`!bug` and `!idea`**: if something breaks or you have an idea, type it in chat (e.g. `!bug the tank got stuck on the fence`) and it goes straight to the Discord reports channel.
+- **`!novedades`**: what's new on the server, inside the game too.
+- **If someone kills themselves on purpose and no admin is on**, the survivors can vote to revive them: `!votes` > Revive.
+- **"Get ready, you'll be the tank!"**: whoever gets the tank is told before it comes.
+- **The `!rank` top 10** now shows on the welcome screen.
+
 ## 2026-12-13
 
 - **Passing the tank works.** The "choose the tank" vote passes it, `!pass` also works in the finale event, and whoever gets the tank doesn't lose a control bar.
@@ -15,7 +24,7 @@ How it's written: one `## YYYY-MM-DD` section per update, newest on top, a few l
 - **The tank tells you**: "YOU ARE THE TANK NOW!" in big letters when it's passed to you, and a warning when your control bar runs low or is the last one.
 - **Finales no longer bring a sure tank** before the event: it comes with the same chance as on any map, so games aren't cut short.
 - **`!revivir`** (admins): someone who kills themselves on purpose comes back with their health and items, no chapter restart.
-- **Maps**: ZoneMod's route changes are back on The Fairground, Coaster, Barns, Plank Country, Return to Town, Riverbank, The Barge, The Apartments (No Mercy 1, longer route), The Turnpike and The Barn.
+- **Maps**: ZoneMod's route changes are back on The Fairground, Coaster, Barns, Plank Country, Return to Town, Riverbank, The Barge, The Apartments (No Mercy 1, longer route), The Turnpike and The Train Station.
 - **The Park (The Parish 2)** is no longer the medkit map: it has pills now.
 - **If the server crashes**, the same match should come back with scores and teams. Tell us if it doesn't.
 

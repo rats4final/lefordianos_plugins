@@ -20,7 +20,8 @@ changes we chose on purpose are listed at the end.
   competitive repo).
 - **Tank turns in order** (`l4d_tank_control_eq`) and the tank can be passed to a teammate who wants it
   (`l4d_tank_pass`): `!pedirtank` asks the tank player, who gets a big on-screen menu; the new tank is told
-  in big letters, and every tank gets a warning before their control bar runs out (`lef_tank_help`).
+  in big letters, every tank gets a warning before their control bar runs out, and the next tank player is
+  told to get ready when the survivors near the tank's spot (`lef_tank_help`).
 - **Even teams**:
   - nobody can join the team that already has more humans;
   - newcomers and spectators are told where they're needed;
@@ -65,6 +66,13 @@ Silvers. Some players will notice:
   including Steam's "Spanish - Latin America".
 
 - **`!menu`**: every player command in one place, so nobody has to memorise them.
+- **Spanish shortcuts** (`lef_aliases`): `!equipos`, `!pasar`, `!votar`, `!pausa`, `!listo`... run the usual
+  commands; `!atajos` lists them.
+- **`!bug` and `!idea`** (`lef_reports`): report a bug or suggest an idea from inside the game. It goes to
+  the Discord reports forum with the map, time and score, so the admins can find it.
+- **What's new** (`lef_news`): after an update, each player sees the news once in chat; `!novedades`
+  shows them again. The same text goes to Discord.
+- **Top 10 in the welcome page** (MOTD), updated after every map (`lef_ranks`).
 - **`!votes`**: the game's own vote screen for:
   - changing the map, restarting, picking the next campaign;
   - shuffling or balancing teams;
@@ -93,7 +101,8 @@ Silvers. Some players will notice:
 - **Changing the map inside the campaign keeps the scores** (restart chapter, *Change map*, mission manager).
 - **`!heal` / `!restore`** undo griefing: team damage, incaps, team kills and lost items. **`!revivir`** brings
   back someone who killed themselves, with what they had, so the chapter doesn't need a restart; admins are
-  told when a survivor dies on their own.
+  told when a survivor dies on their own, and warned when the same player does it again. With no admin on,
+  the survivors can vote the revive themselves (`!votes` > Revive).
 - Per-game-mode settings in plain files (`cfg/sourcemod/gamemode_cvars/<mode>.cfg`), without confogl.
 - Server messages and connect messages, with translations.
 
@@ -128,6 +137,6 @@ These change vanilla, so they're listed honestly. Each can be turned off in `PLU
   - a few tank tweaks.
 - **Map changes**: ZoneMod's Stripper map fixes (blocked exploits, stuck spots, a few props and
   items) and, since 2026-12-13, most of its route reworks (Dark Carnival, Plank Country, Return to Town,
-  Riverbank, The Barge, The Apartments, The Turnpike, The Barn). Kept vanilla: Hotel's elevator, the Mall's
+  Riverbank, The Barge, The Apartments, The Turnpike, The Train Station). Kept vanilla: Hotel's elevator, the Mall's
   random route, The Bridge without railings. Scripted tanks and witches are kept. The Park is no longer
   "the medkit map" (`lef_map_cvars`).

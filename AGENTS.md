@@ -75,7 +75,11 @@ After moving a pin in `refs.txt`: run `upstream_diff.py` (port what changed, the
   in `README.md`/`.es.md`, `CREDITS` (if based on someone's work), `IDEAS` "Done", `CHANGELOG`,
   `docs/BENEFITS`, and the settings table in `configs/lite/INSTALL*.md` if it has things to configure.
 - **Every update for players gets a short `## YYYY-MM-DD` section in `docs/NEWS.es.md`** (+ `NEWS.md`):
-  plain Spanish, no plugin names; it is what Discord shows (`@everyone`), the CHANGELOG stays technical.
+  plain Spanish, no plugin names; it is what Discord shows (`@everyone`) and what `lef_news` shows in chat
+  (`build_lite.py` generates `configs/lef_news.cfg`); the CHANGELOG stays technical. A second update the
+  same day: `## YYYY-MM-DD (2)` (only newer headings get posted).
+- Shared SourcePawn includes for our plugins live in `plugins/include/` (found by `lefbuild.local_includes`):
+  `lef_mapnames.inc` gives official map names (`LefMapName`). Use official names in anything players read.
 - Config files the admin fills in (roster, keys) ship as `*.example.cfg` or in `cfg/sourcemod/`
   so an update never overwrites them. **Never commit secrets** (Steam API key) or real SteamIDs.
 
@@ -163,7 +167,9 @@ friends. Ours: `lef_teams_panel`, `lef_boss_spawns`, `lef_score_info`, `lef_admi
 (replaced rikka's ACS), `lef_match` (1.1.0 also brings the match back after a crash: **never run, needs a
 real test with a friend**), `lef_tanktime` + `lef_mode_plugins` (Taaannnk!!, mutation19; played
 with friends, works, no issues: owner, 2026-12-05). Added 2026-12-13, untested in game: `lef_tank_help` (`!pedirtank`, tank
-notices), `lef_map_cvars` (per-map cvars; c5m2 pills), `lef_admin_restore` 1.1.0 (`!revivir`). Patched copies of other people's plugins are listed in `tools/patched.txt`.
+notices), `lef_map_cvars` (per-map cvars; c5m2 pills), `lef_admin_restore` 1.1.0 (`!revivir`); later that day
+`lef_aliases` (Spanish shortcuts), `lef_reports` (`!bug` to Discord), `lef_news` (news in chat), revive vote,
+griefer count, next-tank heads-up, top 10 MOTD page. Patched copies of other people's plugins are listed in `tools/patched.txt`.
 `lef_comeback_bonus` exists but is not in the package (a balance change nobody has chosen yet).
 
 **The owner's server.** Windows, on the owner's PC: `F:\L4D2SERVER2026\l4d2-server` (WSL `/mnt/f/...`),

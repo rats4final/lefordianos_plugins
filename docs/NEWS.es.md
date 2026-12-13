@@ -8,6 +8,15 @@ líneas que empiezan con `-`. `tools/update_server.py` publica las secciones nue
 actualización que pasó la prueba (`tools/discord_news.py --dry-run` muestra cómo se verá). La
 versión en inglés ([NEWS.md](NEWS.md)) es solo para el repo y no se publica.
 
+## 2026-12-13 (2)
+
+- **Comandos en español**: `!equipos`, `!pasar`, `!pedir` (el tank), `!votar`, `!rango`, `!puntos`, `!esperar`, `!pausa`, `!listo`... `!atajos` te muestra todos.
+- **`!bug` y `!idea`**: si algo falla o se te ocurre algo, escríbelo en el chat (por ej. `!bug el tank se trabó en la reja`) y llega solo al canal de reportes de Discord.
+- **`!novedades`**: lo nuevo del servidor, también dentro del juego.
+- **Si alguien se mata a propósito y no hay admin**, los supervivientes pueden votar revivirlo: `!votar` > Revivir.
+- **"¡Prepárate, vas a ser el tank!"**: al que le toca el tank se le avisa antes de que salga.
+- **El top 10 de `!rank`** ahora sale en la pantalla de bienvenida.
+
 ## 2026-12-13
 
 - **Pasar el tank ya funciona.** La votación "elegir el tank" ahora sí lo pasa, `!pass` funciona también en el evento final, y el que recibe el tank no pierde una barra.
@@ -15,7 +24,7 @@ versión en inglés ([NEWS.md](NEWS.md)) es solo para el repo y no se publica.
 - **El tank te avisa**: "¡AHORA ERES EL TANK!" en grande cuando te lo pasan, y un aviso cuando tu barra de control se está acabando o es la última.
 - **Los finales ya no traen tank seguro** antes del evento: sale con la misma probabilidad que en cualquier mapa, así las partidas no se acortan.
 - **`!revivir`** (admins): si alguien se mata a propósito, vuelve con su vida y sus cosas, sin reiniciar el capítulo.
-- **Mapas**: vuelven las rutas cambiadas de ZoneMod en The Fairground, Coaster, Barns, Plank Country, Return to Town, Riverbank, The Barge, The Apartments (No Mercy 1, camino más largo), The Turnpike y The Barn.
+- **Mapas**: vuelven las rutas cambiadas de ZoneMod en The Fairground, Coaster, Barns, Plank Country, Return to Town, Riverbank, The Barge, The Apartments (No Mercy 1, camino más largo), The Turnpike y The Train Station.
 - **The Park (The Parish 2)** ya no es el mapa de los botiquines: ahora hay pastillas.
 - **Si el servidor se cae**, al volver debería seguir la misma partida con los puntajes y los equipos. Avisen si no pasa.
 

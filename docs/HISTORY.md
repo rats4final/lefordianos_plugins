@@ -189,3 +189,16 @@ version), a separate short text for players (`docs/NEWS.es.md`, not the changelo
 channel for tickets instead of a bot (nothing to keep running). Webhook in the server clone's ignored
 `secrets_discord.cfg`; `discord_news_last.txt` remembers what was posted; the first run posts only the newest
 section. Discord's firewall rejects Python's default user agent, so the tool sends its own.
+
+**2026-12-13 (evening):** the owner picked from the open ideas: `!bug` to Discord, a fixed DuckDNS name, the
+top 10 in the MOTD, a "tank coming" warning (it already existed in `lef_boss_spawns`; added only a heads-up
+for the next tank player), a revive vote with no admin on, repeated-griefer warnings, news inside the game,
+Spanish/English shortcuts with memorable names ("los comandos mas usados deberian estar en ingles y espaniol"),
+and an analysis of route/saferoom changes in other configs (NeoMod and AceMod have six that ZoneMod lacks;
+listed in IDEAS, nothing applied). Built as `lef_aliases`, `lef_reports` (REST in Pawn webhook to the forum,
+also a log file), `lef_news` (text generated from docs/NEWS by build_lite), `lef_votes` 1.6.0, `lef_admin_restore`
+1.2.0, `lef_tank_help` 1.1.0, `lef_ranks` 1.1.0, plus `dns-update.ps1` in l4d2-server. Found while writing the
+official name table: c12m4 is The Train Station, not "The Barn" (already in the posted Discord news). The
+owner also raised, for later: smarter survivor bots (no reviving with a tank near), a page to download
+recorded demos, and smoother play for friends on 2010s laptops. Deployed with `--no-discord` while the owner
+slept, so they can read the `(2)` news before it pings everyone.

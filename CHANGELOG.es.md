@@ -38,11 +38,41 @@ De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que s
 - **Vuelven los cambios de mapas de ZoneMod** en Dark Carnival (The Fairground, Coaster, Barns), Swamp Fever 1
   (Plank Country), Hard Rain 4 (Return to Town), The Passing 1 (Riverbank), The Sacrifice 2 (The Barge),
   No Mercy 1 (The Apartments: camino más largo por el estacionamiento), Death Toll 1 (The Turnpike) y Blood
-  Harvest 4 (The Barn). Siguen como vanilla: el ascensor de Dead Center 1, la ruta al azar de Dead Center 3,
+  Harvest 4 (The Train Station). Siguen como vanilla: el ascensor de Dead Center 1, la ruta al azar de Dead Center 3,
   el puente de The Parish 5 sin rejas.
 - **The Park (The Parish 2) ya no es "el mapa de los botiquines".** En versus el juego convierte la mitad de
   las pastillas que pone en botiquines, y ese parque tiene más lugares de pastillas que cualquier otro
   mapa. Ahí las pastillas ahora se quedan como pastillas (nuevo `lef_map_cvars`, ajustes para mapas sueltos).
+
+### Más tarde el mismo día
+
+- **Atajos en español** (nuevo `lef_aliases`): `!equipos`, `!cambiar`, `!pasar`, `!pedir`, `!votar`,
+  `!rango`, `!puntos`, `!esperar`, `!pausa`, `!listo`, `!rev` (admins)... hacen lo de los comandos de
+  siempre, con los mismos permisos. `!atajos` / `!shortcuts` los muestra; salta los nombres que otro
+  plugin ya tiene.
+- **`!bug` / `!idea`** (nuevo `lef_reports`): un reporte desde el juego se vuelve un hilo en el foro de
+  reportes de Discord, con el nombre oficial del mapa, modo, avance, hora del servidor y jugador; también
+  se guarda en `logs/lef_reports.log`. El webhook va en `secrets_server.cfg` del servidor.
+- **Novedades en el juego** (nuevo `lef_news`): después de una actualización cada jugador ve lo nuevo una
+  vez en el chat; `!novedades` / `!news`. `build_lite.py` convierte la sección más nueva de
+  `docs/NEWS.md` / `NEWS.es.md` en `configs/lef_news.cfg`, así el mismo texto va a Discord y al juego.
+  Una segunda actualización el mismo día es `## AAAA-MM-DD (2)`.
+- **Votar revivir** (`lef_votes` 1.6.0): sin admins conectados, el equipo superviviente puede votar traer
+  de vuelta a un compañero muerto (`!votar` > Revivir, usa `!revivir`).
+- **Griefers repetidos** (`lef_admin_restore` 1.2.0): las muertes solas se cuentan por campaña; desde la
+  segunda los admins leen "puede ser un griefer", y sin admins a los supervivientes se les dice cómo votar
+  revivirlo o expulsarlo.
+- **"Prepárate, vas a ser el tank"** (`lef_tank_help` 1.1.0) para el próximo tank, al 5% del lugar del
+  tank. (El aviso "tank cerca" para todos ya estaba en `lef_boss_spawns`.)
+- **Top 10 en el MOTD** (`lef_ranks` 1.1.0): `lef_ranks_web_file` escribe la página del top 10 después de
+  cada mapa con puntaje; el MOTD del servidor la muestra.
+- **Nombres oficiales de mapas** para nuestros mensajes: `plugins/include/lef_mapnames.inc` (`No Mercy 1:
+  Apartments` en vez de `c8m1_apartment`). Blood Harvest 4 es **The Train Station**, no "The Barn" como
+  se escribió antes hoy (corregido en los documentos).
+- En el repo del servidor: `dns-update.ps1` mantiene un nombre de DuckDNS en la IP pública del servidor
+  (cuando el dueño cree la cuenta), y el MOTD muestra los comandos nuevos.
+- Análisis de cambios de rutas y refugios de otras configs (NeoMod, AceMod) que ZoneMod no tiene: en
+  IDEAS, para que el dueño elija.
 
 ## 2026-12-05
 

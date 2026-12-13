@@ -73,5 +73,24 @@ etiquetas y su propia conversación, y se cierra cuando está resuelto.
 5. Para que Claude lo trabaje: copia el hilo (o el título y lo importante) en la conversación. La
    hora ayuda a encontrarlo con `tools/log_report.py`.
 
+## Reportes desde el juego (`!bug`)
+
+Con `lef_reports`, un jugador escribe `!bug el tank se trabó en la reja` (o `!idea ...`) en el chat y se
+crea un hilo en `#reportes`, con el mapa, el modo, el avance, la hora del servidor y quién lo mandó.
+
+1. En el foro `#reportes`: Editar canal > Integraciones > Webhooks > Nuevo webhook (otro distinto al de
+   novedades) > Copiar URL.
+2. En el servidor, en `l4d2/left4dead2/cfg/secrets_server.cfg` (no va a git), agrega:
+
+   ```
+   sm_cvar lef_reports_webhook "https://discord.com/api/webhooks/..."
+   ```
+
+3. Si el foro tiene activado "Requerir etiqueta al publicar", Discord rechaza los hilos del webhook que
+   no traen etiqueta. Lo más simple: desactivar esa regla y poner la etiqueta a mano al revisar. (Las
+   etiquetas automáticas necesitan su ID: `lef_reports_tag_bug` / `lef_reports_tag_idea`.)
+4. Sin webhook, o si Discord no responde, los reportes igual quedan en
+   `addons/sourcemod/logs/lef_reports.log`.
+
 Si más adelante el foro se queda corto (por ejemplo, reportes privados por un jugador que hace
 trampa), se puede sumar un bot de tickets. Para eso hay que tener un programa prendido siempre.

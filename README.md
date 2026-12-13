@@ -42,6 +42,9 @@ Every doc has a Spanish version next to it (`*.es.md`); the plugin picker is a s
 | [`lef_campaigns`](plugins/lef_campaigns/) | Campaign rotation (replaces ACS): the next campaign is voted in `!votes`; `!next` shows it. |
 | [`lef_match`](plugins/lef_match/) | Admin: keeps the scores when the map is changed inside the campaign, restart chapter, return to lobby. |
 | [`lef_tank_help`](plugins/lef_tank_help/) | `!pedirtank` asks the tank player for the tank; big notices when the tank is passed and when the control bar runs out. |
+| [`lef_aliases`](plugins/lef_aliases/) | Spanish and English shortcuts for the usual commands (`!equipos`, `!pasar`, `!votar`...); `!atajos` lists them. |
+| [`lef_reports`](plugins/lef_reports/) | `!bug` / `!idea` from the game to the Discord reports forum, with map, time and score. |
+| [`lef_news`](plugins/lef_news/) | Each player sees the latest update news once in chat; `!novedades`. |
 | [`lef_map_cvars`](plugins/lef_map_cvars/) | Game settings for single maps, put back on the others (The Park: pills stay pills, no "medkit map"). |
 | [`lef_tanktime`](plugins/lef_tanktime/) | The Taaannnk!! mutation (mutation19) for versus: port of Merc1less' Tank!Time! with Left4DHooks; idle in other modes. |
 | [`lef_mode_plugins`](plugins/lef_mode_plugins/) | Turns plugins off while a game mode is on (versus tank/boss plugins in mutation19). |

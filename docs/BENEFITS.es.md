@@ -20,8 +20,8 @@ balance que elegimos a propósito están al final.
   los dos equipos** (correcciones del repo competitivo).
 - **Turnos de tank en orden** (`l4d_tank_control_eq`) y el tank se puede pasar a un compañero que lo
   quiera (`l4d_tank_pass`): `!pedirtank` se lo pide al que lo tiene, que ve un menú grande en pantalla; al
-  nuevo tank se le avisa en grande, y todo tank recibe un aviso antes de que se acabe su barra de control
-  (`lef_tank_help`).
+  nuevo tank se le avisa en grande, todo tank recibe un aviso antes de que se acabe su barra de control, y al
+  próximo tank se le dice que se prepare cuando los supervivientes se acercan al lugar del tank (`lef_tank_help`).
 - **Equipos parejos**:
   - nadie puede unirse al equipo que ya tiene más humanos;
   - a los que entran y a los espectadores se les dice dónde hacen falta;
@@ -71,6 +71,13 @@ Silvers. Algunas que los jugadores van a notar:
   el "Español - Latinoamérica" de Steam.
 
 - **`!menu`**: todos los comandos para jugadores en un solo lugar, para que nadie tenga que memorizarlos.
+- **Atajos en español** (`lef_aliases`): `!equipos`, `!pasar`, `!votar`, `!pausa`, `!listo`... hacen lo de
+  los comandos de siempre; `!atajos` los muestra.
+- **`!bug` e `!idea`** (`lef_reports`): reportar un error o proponer una idea desde el juego. Llega al foro
+  de reportes de Discord con el mapa, la hora y el puntaje, así los admins lo encuentran.
+- **Novedades** (`lef_news`): después de una actualización, cada jugador ve lo nuevo una vez en el chat;
+  `!novedades` lo muestra otra vez. El mismo texto va a Discord.
+- **Top 10 en la página de bienvenida** (MOTD), actualizado después de cada mapa (`lef_ranks`).
 - **`!votes`**: la pantalla de votación del propio juego para:
   - cambiar de mapa, reiniciar, elegir la próxima campaña;
   - mezclar o balancear equipos;
@@ -104,7 +111,8 @@ Silvers. Algunas que los jugadores van a notar:
   mission manager).
 - **`!heal` / `!restore`** deshacen el griefing: daño de equipo, derribos, muertes por compañeros y
   objetos perdidos. **`!revivir`** trae de vuelta a quien se mató solo, con lo que tenía, así no hay que
-  reiniciar el capítulo; a los admins se les avisa cuando un superviviente muere solo.
+  reiniciar el capítulo; a los admins se les avisa cuando un superviviente muere solo, y otra vez si el mismo
+  jugador lo repite. Sin admins conectados, los supervivientes pueden votar revivirlo (`!votar` > Revivir).
 - Ajustes por modo de juego en archivos simples (`cfg/sourcemod/gamemode_cvars/<modo>.cfg`), sin
   confogl.
 - Mensajes del servidor y de conexión, con traducciones.
@@ -143,6 +151,6 @@ su config:
   - algunos ajustes del tank.
 - **Cambios de mapas**: las correcciones de mapas de Stripper de ZoneMod (exploits bloqueados, lugares
   donde trabarse, algunos props y objetos) y, desde el 2026-12-13, la mayoría de sus cambios de rutas (Dark
-  Carnival, Plank Country, Return to Town, Riverbank, The Barge, The Apartments, The Turnpike, The Barn).
+  Carnival, Plank Country, Return to Town, Riverbank, The Barge, The Apartments, The Turnpike, The Train Station).
   Quedan como vanilla: el ascensor de Hotel, la ruta al azar del Mall, The Bridge sin rejas. Los tanks y
   witches programados se mantienen. The Park ya no es "el mapa de los botiquines" (`lef_map_cvars`).

@@ -72,5 +72,24 @@ and its own conversation, and it's closed when solved.
 5. To have Claude work on one: paste the thread (or its title and the key parts) into the
    conversation. The time helps find it with `tools/log_report.py`.
 
+## Reports from the game (`!bug`)
+
+With `lef_reports`, a player types `!bug the tank got stuck on the fence` (or `!idea ...`) in chat and a
+thread is created in `#reportes`, with the map, mode, progress, server time and who sent it.
+
+1. In the `#reportes` forum: Edit channel > Integrations > Webhooks > New Webhook (a different one from
+   the news one) > Copy URL.
+2. On the server, in `l4d2/left4dead2/cfg/secrets_server.cfg` (not in git), add:
+
+   ```
+   sm_cvar lef_reports_webhook "https://discord.com/api/webhooks/..."
+   ```
+
+3. If the forum has "Require tags when posting" on, Discord refuses webhook threads without a tag. The
+   simplest: turn that rule off and tag by hand when reviewing. (Automatic tags need their ID:
+   `lef_reports_tag_bug` / `lef_reports_tag_idea`.)
+4. Without a webhook, or when Discord doesn't answer, reports still land in
+   `addons/sourcemod/logs/lef_reports.log`.
+
 If the forum falls short later (e.g. private reports about a cheating player), a ticket bot can be
 added. That needs a program running all the time.

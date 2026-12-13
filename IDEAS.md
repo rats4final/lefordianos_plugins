@@ -33,8 +33,8 @@ that changes game balance should be optional and off by default.
     one call and get "passed/failed", instead of repeating the setup each time.
   - Not for swap requests: a 1-person vote would block every other vote on the server while it's
     open, so `!swapwith` keeps its private menu.
-- **"Tank incoming" warning** (add-on to `lef_boss_spawns`): a chat/sound heads-up when survivors
-  get within a few % of the tank's flow.
+- **"Tank incoming" warning**: already in `lef_boss_spawns` (`lef_boss_warn_distance`, 5%); since
+  2026-12-13 `lef_tank_help` also tells the next tank player to get ready.
 - **Comeback scoring for vanilla versus**: chose options A and C (see below), built as
   `lef_score_info` and `lef_comeback_bonus`. Needs testing on the server.
 
@@ -379,8 +379,10 @@ competitive configs.
   without closing (a watchdog would have to ask it something every minute and kill it when it stops
   answering).
 - **A fixed name instead of the IP** (free dynamic DNS, e.g. DuckDNS): if the public IP changes, the MOTD and
-  friends' `connect` keep working.
+  friends' `connect` keep working. **Done 2026-12-13** (`dns-update.ps1` in l4d2-server; the owner still
+  makes the DuckDNS account).
 - **`!rank` top 10 in the MOTD**: `lef_ranks` writes an HTML page into `web/public/` at the end of each map.
+  **Done 2026-12-13** (`lef_ranks` 1.1.0, `lef_ranks_web_file`).
 - **FastDL from the MOTD web server**: the karma sounds (and any custom file) download from port 27080; no
   hosting needed any more.
 
@@ -394,8 +396,45 @@ competitive configs.
   tickets as a Discord forum channel, no bot.
 - **Other ideas from the same day, not started:** a weekly check on GitHub that tries the build against
   the newest reference repos and says what changed; a `!bug <text>` command that saves a player's note
-  with the map, time and score next to the error log; a watchdog for a server that freezes without
-  closing.
+  with the map, time and score next to the error log (**done 2026-12-13** as `lef_reports`, to the
+  Discord forum); a watchdog for a server that freezes without closing.
+- **Owner's ideas, 2026-12-13, not started:**
+  - **Smarter survivor bots** (a small plugin): e.g. a bot doesn't go revive someone while a tank is close
+    or in play. Relates to "survivor bot AI plugins" (waiting on the owner's pick); first check what
+    Left4DHooks' bot hooks and existing plugins (Harry's, AI_HardSI is for infected) already cover.
+  - **Download the recorded demos from a web page**: needs demo recording first (parked, see "Later");
+    then the MOTD web server (port 27080) could list `demos/` for download.
+  - **Smoother for friends on old laptops (2010s)**: most of that is the client (FPS), so a ready-made
+    `autoexec.cfg` with low settings and a short guide; on the server side, check rates and tickrate
+    settings and plugins that send a lot (glows, particles, sounds). Measure first: who lags, and is it
+    FPS or ping/loss (`net_graph 1`).
+
+### Route and saferoom changes from other configs (analysis, 2026-12-13)
+
+The owner asked which other maps could get changes like ZoneMod's reworks. We now ship every ZoneMod map
+rework except three, so the next source is the other configs in the competitive repo. Comparing their
+Stripper files with ZoneMod's, these route and saferoom changes exist in **NeoMod** and **AceMod** (the
+newest, most vanilla-minded of them) and not in ZoneMod. Nothing applied; each needs the owner's choice,
+a small `make_stripper.py` change (it only reads ZoneMod's files today) and a test on the map:
+
+1. **The Passing 2 (Underground, c6m2)**, "Plank crossing rework" (NeoMod, AceMod): survivors can't skip
+   the Red Flight bar building through the alley; a second route opens through the tunnel used in
+   survival, and the Jones & Sons building makes them go up to the top floor. Plus NeoMod's "event route
+   rework" (a ladder to the walkway at the first gate). The biggest change on the list.
+2. **Hard Rain 1 (Milltown, c4m1)**, "Playground route rework" (NeoMod): hedges and fences so the way to
+   the playground isn't a straight line; an SUV to jump the fences; infected ladders. ZoneMod already does
+   the Hard Rain 4 half of it (Return to Town, back since today).
+3. **Blood Harvest 4 (Train Station, c12m4)**, "Warehouse path rework" (NeoMod): barriers close the warehouse
+   entrances, a button in the forklift room opens them, the tank can break the office door.
+4. **The Parish 2 (Park, c5m2)**, "Event runback blocker" (AceMod): an AC unit falls and blocks running
+   back through the alley during the event; the entrance door is removed.
+5. **Dark Carnival 2 and 4**: NeoMod's fuller versions of what we now ship: more props in front of the
+   Fairground saferoom, the full "bumper cars route change" on Barns (14 parts; ZoneMod has 5).
+6. **The Parish 3 (Cemetery, c5m3)**, "Cemetery pathing" (NeoMod, AceMod): always the default versus path,
+   blocked with crypt walls. *Not recommended*: it takes away variety, like the Mall's fixed route.
+7. **Dead Center 3 (Mall)**: NeoMod/AceMod have the same saferoom route rework we keep out on purpose.
+
+Recommended to try first: 1 and 2 (they make known short maps longer without new rules).
 
 ### Left 4 Dead 2: Outbreak (to watch, 2026-11-11)
 
@@ -462,6 +501,13 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
 
 ## Done
 
+- **Shortcuts, reports, news, revive vote** (2026-12-13, later the same day, owner's picks):
+  `lef_aliases` (Spanish/English shortcuts, `!atajos`), `lef_reports` (`!bug` / `!idea` to the Discord
+  forum), `lef_news` (update news once in chat, `!novedades`; text from `docs/NEWS.md`), the revive vote
+  in `lef_votes` 1.6.0 (survivors only, when no admin is on), repeated "died on their own" warnings in
+  `lef_admin_restore` 1.2.0, the next-tank heads-up in `lef_tank_help` 1.1.0, the top 10 page in
+  `lef_ranks` 1.1.0, DuckDNS updater in l4d2-server, official map names (`plugins/include/lef_mapnames.inc`).
+  Not yet tested with players.
 - **Discord news and reports** (2026-12-13, owner's choices): after an update that passes the smoke test,
   `update_server.py` posts the new sections of `docs/NEWS.es.md` (a short text for players, written by
   hand, not the changelog) to a Discord webhook, pinging `@everyone`; the webhook lives in the server
@@ -480,7 +526,7 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
   - **`!revivir`** in `lef_admin_restore` 1.1.0: a survivor who killed themselves comes back with what they
     had; admins are told when someone dies on their own.
   - **ZoneMod map reworks back** on The Fairground, Coaster, Barns, Plank Country, Return to Town, Riverbank,
-    The Barge, The Apartments, The Turnpike and The Barn. Still out: Hotel's elevator holdout, the Mall's
+    The Barge, The Apartments, The Turnpike and The Train Station. Still out: Hotel's elevator holdout, the Mall's
     fixed route (vanilla picks upper or lower at random), The Bridge's railings.
   - **The Park (c5m2) isn't the medkit map any more**: `lef_map_cvars` keeps pills as pills there
     (`director_vs_convert_pills 0`; vanilla turns half of them into kits in versus).

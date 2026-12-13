@@ -40,8 +40,8 @@ desactivada por defecto.
     preparación cada vez.
   - No para los pedidos de cambio: una votación de 1 persona bloquearía todas las demás votaciones del
     servidor mientras está abierta, así que `!swapwith` mantiene su menú privado.
-- **Aviso de "viene el tank"** (complemento de `lef_boss_spawns`): un aviso en el chat/sonido cuando
-  los supervivientes están a pocos % del lugar del tank.
+- **Aviso de "viene el tank"**: ya está en `lef_boss_spawns` (`lef_boss_warn_distance`, 5%); desde el
+  2026-12-13 `lef_tank_help` además le avisa al próximo tank que se prepare.
 - **Puntaje de remontada para versus vanilla**: elegimos las opciones A y C (ver abajo), hechas como
   `lef_score_info` y `lef_comeback_bonus`. Falta probarlas en el servidor.
 
@@ -422,9 +422,10 @@ competitivas más pesadas.
   se congela sin cerrarse (un vigilante tendría que preguntarle algo cada minuto y matarlo cuando deje
   de responder).
 - **Un nombre fijo en vez de la IP** (DNS dinámico gratis, p. ej. DuckDNS): si la IP pública cambia, el MOTD
-  y el `connect` de los amigos siguen funcionando.
+  y el `connect` de los amigos siguen funcionando. **Hecho 2026-12-13** (`dns-update.ps1` en l4d2-server;
+  falta que el dueño cree la cuenta de DuckDNS).
 - **Top 10 de `!rank` en el MOTD**: `lef_ranks` escribe una página HTML en `web/public/` al terminar cada
-  mapa.
+  mapa. **Hecho 2026-12-13** (`lef_ranks` 1.1.0, `lef_ranks_web_file`).
 - **FastDL desde el servidor web del MOTD**: los sonidos de karma (y cualquier archivo propio) se bajan del
   puerto 27080; ya no hace falta hosting.
 
@@ -440,8 +441,49 @@ competitivas más pesadas.
   sin bot.
 - **Otras ideas del mismo día, sin empezar:** una revisión semanal en GitHub que prueba compilar contra
   lo último de los repos de referencia y dice qué cambió; un comando `!bug <texto>` que guarda la nota
-  de un jugador con el mapa, la hora y el puntaje junto al log de errores; un vigilante para un
-  servidor que se congela sin cerrarse.
+  de un jugador con el mapa, la hora y el puntaje junto al log de errores (**hecho 2026-12-13** como
+  `lef_reports`, al foro de Discord); un vigilante para un servidor que se congela sin cerrarse.
+- **Ideas del dueño, 2026-12-13, sin empezar:**
+  - **Bots supervivientes más listos** (un plugin chico): p. ej. un bot no va a levantar a alguien si hay un
+    tank cerca o en juego. Se relaciona con "plugins de IA para bots" (esperando que el dueño elija);
+    primero ver qué cubren los hooks de bots de Left4DHooks y los plugins que ya existen (los de Harry;
+    AI_HardSI es para infectados).
+  - **Descargar las demos grabadas desde una página**: primero hace falta grabar demos (en pausa, ver "Más
+    adelante"); después el servidor web del MOTD (puerto 27080) podría listar `demos/` para bajarlas.
+  - **Más fluido para los amigos con laptops viejas (de los 2010)**: casi todo es del cliente (FPS), así que
+    un `autoexec.cfg` listo con ajustes bajos y una guía corta; del lado del servidor, revisar rates y
+    tickrate y los plugins que mandan mucho (brillos, partículas, sonidos). Medir primero: quién tiene lag,
+    y si son FPS o ping/pérdida (`net_graph 1`).
+
+### Cambios de rutas y refugios de otras configs (análisis, 2026-12-13)
+
+El dueño preguntó qué otros mapas podrían tener cambios como los retrabajos de ZoneMod. Ya usamos todos
+los retrabajos de mapas de ZoneMod menos tres, así que la siguiente fuente son las otras configs del repo
+competitivo. Comparando sus archivos de Stripper con los de ZoneMod, estos cambios de rutas y refugios
+existen en **NeoMod** y **AceMod** (las más nuevas y más cercanas a vanilla) y no en ZoneMod. Nada
+aplicado; cada uno necesita que el dueño elija, un cambio chico en `make_stripper.py` (hoy solo lee los
+archivos de ZoneMod) y una prueba en el mapa:
+
+1. **The Passing 2 (Underground, c6m2)**, "Plank crossing rework" (NeoMod, AceMod): los supervivientes ya no
+   pueden saltarse el edificio del bar Red Flight por el callejón; se abre una segunda ruta por el túnel
+   que se usa en supervivencia, y en el edificio Jones & Sons tienen que subir al último piso. Más el
+   "event route rework" de NeoMod (una escalera a la pasarela en el primer portón). El cambio más grande
+   de la lista.
+2. **Hard Rain 1 (Milltown, c4m1)**, "Playground route rework" (NeoMod): setos y rejas para que el camino al
+   parque de juegos no sea una línea recta; una camioneta para saltar las rejas; escaleras para infectados.
+   ZoneMod ya hace la mitad de Hard Rain 4 (Return to Town, de vuelta desde hoy).
+3. **Blood Harvest 4 (Train Station, c12m4)**, "Warehouse path rework" (NeoMod): barreras cierran las entradas
+   del depósito, un botón en el cuarto del montacargas las abre, el tank puede romper la puerta de la oficina.
+4. **The Parish 2 (Park, c5m2)**, "Event runback blocker" (AceMod): un aire acondicionado cae y bloquea
+   volver corriendo por el callejón durante el evento; se quita la puerta de entrada.
+5. **Dark Carnival 2 y 4**: las versiones más completas de NeoMod de lo que ya usamos: más objetos frente al
+   refugio de The Fairground, el "bumper cars route change" completo en Barns (14 partes; ZoneMod tiene 5).
+6. **The Parish 3 (Cemetery, c5m3)**, "Cemetery pathing" (NeoMod, AceMod): siempre el camino normal de
+   versus, cerrado con paredes de criptas. *No recomendado*: quita variedad, como la ruta fija del Mall.
+7. **Dead Center 3 (Mall)**: NeoMod/AceMod tienen el mismo retrabajo de ruta del refugio que dejamos fuera
+   a propósito.
+
+Recomendado para probar primero: 1 y 2 (alargan mapas conocidos por cortos sin reglas nuevas).
 
 ### Left 4 Dead 2: Outbreak (para seguir de cerca, 2026-11-11)
 
@@ -509,6 +551,13 @@ Qué significa para nosotros:
 
 ## Hecho
 
+- **Atajos, reportes, novedades, votar revivir** (2026-12-13, más tarde el mismo día, elegidos por el dueño):
+  `lef_aliases` (atajos en español/inglés, `!atajos`), `lef_reports` (`!bug` / `!idea` al foro de Discord),
+  `lef_news` (novedades una vez en el chat, `!novedades`; el texto sale de `docs/NEWS.es.md`), la votación
+  de revivir en `lef_votes` 1.6.0 (solo supervivientes, cuando no hay admin), avisos de "murió solo"
+  repetido en `lef_admin_restore` 1.2.0, el aviso al próximo tank en `lef_tank_help` 1.1.0, la página del
+  top 10 en `lef_ranks` 1.1.0, el actualizador de DuckDNS en l4d2-server, nombres oficiales de mapas
+  (`plugins/include/lef_mapnames.inc`). Todavía no probado con jugadores.
 - **Novedades y reportes en Discord** (2026-12-13, elecciones del dueño): después de una actualización que
   pasa la prueba, `update_server.py` publica las secciones nuevas de `docs/NEWS.es.md` (un texto corto
   para jugadores, escrito a mano, no el registro de cambios) en un webhook de Discord, con `@everyone`;
@@ -529,7 +578,7 @@ Qué significa para nosotros:
   - **`!revivir`** en `lef_admin_restore` 1.1.0: un superviviente que se mató solo vuelve con lo que tenía;
     a los admins se les avisa cuando alguien muere solo.
   - **Vuelven los cambios de rutas de ZoneMod** en The Fairground, Coaster, Barns, Plank Country, Return to
-    Town, Riverbank, The Barge, The Apartments, The Turnpike y The Barn. Siguen fuera: el mini-evento del
+    Town, Riverbank, The Barge, The Apartments, The Turnpike y The Train Station. Siguen fuera: el mini-evento del
     ascensor de Hotel, la ruta fija del Mall (vanilla elige arriba o abajo al azar), las rejas de The Bridge.
   - **The Park (c5m2) ya no es el mapa de los botiquines**: `lef_map_cvars` deja las pastillas como
     pastillas ahí (`director_vs_convert_pills 0`; vanilla convierte la mitad en botiquines en versus).

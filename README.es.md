@@ -42,6 +42,9 @@ Cada documento tiene su versión en español al lado (`*.es.md`); el selector de
 | [`lef_campaigns`](plugins/lef_campaigns/README.es.md) | Rotación de campañas (reemplaza a ACS): la próxima campaña se vota en `!votes`; `!next` la muestra. |
 | [`lef_match`](plugins/lef_match/README.es.md) | Admin: mantiene los puntajes cuando se cambia el mapa dentro de la campaña, reiniciar capítulo, volver al lobby. |
 | [`lef_tank_help`](plugins/lef_tank_help/README.es.md) | `!pedirtank` le pide el tank al que lo tiene; avisos grandes cuando se pasa el tank y cuando se acaba la barra de control. |
+| [`lef_aliases`](plugins/lef_aliases/README.es.md) | Atajos en español e inglés para los comandos de siempre (`!equipos`, `!pasar`, `!votar`...); `!atajos` los muestra. |
+| [`lef_reports`](plugins/lef_reports/README.es.md) | `!bug` / `!idea` desde el juego al foro de reportes de Discord, con mapa, hora y puntaje. |
+| [`lef_news`](plugins/lef_news/README.es.md) | Cada jugador ve una vez en el chat las novedades de la última actualización; `!novedades`. |
 | [`lef_map_cvars`](plugins/lef_map_cvars/README.es.md) | Ajustes del juego para mapas sueltos, que vuelven en los demás (The Park: las pastillas se quedan como pastillas, sin "mapa de los botiquines"). |
 | [`lef_tanktime`](plugins/lef_tanktime/README.es.md) | La mutación Taaannnk!! (mutation19) en versus: port del Tank!Time! de Merc1less con Left4DHooks; no hace nada en otros modos. |
 | [`lef_mode_plugins`](plugins/lef_mode_plugins/README.es.md) | Apaga plugins mientras un modo de juego está activo (los de tank/jefes de versus en mutation19). |

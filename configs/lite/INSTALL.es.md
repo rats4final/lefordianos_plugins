@@ -105,6 +105,10 @@ cuáles son nuevos, y qué se registró justo antes de un crash.
 | Modo Taaannnk!! (mutation19): tiempos de aparición y reaparición, bots tank, panel, modo escopetas | `cfg/sourcemod/lef_tanktime.cfg` (datos por mapa: `addons/sourcemod/configs/lef_tanktime.cfg`) |
 | Plugins que se apagan en un modo de juego (mutation19: los de tank/jefes de versus) | `addons/sourcemod/configs/lef_mode_plugins.cfg` |
 | `!pedirtank`, cuánto tiempo tiene el del tank para responder, el aviso de barra de control baja | `cfg/sourcemod/lef_tank_help.cfg` |
+| Atajos de comandos en español/inglés | `addons/sourcemod/configs/lef_aliases.cfg` (`sm_aliases_reload`) |
+| `!bug` / `!idea` a Discord: el webhook del foro (es una contraseña: en `cfg/secrets_server.cfg`), espera, etiquetas | `cfg/sourcemod/lef_reports.cfg` |
+| Novedades en el juego: prendido/apagado, demora (el texto sale de `docs/NEWS.es.md`) | `cfg/sourcemod/lef_news.cfg` |
+| Página del top 10 para el MOTD | `lef_ranks_web_file` en `cfg/sourcemod/lef_ranks.cfg` |
 | Ajustes para mapas sueltos (The Park: las pastillas no se convierten en botiquines) | `addons/sourcemod/configs/lef_map_cvars.cfg` (`sm_mapcvars_reload`) |
 | Orden del menú `!admin` | `addons/sourcemod/configs/adminmenu_sorting.txt` |
 | Reducción de daño a bots (15%), avisos de ritmo/infectado guardado, panel de inicio y `!wait` | `cfg/sourcemod/lef_bot_protect.cfg`, `lef_game_hints.cfg`, `lef_round_start.cfg` |
