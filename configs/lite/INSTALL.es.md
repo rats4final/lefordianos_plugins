@@ -110,6 +110,7 @@ cuáles son nuevos, y qué se registró justo antes de un crash.
 | Novedades en el juego: prendido/apagado, demora (el texto sale de `docs/NEWS.es.md`) | `cfg/sourcemod/lef_news.cfg` |
 | Página del top 10 para el MOTD | `lef_ranks_web_file` en `cfg/sourcemod/lef_ranks.cfg` |
 | Mensaje de estado en Discord (webhook, dirección para entrar) | `sm_discordstatus_webhook`, `sm_discordstatus_address` con `sm_cvar` en `cfg/secrets_server.cfg` (ver [su README](../../plugins/discord_server_status/README.es.md)) |
+| Gorros de Navidad (apagar después de las fiestas) | `sm_cvar l4d2_santahat_enable 0` en `cfg/lefordianos/custom.cfg` (ver [su README](../../plugins/l4d2_santa_hats/README.es.md)) |
 | Cuándo los bots no reviven (distancia a tank / especial / común / witch) | `l4d2_sbnorevive_*_range` en `cfg/lefordianos/common.cfg` |
 | Ajustes para mapas sueltos (The Park: las pastillas no se convierten en botiquines) | `addons/sourcemod/configs/lef_map_cvars.cfg` (`sm_mapcvars_reload`) |
 | Orden del menú `!admin` | `addons/sourcemod/configs/adminmenu_sorting.txt` |

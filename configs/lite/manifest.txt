@@ -243,7 +243,7 @@ sp   @repo/alliedmodders/BatoSaiX/l4d2_sb_norevive/l4d2_sb_norevive.sp
 sp   @repo/alliedmodders/Garphyield/L4D2_WorldWideRankTracker/L4D2_WorldWideRankTracker.sp
 # CyberZoio's 1.6.1 of Silvers' Lift Music: the game's jukebox songs in elevators and on the Swamp Fever ferry.
 # Track list: configs/lite/left4dead2/addons/sourcemod/data/l4d_lift_music.cfg.
-sp   @repo/alliedmodders/CyberZoio/l4d_lift_music/l4d_lift_music.sp
+sp   cyberzoio-l4d2-plugins-public/l4d_lift_music/addons/sourcemod/scripting/l4d_lift_music.sp
 # Every melee weapon (and the riot shield) on every map: owner's choice 2026-12-13. List in lefordianos/common.cfg.
 smx  L4D2-Competitive-Rework/addons/sourcemod/plugins/optional/l4d2_melee_spawn_control.smx L4D2-Competitive-Rework/addons/sourcemod/scripting/l4d2_melee_spawn_control.sp
 
@@ -286,6 +286,11 @@ ours lef_aliases
 ours lef_reports
 ours lef_news
 ours discord_server_status
+# Christmas hats on survivors and specials (owner 2026-12-13; turn off after the holidays: l4d2_santahat_enable 0).
+# Our Spanish copy of CyberZoio's plugin. The hat model is sent to players by the server itself (sv_allowdownload).
+ours l4d2_santa_hats
+dir  cyberzoio-l4d2-plugins-public/l4d2_santa_hats/models/santahats models/santahats
+dir  cyberzoio-l4d2-plugins-public/l4d2_santa_hats/materials/models/santahats materials/models/santahats
 # Taaannnk!! (mutation19): port of Merc1less' Tank!Time!, idle in other modes. Its finale VScripts are
 # today's Valve scripts plus mutation19-only changes; its Stripper changes are merged by make_stripper.py.
 ours lef_tanktime

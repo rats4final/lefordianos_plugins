@@ -21,7 +21,6 @@ original se queda aquí, para poder compararlos siempre.
 | JustMadMan | `l4d2_who_vomit_me` | AlliedModders | — |
 | Mart | `l4d_survivordamagerestore` | AlliedModders | — |
 | Garphyield | `L4D2_WorldWideRankTracker` | AlliedModders | — |
-| CyberZoio (de SilverShot) | `l4d_lift_music` 1.6.1 | [GitHub](https://github.com/CyberZoio/cyberzoio-l4d2-plugins-public) | — |
 | BatoSaiX | `l4d2_sb_norevive` (1.7.2) | AlliedModders | — |
 | Haze_of_dream | `discord_server_status` (1.0) | AlliedModders | [`discord_server_status`](../plugins/discord_server_status/README.es.md) |
 

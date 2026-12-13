@@ -645,6 +645,11 @@ carpeta de repo); **AM** = `from_alliedmodders`. `dhooks` ya viene incluido en S
       Used instead of CyberZoio's `l4d2_unlock_melees_riotshield`, which needs `l4d_info_editor`.
   *ES: todas las armas cuerpo a cuerpo, con el escudo antidisturbios, pueden aparecer en todos los mapas
   (elección del dueño; en vanilla cada campaña tiene las suyas).*
+- [x] **Our patched copy** `l4d2_santa_hats` (CyberZoio): a Santa hat on survivors and specials for the
+      holidays; `!gorro` takes yours off, `!gorromenu` adjusts it. Players download the model (~250 KB) from
+      the server when they join. Turn off in January (`l4d2_santahat_enable 0`).
+  *ES: un gorro de Santa en supervivientes y especiales por las fiestas; `!gorro` te lo quita, `!gorromenu`
+  lo ajusta. Cada jugador baja el modelo (~250 KB) del servidor al entrar. Se apaga en enero.*
 - [x] **Our patched copy** `discord_server_status` (Haze_of_dream): one Discord message with the map,
       players and score, kept up to date while the server is on. Needs its own webhook.
   *ES: un mensaje en Discord con el mapa, los jugadores y el puntaje, al día mientras el servidor está
@@ -660,12 +665,13 @@ carpeta de repo); **AM** = `from_alliedmodders`. `dhooks` ya viene incluido en S
   but kicks everyone while a slot is held unless `sv_maxplayers` is set, and only helps on a full server),
   CyberZoio's `server_optimizer` (removes doors, glass and loose props: not vanilla, and could remove what
   ZoneMod adds), `l4d2_antibhop` (we already block bunny-hopping with `l4d2_nobhaps`), `survivorid` (a library), CyberZoio's anti-rush,
-  shop and gift plugins.
+  shop and gift plugins, and his `l4d2_xmas` (snow on every map: heavy for old laptops; kept as an idea).
   *ES: revisados el 2026-12-13, mandados por el dueño (detalles en IDEAS): `crash_slots` (guarda el lugar
   al que crashea, pero echa a todos mientras hay un lugar guardado si no se fija `sv_maxplayers`, y solo
   sirve con el servidor lleno), el `server_optimizer` de CyberZoio (quita puertas, vidrios y objetos
   sueltos: no es vanilla, y podría quitar lo que agrega ZoneMod), `l4d2_antibhop` (ya frenamos el bunnyhop con `l4d2_nobhaps`),
-  `survivorid` (una librería), y el anti-rush, la tienda y los regalos de CyberZoio.*
+  `survivorid` (una librería), el anti-rush, la tienda y los regalos de CyberZoio, y su `l4d2_xmas` (nieve en todos los mapas: pesada
+  para laptops viejas; queda como idea).*
 - `Console_Spam_Patches`: already in section 2 (the competitive repo's copy is newer).
   *ES: ya está en la sección 2 (la copia del repo competitivo es más nueva).*
 - `Dissolve_Infected`: cosmetic; the competitive repo's ragdoll remover covers the useful part.

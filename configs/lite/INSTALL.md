@@ -109,6 +109,7 @@ are new, and what was logged right before a crash.
 | In-game news: on/off, delay (the text itself comes from `docs/NEWS.md`) | `cfg/sourcemod/lef_news.cfg` |
 | Top 10 web page for the MOTD | `lef_ranks_web_file` in `cfg/sourcemod/lef_ranks.cfg` |
 | Discord status message (webhook, address to connect) | `sm_discordstatus_webhook`, `sm_discordstatus_address` with `sm_cvar` in `cfg/secrets_server.cfg` (see [its README](../../plugins/discord_server_status/README.md)) |
+| Christmas hats on/off (turn off after the holidays) | `sm_cvar l4d2_santahat_enable 0` in `cfg/lefordianos/custom.cfg` (see [its README](../../plugins/l4d2_santa_hats/README.md)) |
 | When bots don't revive (tank / special / common / witch distance) | `l4d2_sbnorevive_*_range` in `cfg/lefordianos/common.cfg` |
 | Settings for single maps (The Park: pills aren't turned into kits) | `addons/sourcemod/configs/lef_map_cvars.cfg` (`sm_mapcvars_reload`) |
 | Order of the `!admin` menu | `addons/sourcemod/configs/adminmenu_sorting.txt` |
