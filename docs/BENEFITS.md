@@ -93,6 +93,7 @@ Silvers. Some players will notice:
   for versus (Tank!Time!): respawn timers, the same tank spots in both halves, `!slayme` when incapped.
   The versus tank/boss plugins step aside while it runs.
 - Pass pills with Reload; hittables glow while a tank is up; dead commons' ragdolls disappear.
+- **Santa hats** for the holidays (each player can take theirs off with `!gorro`).
 - The game's jukebox songs play in elevators and on the Swamp Fever ferry.
 - **Smarter survivor bots**: they don't go revive someone while a tank or a special infected is near.
 - **Server status on Discord**: one message with the map, who's playing and the score, while the server is on.

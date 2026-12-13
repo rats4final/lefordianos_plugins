@@ -90,6 +90,9 @@ From the owner's night with friends: passing the tank "didn't work", griefers ki
   "server rank" display; decorative), `l4d_lift_music` (Silvers', CyberZoio's 1.6.1) with the game's six
   jukebox songs, and every melee weapon plus the riot shield on every map through the competitive repo's
   `l4d2_melee_spawn_control` (CyberZoio's unlock plugin needs `l4d_info_editor`, which we don't have).
+- **Santa hats** for the holidays (`l4d2_santa_hats`, our copy of CyberZoio's with Spanish chat and menus
+  instead of Portuguese); the server sends the hat model itself. Lift music now builds from the new
+  reference repo `cyberzoio-l4d2-plugins-public` instead of a copy; Silvers' info editor is pinned too.
 - **For slow PCs**: `l4d_fire_glow`, `l4d_explosive_flash` and `Enhanced_Throwables` left the package
   (dynamic lights). In the server repo: a `/rendimiento` guide page with a downloadable `autoexec.cfg`
   (`serve.ps1` serves `.cfg` files), linked from the MOTD.

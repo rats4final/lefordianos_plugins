@@ -50,6 +50,7 @@ Guardados sin cambios en [`alliedmodders/`](alliedmodders/), una carpeta por aut
 | Mart | Restore Mission Survivor Damage on Reconnect (`l4d_survivordamagerestore`) | 1.0.1 | [t=353361](https://forums.alliedmods.net/showthread.php?t=353361) |
 | Garphyield | L4D2 Server World Wide Rank & Tracker (`L4D2_WorldWideRankTracker`) | 1.0 | AlliedModders (descargado el 2026-12-13) |
 | SilverShot (Silvers); 1.6.1 by CyberZoio | Lift Music (`l4d_lift_music`) | 1.6.1 | [t=157267](https://forums.alliedmods.net/showthread.php?t=157267), [CyberZoio's repo](https://github.com/CyberZoio/cyberzoio-l4d2-plugins-public) |
+| CyberZoio | L4D2 Santa Hats (`l4d2_santa_hats`) | 1.5.3 | [GitHub](https://github.com/CyberZoio/cyberzoio-l4d2-plugins-public) |
 | BatoSaiX | Survivor Bots - No Revive Under Threat (`l4d2_sb_norevive`) | 1.7.2 | AlliedModders (descargado el 2026-12-13) |
 | Haze_of_dream | Discord Server Status (`discord_server_status`) | 1.0 | AlliedModders (descargado el 2026-12-13) |
 | NoroHime | Announce Health (`l4d_announce_healer`) | 1.2.1 | [Perfil de Steam](https://steamcommunity.com/id/NoroHime/) |
@@ -82,6 +83,7 @@ Guardados sin cambios en [`alliedmodders/`](alliedmodders/), una carpeta por aut
 | `l4d_tank_control_eq` (parchado) | L4D2 Tank Control de arti, con Sheo, Sir y Altair-Sossai (repo competitivo) |
 | `l4d_tank_pass` (parchado) | Tank Pass de Harry Potter (fbef0102) |
 | `discord_server_status` (parchado) | Discord Server Status de Haze_of_dream |
+| `l4d2_santa_hats` (parchado) | L4D2 Santa Hats de CyberZoio; modelo del gorro B.M.O.C. de Valve (TF2), preparado por Noel TF2 ([GameBanana 206125](https://gamebanana.com/mods/206125)) |
 | `lef_tank_help` | Usa el pase de `l4d_tank_pass` de Harry Potter y las barras de control de `l4d_tank_control_eq` |
 | `lef_tanktime` | Port del Tank!Time! de Merc1less: sus reglas de juego, datos de mapas, cambios de mapas de Stripper y cambios de VScripts. Frases en español en parte de la traducción de Torpedo |
 

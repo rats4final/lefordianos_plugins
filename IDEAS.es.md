@@ -490,8 +490,15 @@ competitivas más pesadas.
       firmas de Windows, así que usamos ese.
     - No agregados: `l4d2_antibhop` (el `l4d2_nobhaps` de ZoneMod ya frena el bunnyhop), `survivorid` (una librería), el anti-rush de
       CyberZoio (castiga al que se adelanta: cambio de reglas), tienda / regalos (no vanilla), y copias del
-      temporizador de rescate y lockdown de Harry. Navidad (`l4d2_santa_hats`, `l4d2_xmas`): explicados al
-      dueño, esperando su elección.
+      temporizador de rescate y lockdown de Harry. Navidad: `l4d2_santa_hats` agregado (nuestra copia en
+      español; el servidor manda el modelo solo), `l4d2_xmas` queda como idea más abajo.
+    - El `l4d_info_editor` de Silvers ahora es un repo de referencia (`Mission_and_Weapons-Info_Editor`, link
+      del dueño). Todavía no se usa; es la herramienta general si alguna vez hay que cambiar datos de la
+      campaña o de las armas.
+- [ ] **Nieve y saludos de Navidad** (`l4d2_xmas` de CyberZoio, idea para el próximo diciembre): nieve en todas
+  las zonas abiertas, saludos cada 5 minutos, deseos con `!xmas`, una canción navideña para todos puesta por un
+  admin. La nieve son hasta 25 entidades de precipitación a densidad máxima, lo que cuesta FPS en las laptops
+  viejas que acabamos de ajustar: si se agrega, bajar `xmas_snow_density` o apagar la nieve.
 
 - **Cambios de rutas y refugios en los mapas**: lo que usamos, lo que NeoMod/AceMod tienen y ZoneMod no, y nuestras
   propias ideas, para decidir en [docs/MAPS.es.md](docs/MAPS.es.md) (análisis 2026-12-13).

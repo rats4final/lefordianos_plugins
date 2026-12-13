@@ -96,6 +96,10 @@ De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que s
   seis canciones de la rocola del juego, y todas las armas cuerpo a cuerpo con el escudo en todos los mapas
   con el `l4d2_melee_spawn_control` del repo competitivo (el plugin de CyberZoio necesita `l4d_info_editor`,
   que no tenemos).
+- **Gorros de Santa** por las fiestas (`l4d2_santa_hats`, nuestra copia del de CyberZoio con chat y menús
+  en español en vez de portugués); el servidor manda el modelo del gorro solo. La música de ascensor ahora
+  se compila desde el nuevo repo de referencia `cyberzoio-l4d2-plugins-public` en vez de una copia; también
+  quedó fijado el info editor de Silvers.
 - **Para PCs lentas**: `l4d_fire_glow`, `l4d_explosive_flash` y `Enhanced_Throwables` salieron del paquete
   (luces dinámicas). En el repo del servidor: una página guía `/rendimiento` con un `autoexec.cfg` para
   bajar (`serve.ps1` sirve archivos `.cfg`), con link en el MOTD.

@@ -99,6 +99,7 @@ Silvers. Algunas que los jugadores van a notar:
   mitades, `!slayme` estando caído. Los plugins de tank/jefes de versus se hacen a un lado mientras corre.
 - Pasar pastillas con Recargar; los objetos golpeables brillan mientras hay tank; los cadáveres de los
   comunes desaparecen.
+- **Gorros de Santa** por las fiestas (cada uno puede quitarse el suyo con `!gorro`).
 - Las canciones de la rocola del juego suenan en los ascensores y en el ferry de Swamp Fever.
 - **Bots más listos**: no van a revivir a nadie si hay un tank o un infectado especial cerca.
 - **Estado del servidor en Discord**: un mensaje con el mapa, quién juega y el puntaje, mientras está prendido.

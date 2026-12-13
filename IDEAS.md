@@ -441,7 +441,14 @@ competitive configs.
       `l4d2_melee_spawn_control` does the same mission-list change with Windows signatures, so we use it.
     - Not added: `l4d2_antibhop` (ZoneMod's `l4d2_nobhaps` already blocks bunny-hopping), `survivorid` (a library), CyberZoio's anti-rush
       (punishes rushers: a rules change), shop / gifts (not vanilla), and copies of Harry's rescue timer and
-      lockdown. Christmas (`l4d2_santa_hats`, `l4d2_xmas`): explained to the owner, waiting on the choice.
+      lockdown. Christmas: `l4d2_santa_hats` added (our Spanish copy; the
+      server sends the model itself), `l4d2_xmas` parked as an idea below.
+    - Silvers' `l4d_info_editor` is now a reference repo (`Mission_and_Weapons-Info_Editor`, link from the
+      owner). Not used yet; it is the general tool if we ever need to change mission or weapon data.
+- [ ] **Christmas snow and greetings** (CyberZoio's `l4d2_xmas`, idea for next December): snow on every outdoor
+  area, greetings every 5 minutes, `!xmas` wishes, an admin Christmas song for everyone. The snow is up to 25
+  precipitation entities at full density, which costs FPS on the old laptops we just tuned for: if added,
+  lower `xmas_snow_density` or turn the snow off.
 
 - **Route and saferoom changes on maps**: what we use, what NeoMod/AceMod have that ZoneMod doesn't, and our own
   ideas, to decide in [docs/MAPS.md](docs/MAPS.md) (analysis 2026-12-13).

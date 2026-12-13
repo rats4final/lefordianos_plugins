@@ -234,3 +234,8 @@ display, which Valve stopped feeding. The melee unlock needed Silvers' `l4d_info
 references, so the competitive repo's `l4d2_melee_spawn_control` does the job. Lift music ships with an
 empty track list; the client's loose `sound/music/flu/jukebox/` has six songs (one Christmas), so no
 download is needed (the dedicated server has no sounds, so the client install was where to look).
+Santa hats went in for the holidays; CyberZoio's chat and menus were Portuguese in the code, so we carry a
+Spanish copy. The server already had `sv_allowdownload 1`, so it sends the 250 KB model itself and FastDL is
+still not needed. His Christmas snow plugin was left as an idea: snow everywhere is the opposite of the
+laptop work done the same night. The owner sent the link to Silvers' info editor; it and CyberZoio's repo are
+now pinned reference repos.
