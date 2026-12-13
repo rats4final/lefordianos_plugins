@@ -19,7 +19,9 @@ balance que elegimos a propósito están al final.
 - **Misma ruta de escape, mismos autos con alarma y mismas clases de primer golpe de los infectados para
   los dos equipos** (correcciones del repo competitivo).
 - **Turnos de tank en orden** (`l4d_tank_control_eq`) y el tank se puede pasar a un compañero que lo
-  quiera (`l4d_tank_pass`).
+  quiera (`l4d_tank_pass`): `!pedirtank` se lo pide al que lo tiene, que ve un menú grande en pantalla; al
+  nuevo tank se le avisa en grande, y todo tank recibe un aviso antes de que se acabe su barra de control
+  (`lef_tank_help`).
 - **Equipos parejos**:
   - nadie puede unirse al equipo que ya tiene más humanos;
   - a los que entran y a los espectadores se les dice dónde hacen falta;
@@ -101,7 +103,8 @@ Silvers. Algunas que los jugadores van a notar:
 - **Cambiar el mapa dentro de la campaña mantiene los puntajes** (reiniciar capítulo, *Cambiar mapa*,
   mission manager).
 - **`!heal` / `!restore`** deshacen el griefing: daño de equipo, derribos, muertes por compañeros y
-  objetos perdidos.
+  objetos perdidos. **`!revivir`** trae de vuelta a quien se mató solo, con lo que tenía, así no hay que
+  reiniciar el capítulo; a los admins se les avisa cuando un superviviente muere solo.
 - Ajustes por modo de juego en archivos simples (`cfg/sourcemod/gamemode_cvars/<modo>.cfg`), sin
   confogl.
 - Mensajes del servidor y de conexión, con traducciones.
@@ -139,5 +142,7 @@ su config:
   - una horda forzada si los infectados esperan demasiado para atacar;
   - algunos ajustes del tank.
 - **Cambios de mapas**: las correcciones de mapas de Stripper de ZoneMod (exploits bloqueados, lugares
-  donde trabarse, algunos props y objetos), sin sus reworks especiales de eventos. Los tanks y witches
-  programados se mantienen.
+  donde trabarse, algunos props y objetos) y, desde el 2026-12-13, la mayoría de sus cambios de rutas (Dark
+  Carnival, Plank Country, Return to Town, Riverbank, The Barge, The Apartments, The Turnpike, The Barn).
+  Quedan como vanilla: el ascensor de Hotel, la ruta al azar del Mall, The Bridge sin rejas. Los tanks y
+  witches programados se mantienen. The Park ya no es "el mapa de los botiquines" (`lef_map_cvars`).

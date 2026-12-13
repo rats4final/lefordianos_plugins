@@ -70,7 +70,9 @@ Guardados sin cambios en [`alliedmodders/`](alliedmodders/), una carpeta por aut
 | `pause` (parchado) | Pause plugin de CanadaRox, Sir, Forgetest y A1m` (repo competitivo) |
 | `l4d_thirdpersonshoulderblock` (parchado) | Thirdpersonshoulder Block de Don (repo competitivo) |
 | `si_class_announce` (parchado) | Special Infected Class Announce de Tabun y Forgetest (repo competitivo) |
-| `l4d_tank_control_eq` | L4D2 Tank Control de arti, con Sheo, Sir y Altair-Sossai (una línea cambiada) |
+| `l4d_tank_control_eq` (parchado) | L4D2 Tank Control de arti, con Sheo, Sir y Altair-Sossai (repo competitivo) |
+| `l4d_tank_pass` (parchado) | Tank Pass de Harry Potter (fbef0102) |
+| `lef_tank_help` | Usa el pase de `l4d_tank_pass` de Harry Potter y las barras de control de `l4d_tank_control_eq` |
 | `lef_tanktime` | Port del Tank!Time! de Merc1less: sus reglas de juego, datos de mapas, cambios de mapas de Stripper y cambios de VScripts. Frases en español en parte de la traducción de Torpedo |
 
 Si falta algo o un crédito está mal, avísennos y lo corregimos.

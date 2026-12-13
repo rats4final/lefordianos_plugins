@@ -157,3 +157,26 @@ server doesn't tick; **never run with players**) and `tools/update_server.py` (f
 pulled three waiting commits and passed). The package with `lef_match` 1.1.0 was pushed to l4d2-server but not
 pulled on F:, so the owner decides when the untested recovery goes live. The owner wants update news posted to
 their Discord later (IDEAS, server ideas).
+
+**2026-12-13:** after a night with friends the owner reported: passing the tank "doesn't work" and randoms
+never notice offers; a quick way to ask for the tank; a quick revive for griefers who kill themselves; ZoneMod
+map reworks ("Sonnet" in the voice note = ZoneMod) on more maps; no sure tank on every finale; The Park
+(c5m2) has far too many kits. Findings: (1) `lef_votes`' tank vote runs Harry's `sm_forcepass` from the
+console, which upstream ignores (`if (client && args)`); the logs show Bad's voting four times on 10-04,
+nothing happening. (2) Our `l4d_tank_control_eq` refills a human tank's meter on every `TryOfferingTankBot`
+(the ZoneMod "second bar"), and Harry's plugin passes through that function during a finale event, so
+`!pass` there only refilled the bar. (3) Harry's quick pass set the game's pass count so the receiver had
+one bar. (4) `lef_boss_spawns` skipped finales and `witch_and_tankifier` forces a flow tank on every
+non-static map, so finales always had one. (5) c5m2's versus lump has no extra kit entities (the survival
+kits are templated, survival only); the kits come from vanilla `director_vs_convert_pills 0.5` (a hidden
+cvar, "fraction of pills converted to kits in vs"; ZoneMod sets 0) on the park's ~45 pill spots. Done: patched
+copy `plugins/l4d_tank_pass` (console force-pass; quick pass keeps the pass count, full meter), tank control
+lef2 (no refill when the meter isn't empty), `l4d_tank_pass_confirm 0` (owner chose direct pass with a big
+notice), new `lef_tank_help` (`!pedirtank` asks the holder, not the rotation; pass notice; low-bar and last-bar
+warnings; off in mutation19), `lef_boss_skip_finales 0` (finales roll 60/50), `lef_admin_restore` 1.1.0
+(`!revivir` from a 1-second life snapshot; "died on their own" heads-up, no `kill` block), new `lef_map_cvars`
+(per-map cvars set in `OnMapInit`, c5m2 only). Map reworks: the owner first answered by codes, then
+confirmed with official names: back on c2m2-c2m4, c3m1, c4m4, c6m1, c7m2, c8m1, c10m1, c12m4; still out
+c1m1 elevator, c1m3 (vanilla's random upper/lower route stays), c5m5 railings. c1m1's railings were already
+in (PROPS section). Nothing tested in game yet. The owner also asked again for Discord update posts, plus a
+small ticket system for bug reports and ideas (not started).

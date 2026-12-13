@@ -29,7 +29,7 @@ Cada documento tiene su versión en español al lado (`*.es.md`); el selector de
 | [`lef_boss_spawns`](plugins/lef_boss_spawns/README.es.md) | Probabilidad de tank/witch por mapa, mismo lugar de aparición para ambos equipos, % anunciado. |
 | [`lef_score_info`](plugins/lef_score_info/README.es.md) | Explica los puntajes de versus: cuánto vale el mapa, la diferencia, qué hace falta para remontar, mapas ganados. No cambia puntos. |
 | [`lef_comeback_bonus`](plugins/lef_comeback_bonus/README.es.md) | El equipo que va perdiendo gana un bono limitado sobre la distancia que recorre. En pausa: no va en el paquete lite. |
-| [`lef_admin_restore`](plugins/lef_admin_restore/README.es.md) | `!heal`, y `!restore` para deshacer lo que los compañeros le hicieron a un superviviente (vida, derribos, muertes, objetos). |
+| [`lef_admin_restore`](plugins/lef_admin_restore/README.es.md) | `!heal`, `!restore` para deshacer lo que los compañeros le hicieron a un superviviente (vida, derribos, muertes, objetos), y `!revivir` para traer de vuelta a quien se mató solo. |
 | [`lef_saferoom_doors`](plugins/lef_saferoom_doors/README.es.md) | Anuncia quién abrió la puerta del refugio inicial y quién cerró la final con compañeros afuera. |
 | [`lef_t1_mode`](plugins/lef_t1_mode/README.es.md) | Modo solo armas T1 que se prende y apaga (cvar, admin o votación `!t1`), configurable. |
 | [`lef_client_cvars`](plugins/lef_client_cvars/README.es.md) | Expulsa a quien tenga cvars de cliente que dan ventaja (brillo total, sin niebla...); la lista de ZoneMod, sin confogl. |
@@ -40,13 +40,16 @@ Cada documento tiene su versión en español al lado (`*.es.md`); el selector de
 | [`lef_bot_protect`](plugins/lef_bot_protect/README.es.md) | Los bots sobrevivientes reciben 15% menos daño de los jugadores infectados, para que no sean muertes gratis. |
 | [`lef_campaigns`](plugins/lef_campaigns/README.es.md) | Rotación de campañas (reemplaza a ACS): la próxima campaña se vota en `!votes`; `!next` la muestra. |
 | [`lef_match`](plugins/lef_match/README.es.md) | Admin: mantiene los puntajes cuando se cambia el mapa dentro de la campaña, reiniciar capítulo, volver al lobby. |
+| [`lef_tank_help`](plugins/lef_tank_help/README.es.md) | `!pedirtank` le pide el tank al que lo tiene; avisos grandes cuando se pasa el tank y cuando se acaba la barra de control. |
+| [`lef_map_cvars`](plugins/lef_map_cvars/README.es.md) | Ajustes del juego para mapas sueltos, que vuelven en los demás (The Park: las pastillas se quedan como pastillas, sin "mapa de los botiquines"). |
 | [`lef_tanktime`](plugins/lef_tanktime/README.es.md) | La mutación Taaannnk!! (mutation19) en versus: port del Tank!Time! de Merc1less con Left4DHooks; no hace nada en otros modos. |
 | [`lef_mode_plugins`](plugins/lef_mode_plugins/README.es.md) | Apaga plugins mientras un modo de juego está activo (los de tank/jefes de versus en mutation19). |
 | [`lef_ranks`](plugins/lef_ranks/README.es.md) | Ranking por mapas ganados (Elo, adaptado a equipos): `!rank`, `!top`; alimenta la mezcla balanceada. |
 | [`lef_steam_bans`](plugins/lef_steam_bans/README.es.md) | Avisa a los admins cuando alguien que entra tiene baneos VAC, de juego o de la comunidad (solo baneos, nada más). Necesita REST in Pawn y una clave de la API de Steam. |
 | [`lef_karma_sounds`](plugins/lef_karma_sounds/README.es.md) | Nuestro propio sonido al azar en los karma kills (necesita FastDL, ver [docs/FASTDL.es.md](docs/FASTDL.es.md)). |
 | [`l4d2_tank_horde_monitor`](plugins/l4d2_tank_horde_monitor/README.es.md) | Copia parchada del tank horde monitor del repo competitivo, con interruptor y recordatorio de la regla. |
-| [`l4d_tank_control_eq`](plugins/l4d_tank_control_eq/README.es.md) | Copia parchada de la rotación de tank del repo competitivo que ya no necesita Ready-Up. |
+| [`l4d_tank_control_eq`](plugins/l4d_tank_control_eq/README.es.md) | Copia parchada de la rotación de tank del repo competitivo: no necesita Ready-Up, y `!pass` funciona durante el evento final. |
+| [`l4d_tank_pass`](plugins/l4d_tank_pass/README.es.md) | Copia parchada del pase de tank de Harry Potter: la votación "elegir el tank" funciona, y pasar no gasta una barra de control. |
 | [`l4d_thirdpersonshoulderblock`](plugins/l4d_thirdpersonshoulderblock/README.es.md) | Copia parchada del bloqueo de tercera persona del repo competitivo: le dice al jugador por qué lo pasaron a espectadores y cómo volver. |
 
 ## Compilar

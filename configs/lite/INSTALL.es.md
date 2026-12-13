@@ -104,6 +104,8 @@ cuáles son nuevos, y qué se registró justo antes de un crash.
 | Mantener puntajes cuando un admin cambia el mapa dentro de la campaña (`lef_match_keep_scores`), segundos de aviso | `cfg/sourcemod/lef_match.cfg` |
 | Modo Taaannnk!! (mutation19): tiempos de aparición y reaparición, bots tank, panel, modo escopetas | `cfg/sourcemod/lef_tanktime.cfg` (datos por mapa: `addons/sourcemod/configs/lef_tanktime.cfg`) |
 | Plugins que se apagan en un modo de juego (mutation19: los de tank/jefes de versus) | `addons/sourcemod/configs/lef_mode_plugins.cfg` |
+| `!pedirtank`, cuánto tiempo tiene el del tank para responder, el aviso de barra de control baja | `cfg/sourcemod/lef_tank_help.cfg` |
+| Ajustes para mapas sueltos (The Park: las pastillas no se convierten en botiquines) | `addons/sourcemod/configs/lef_map_cvars.cfg` (`sm_mapcvars_reload`) |
 | Orden del menú `!admin` | `addons/sourcemod/configs/adminmenu_sorting.txt` |
 | Reducción de daño a bots (15%), avisos de ritmo/infectado guardado, panel de inicio y `!wait` | `cfg/sourcemod/lef_bot_protect.cfg`, `lef_game_hints.cfg`, `lef_round_start.cfg` |
 | Nombre del servidor, RCON, región, lobby/matchmaking, addons | `cfg/server.cfg` (empieza desde `cfg/server.example.cfg`) |

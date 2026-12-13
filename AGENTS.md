@@ -87,6 +87,12 @@ After moving a pin in `refs.txt`: run `upstream_diff.py` (port what changed, the
 - Some cvars are hidden from cfg files in L4D2 ("Unknown command"), e.g. `sv_allowdownload`,
   `sv_downloadurl`: set them with `sm_cvar`.
 - l4d2util defines `TEAM_SPECTATOR`/`TEAM_SURVIVOR`; don't redefine them when including it.
+- Our `l4d_tank_control_eq` refills a human tank's meter on `L4D_OnTryOfferingTankBot` (the "second bar")
+  instead of passing; anything that hands the tank over through that function must have a non-empty meter
+  (our lef2 patch lets those through). Harry's `sm_forcepass`/`sm_taketank` ignored the server console
+  upstream: our `plugins/l4d_tank_pass` fixes force-pass only.
+- `director_vs_convert_pills` (hidden, default 0.5) turns half the pills into first aid kits in versus;
+  set per map with `lef_map_cvars` (it applies in `OnMapInit`, before items are placed).
 - Folders starting with `-` or containing spaces (`-L4D-L4D2-Enhanced-Throwables`, `left 4 fix`,
   `The Last Stand`) need `./` or quotes in shell commands and the manifest.
 - Stripper entries without a mode line inherit the previous `filter:`/`add:`/`modify:`;
@@ -142,18 +148,19 @@ After moving a pin in `refs.txt`: run `upstream_diff.py` (port what changed, the
 - WSL machine with 16 GB shared with other work: check `free -g` before heavy runs.
   Builds here are light.
 
-## Where things stand (2026-12-05)
+## Where things stand (2026-12-13)
 
 The full dated story (what broke, what was tried, why each choice was made) is in
 [docs/HISTORY.md](docs/HISTORY.md): read it before revisiting an old decision. This is the short version.
 
-**In use.** The lite package (186 plugins) has run on the owner's server since 2026-10-03, with up to 8
+**In use.** The lite package (188 plugins) has run on the owner's server since 2026-10-03, with up to 8
 friends. Ours: `lef_teams_panel`, `lef_boss_spawns`, `lef_score_info`, `lef_admin_restore`,
 `lef_saferoom_doors`, `lef_t1_mode`, `lef_karma_sounds`, `lef_client_cvars`, `lef_votes`, `lef_menu`,
 `lef_round_start`, `lef_game_hints`, `lef_bot_protect`, `lef_steam_bans`, `lef_ranks`, `lef_campaigns`
 (replaced rikka's ACS), `lef_match` (1.1.0 also brings the match back after a crash: **never run, needs a
 real test with a friend**), `lef_tanktime` + `lef_mode_plugins` (Taaannnk!!, mutation19; played
-with friends, works, no issues: owner, 2026-12-05). Patched copies of other people's plugins are listed in `tools/patched.txt`.
+with friends, works, no issues: owner, 2026-12-05). Added 2026-12-13, untested in game: `lef_tank_help` (`!pedirtank`, tank
+notices), `lef_map_cvars` (per-map cvars; c5m2 pills), `lef_admin_restore` 1.1.0 (`!revivir`). Patched copies of other people's plugins are listed in `tools/patched.txt`.
 `lef_comeback_bonus` exists but is not in the package (a balance change nobody has chosen yet).
 
 **The owner's server.** Windows, on the owner's PC: `F:\L4D2SERVER2026\l4d2-server` (WSL `/mnt/f/...`),

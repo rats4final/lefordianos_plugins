@@ -29,7 +29,7 @@ Every doc has a Spanish version next to it (`*.es.md`); the plugin picker is a s
 | [`lef_boss_spawns`](plugins/lef_boss_spawns/) | Per-map tank/witch chance, same spawn spot for both teams, flows announced. |
 | [`lef_score_info`](plugins/lef_score_info/) | Explains versus scores: map value, gap, what's needed to come back, map wins. No point changes. |
 | [`lef_comeback_bonus`](plugins/lef_comeback_bonus/) | The trailing team earns a capped bonus on the distance it covers. Parked: not in the lite package. |
-| [`lef_admin_restore`](plugins/lef_admin_restore/) | `!heal`, and `!restore` to undo what teammates did to a survivor (HP, incaps, team kills, items). |
+| [`lef_admin_restore`](plugins/lef_admin_restore/) | `!heal`, `!restore` to undo what teammates did to a survivor (HP, incaps, team kills, items), and `!revivir` to bring back someone who killed themselves. |
 | [`lef_saferoom_doors`](plugins/lef_saferoom_doors/) | Announces who opened the start saferoom door and who closed the end one with teammates outside. |
 | [`lef_t1_mode`](plugins/lef_t1_mode/) | Switchable T1-only weapons mode (cvar, admin or `!t1` vote), configurable. |
 | [`lef_client_cvars`](plugins/lef_client_cvars/) | Kicks players whose client cvars give an advantage (fullbright, no fog...); ZoneMod's list, without confogl. |
@@ -40,13 +40,16 @@ Every doc has a Spanish version next to it (`*.es.md`); the plugin picker is a s
 | [`lef_bot_protect`](plugins/lef_bot_protect/) | Survivor bots take 15% less damage from infected players, so they aren't free kills. |
 | [`lef_campaigns`](plugins/lef_campaigns/) | Campaign rotation (replaces ACS): the next campaign is voted in `!votes`; `!next` shows it. |
 | [`lef_match`](plugins/lef_match/) | Admin: keeps the scores when the map is changed inside the campaign, restart chapter, return to lobby. |
+| [`lef_tank_help`](plugins/lef_tank_help/) | `!pedirtank` asks the tank player for the tank; big notices when the tank is passed and when the control bar runs out. |
+| [`lef_map_cvars`](plugins/lef_map_cvars/) | Game settings for single maps, put back on the others (The Park: pills stay pills, no "medkit map"). |
 | [`lef_tanktime`](plugins/lef_tanktime/) | The Taaannnk!! mutation (mutation19) for versus: port of Merc1less' Tank!Time! with Left4DHooks; idle in other modes. |
 | [`lef_mode_plugins`](plugins/lef_mode_plugins/) | Turns plugins off while a game mode is on (versus tank/boss plugins in mutation19). |
 | [`lef_ranks`](plugins/lef_ranks/) | Ranking from map wins (Elo, adapted to teams): `!rank`, `!top`; feeds the balanced shuffle. |
 | [`lef_steam_bans`](plugins/lef_steam_bans/) | Tells admins when a joining player has VAC, game or community bans (bans only, nothing else). Needs REST in Pawn and a Steam API key. |
 | [`lef_karma_sounds`](plugins/lef_karma_sounds/) | Our own random sound on karma kills (needs FastDL, see [docs/FASTDL.md](docs/FASTDL.md)). |
 | [`l4d2_tank_horde_monitor`](plugins/l4d2_tank_horde_monitor/) | Patched copy of the competitive repo's tank horde monitor with an on/off switch and a rule reminder. |
-| [`l4d_tank_control_eq`](plugins/l4d_tank_control_eq/) | Patched copy of the competitive repo's tank rotation that no longer requires Ready-Up. |
+| [`l4d_tank_control_eq`](plugins/l4d_tank_control_eq/) | Patched copy of the competitive repo's tank rotation: no Ready-Up needed, and `!pass` works during a finale event. |
+| [`l4d_tank_pass`](plugins/l4d_tank_pass/) | Patched copy of Harry Potter's tank pass: the "choose the tank" vote works, and a pass doesn't eat a control bar. |
 | [`l4d_thirdpersonshoulderblock`](plugins/l4d_thirdpersonshoulderblock/) | Patched copy of the competitive repo's third person block: tells the player why they were moved to spectators and how to come back. |
 
 ## Building

@@ -6,6 +6,39 @@ Lo que se hizo, por fecha. Los detalles y razones
 están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores está en
 [docs/BENEFITS.es.md](docs/BENEFITS.es.md).
 
+## 2026-12-13
+
+De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que se suicidan, y mapas.
+
+- **La votación "elegir el tank" funciona.** Cuando ya había un tank en juego, la votación le pedía a
+  `l4d_tank_pass` de Harry Potter que lo pasara desde la consola del servidor, y ese plugin lo ignoraba.
+  Los registros del servidor muestran al mismo jugador votando cuatro veces en una noche sin que pasara
+  nada. Arreglado en nuestra copia del plugin.
+- **`!pass` funciona durante el evento final.** Ahí el pase usa la misma función del juego que una barra
+  de control vacía, así que `l4d_tank_control_eq` rellenaba la barra y el tank se quedaba. Arreglado en
+  nuestra copia.
+- **Pasar no gasta una barra de control**: el que recibe el tank tiene las barras que le quedaban al
+  anterior, con la barra llena. Y ya no tiene que aceptar en un menú chiquito de la esquina (los randoms
+  nunca lo veían): el tank le llega directo, con "¡AHORA ERES EL TANK!" en grande.
+- **`!pedirtank`** (nuevo `lef_tank_help`): un infectado pide el tank; al que lo tiene le sale un menú grande
+  "¿a quién se lo das?" con sonido, o apenas recibe el tank. También en `!menu`.
+- **Avisos de la barra de control**: el tank recibe un aviso grande y un pitido cuando la barra está casi
+  vacía, y "ÚLTIMA barra" después de que se rellena (la segunda vez que se acaba, el tank pasa a la IA).
+- **Sin tank seguro antes de cada final.** Los finales se saltaban nuestro sorteo por mapa, y el que pone
+  los tanks de ZoneMod les ponía uno a todos. Ahora tiran el mismo 60% tank / 50% witch que cualquier mapa.
+  Los tanks del propio evento final no cambian.
+- **`!revivir <jugador>`** (`lef_admin_restore` 1.1.0): trae de vuelta a un superviviente que se mató solo,
+  junto al equipo, con la vida, los derribos y los objetos que tenía un segundo antes. Los admins ven "X
+  murió solo" cuando alguien muere por una caída o `kill` en la consola sin infectados de por medio.
+- **Vuelven los cambios de mapas de ZoneMod** en Dark Carnival (The Fairground, Coaster, Barns), Swamp Fever 1
+  (Plank Country), Hard Rain 4 (Return to Town), The Passing 1 (Riverbank), The Sacrifice 2 (The Barge),
+  No Mercy 1 (The Apartments: camino más largo por el estacionamiento), Death Toll 1 (The Turnpike) y Blood
+  Harvest 4 (The Barn). Siguen como vanilla: el ascensor de Dead Center 1, la ruta al azar de Dead Center 3,
+  el puente de The Parish 5 sin rejas.
+- **The Park (The Parish 2) ya no es "el mapa de los botiquines".** En versus el juego convierte la mitad de
+  las pastillas que pone en botiquines, y ese parque tiene más lugares de pastillas que cualquier otro
+  mapa. Ahí las pastillas ahora se quedan como pastillas (nuevo `lef_map_cvars`, ajustes para mapas sueltos).
+
 ## 2026-12-05
 
 - **Repos de referencia actualizados** (todos a lo último; ZoneMod no tuvo cambios). Lo que llega al servidor:

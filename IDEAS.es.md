@@ -434,7 +434,8 @@ competitivas más pesadas.
   workflow de releases en GitHub, o `update_server.py` después de una actualización que salió bien;
   necesita la dirección de un webhook de Discord guardada como secreto, nunca en el repo. Más adelante
   puede crecer hacia las otras ideas de Discord (un mensaje "hay partida, 3/8 jugando", el resumen de
-  la partida).
+  la partida). El dueño la volvió a pedir el 2026-12-13, con una segunda parte: un **pequeño sistema de
+  tickets** en Discord para que los jugadores reporten errores y propongan ideas. Sin empezar.
 - **Otras ideas del mismo día, sin empezar:** una revisión semanal en GitHub que prueba compilar contra
   lo último de los repos de referencia y dice qué cambió; un comando `!bug <texto>` que guarda la nota
   de un jugador con el mapa, la hora y el puntaje junto al log de errores; un vigilante para un
@@ -506,6 +507,25 @@ Qué significa para nosotros:
 
 ## Hecho
 
+- **Tank, revivir y mapas** (2026-12-13, de la noche del dueño con amigos):
+  - **Pasar el tank.** La votación "elegir el tank" nunca pasaba un tank que ya estaba en juego (el
+    `sm_forcepass` de Harry ignoraba la consola del servidor; los registros muestran cuatro intentos en una
+    noche). `!pass` durante un evento final solo rellenaba la barra de control (`l4d_tank_control_eq` lo
+    tomaba como barra vacía). Un pase le dejaba una sola barra al que lo recibía. Los tres arreglados en
+    nuestras copias parchadas. El que recibe el tank ya no tiene que aceptar en un menú chiquito
+    (`l4d_tank_pass_confirm 0`). Nuevo `lef_tank_help`: `!pedirtank`, avisos grandes para el nuevo tank,
+    avisos cuando se acaba la barra de control y cuando es la última.
+  - **Sin tank seguro antes de cada final**: `lef_boss_spawns` se saltaba los finales, y
+    `witch_and_tankifier` pone un tank en cada mapa que no se le dice que salte, así que los finales siempre
+    tenían uno. Ahora los finales tiran el mismo 60% / 50% (`lef_boss_skip_finales 0`).
+  - **`!revivir`** en `lef_admin_restore` 1.1.0: un superviviente que se mató solo vuelve con lo que tenía;
+    a los admins se les avisa cuando alguien muere solo.
+  - **Vuelven los cambios de rutas de ZoneMod** en The Fairground, Coaster, Barns, Plank Country, Return to
+    Town, Riverbank, The Barge, The Apartments, The Turnpike y The Barn. Siguen fuera: el mini-evento del
+    ascensor de Hotel, la ruta fija del Mall (vanilla elige arriba o abajo al azar), las rejas de The Bridge.
+  - **The Park (c5m2) ya no es el mapa de los botiquines**: `lef_map_cvars` deja las pastillas como
+    pastillas ahí (`director_vs_convert_pills 0`; vanilla convierte la mitad en botiquines en versus).
+  Todavía no probado con jugadores.
 - **Herramientas para cuidar el servidor** (2026-12-05): `tools/smoke_test.py` (¿carga todo? se corre antes de una noche), `tools/log_report.py` (el log de errores en pocas líneas, se corre después de una noche), reinicio tras un crash y rotación de `console.log` en el repo del servidor, un zip ya armado del paquete en GitHub Releases, y una revisión de compilación en cada push.
 - **Taaannnk!!** (mutation19) jugado con amigos, anda, sin problemas (2026-12-05).
 - **Recuperación tras un crash** en `lef_match` 1.1.0 (mapa, modo, puntajes y equipos vuelven después de un crash o reinicio) y **actualización segura** (`tools/update_server.py`: bajar, probar, volver atrás) (2026-12-05). La recuperación todavía no se probó con jugadores.

@@ -5,6 +5,37 @@
 What was built, by date. Details and reasons are
 in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](docs/BENEFITS.md).
 
+## 2026-12-13
+
+From the owner's night with friends: passing the tank "didn't work", griefers killing themselves, and maps.
+
+- **The "choose the tank" vote works.** When a tank was already in play, the vote asked Harry Potter's
+  `l4d_tank_pass` to pass it from the server console, which that plugin ignored. The server logs show the
+  same player voting four times in one night with nothing happening. Fixed in our copy of the plugin.
+- **`!pass` works during a finale event.** There the pass goes through the same game function as an
+  empty control bar, so `l4d_tank_control_eq` refilled the bar and the tank stayed. Fixed in our copy.
+- **Passing doesn't eat a control bar**: whoever gets the tank has the bars the old tank had left, with a
+  full meter. And they no longer have to accept in a small menu in the corner (randoms never saw it): the
+  tank goes straight to them, with "YOU ARE THE TANK NOW!" in big letters.
+- **`!pedirtank`** (new `lef_tank_help`): an infected player asks for the tank; the tank player gets a big
+  menu "who gets it?" with a sound, or as soon as they get the tank. Also in `!menu`.
+- **Control bar warnings**: the tank gets a big warning and a beep when the bar is almost empty, and
+  "LAST bar" after it's refilled (the second time it runs out, the tank goes to the AI).
+- **No sure tank before every finale.** Finales skipped our per-map roll, and ZoneMod's tank placer put a
+  tank on all of them. Now they roll the same 60% tank / 50% witch as any map. The finale event's own
+  tanks don't change.
+- **`!revivir <player>`** (`lef_admin_restore` 1.1.0): brings back a survivor who killed themselves, next to
+  the team, with the health, incaps and items they had a second before. Admins get "X died on their own"
+  when someone dies from a fall or console `kill` with no infected involved.
+- **ZoneMod's map reworks are back** on Dark Carnival (The Fairground, Coaster, Barns), Swamp Fever 1
+  (Plank Country), Hard Rain 4 (Return to Town), The Passing 1 (Riverbank), The Sacrifice 2 (The Barge),
+  No Mercy 1 (The Apartments: longer route through the parking lot), Death Toll 1 (The Turnpike) and Blood
+  Harvest 4 (The Barn). Kept vanilla: Dead Center 1's elevator, Dead Center 3's random route, The Parish 5's
+  bridge without railings.
+- **The Park (The Parish 2) isn't "the medkit map" any more.** In versus the game turns half of the pills it
+  places into first aid kits, and that park has the most pill spots of any map. There pills now stay
+  pills (new `lef_map_cvars`, settings for single maps).
+
 ## 2026-12-05
 
 - **Reference repos updated** (all to latest; ZoneMod had no changes). What reaches the server: Lilac 1.7.21

@@ -103,6 +103,8 @@ are new, and what was logged right before a crash.
 | Keep scores when an admin changes the map inside the campaign (`lef_match_keep_scores`), warning seconds | `cfg/sourcemod/lef_match.cfg` |
 | Taaannnk!! mode (mutation19): spawn and respawn times, bot tanks, info panel, shotgun mode | `cfg/sourcemod/lef_tanktime.cfg` (per-map data: `addons/sourcemod/configs/lef_tanktime.cfg`) |
 | Plugins turned off in a game mode (mutation19: the versus tank/boss plugins) | `addons/sourcemod/configs/lef_mode_plugins.cfg` |
+| `!pedirtank`, how long the tank player has to answer, the low control bar warning | `cfg/sourcemod/lef_tank_help.cfg` |
+| Settings for single maps (The Park: pills aren't turned into kits) | `addons/sourcemod/configs/lef_map_cvars.cfg` (`sm_mapcvars_reload`) |
 | Order of the `!admin` menu | `addons/sourcemod/configs/adminmenu_sorting.txt` |
 | Bot damage reduction (15%), pace/holding warnings, start panel and `!wait` | `cfg/sourcemod/lef_bot_protect.cfg`, `lef_game_hints.cfg`, `lef_round_start.cfg` |
 | Server name, RCON, region, lobby/matchmaking, addons | `cfg/server.cfg` (start from `cfg/server.example.cfg`) |

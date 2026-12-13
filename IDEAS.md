@@ -389,6 +389,8 @@ competitive configs.
   place to send it from: the release workflow on GitHub, or `update_server.py` after a successful
   update; it needs a Discord webhook address kept as a secret, never in the repo. Could later grow
   into the other Discord ideas (a "game on, 3/8 playing" message, the match recap).
+  Raised again 2026-12-13, with a second part: a **small ticket system** in Discord so players can report
+  bugs and suggest ideas. Not started.
 - **Other ideas from the same day, not started:** a weekly check on GitHub that tries the build against
   the newest reference repos and says what changed; a `!bug <text>` command that saves a player's note
   with the map, time and score next to the error log; a watchdog for a server that freezes without
@@ -459,6 +461,24 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
 
 ## Done
 
+- **Tank, revive and maps** (2026-12-13, from the owner's night with friends):
+  - **Tank passing.** The "choose the tank" vote never passed a tank already in play (Harry's
+    `sm_forcepass` ignored the server console; logs show four tries in one night). `!pass` during a finale
+    event only refilled the control bar (`l4d_tank_control_eq` took it for an empty meter). A pass gave the
+    receiver one control bar. All three fixed in our patched copies. The receiver no longer has to accept
+    in a small menu (`l4d_tank_pass_confirm 0`). New `lef_tank_help`: `!pedirtank`, big notices for the new
+    tank, warnings when the control bar runs out and when it's the last one.
+  - **No sure tank before every finale**: `lef_boss_spawns` skipped finales, and `witch_and_tankifier`
+    puts a flow tank on every map it isn't told to skip, so finales always had one. Finales now roll the
+    same 60% / 50% (`lef_boss_skip_finales 0`).
+  - **`!revivir`** in `lef_admin_restore` 1.1.0: a survivor who killed themselves comes back with what they
+    had; admins are told when someone dies on their own.
+  - **ZoneMod map reworks back** on The Fairground, Coaster, Barns, Plank Country, Return to Town, Riverbank,
+    The Barge, The Apartments, The Turnpike and The Barn. Still out: Hotel's elevator holdout, the Mall's
+    fixed route (vanilla picks upper or lower at random), The Bridge's railings.
+  - **The Park (c5m2) isn't the medkit map any more**: `lef_map_cvars` keeps pills as pills there
+    (`director_vs_convert_pills 0`; vanilla turns half of them into kits in versus).
+  Not yet tested with players.
 - **Server care tools** (2026-12-05): `tools/smoke_test.py` (does everything load? run before a night), `tools/log_report.py` (the error log in a few lines, run after a night), crash restart and `console.log` rotation in the server repo, a ready-made zip of the package on GitHub Releases, and a build check on every push.
 - **Taaannnk!!** (mutation19) played with friends, works, no issues (2026-12-05).
 - **Crash recovery** in `lef_match` 1.1.0 (map, mode, scores and teams come back after a crash or restart) and **safe update** (`tools/update_server.py`: pull, smoke test, roll back) (2026-12-05). The recovery is not yet tested with players.

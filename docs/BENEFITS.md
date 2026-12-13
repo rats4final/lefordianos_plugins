@@ -19,7 +19,8 @@ changes we chose on purpose are listed at the end.
 - **Same escape route, same alarm cars and same SI first-hit classes for both teams** (fixes from the
   competitive repo).
 - **Tank turns in order** (`l4d_tank_control_eq`) and the tank can be passed to a teammate who wants it
-  (`l4d_tank_pass`).
+  (`l4d_tank_pass`): `!pedirtank` asks the tank player, who gets a big on-screen menu; the new tank is told
+  in big letters, and every tank gets a warning before their control bar runs out (`lef_tank_help`).
 - **Even teams**:
   - nobody can join the team that already has more humans;
   - newcomers and spectators are told where they're needed;
@@ -90,7 +91,9 @@ Silvers. Some players will notice:
   - *Server Commands*: restart the chapter or send everyone back to the lobby;
   - the useful items first (kick, ban, heal, undo team damage, gag...), the fun ones (blind, drug...) last.
 - **Changing the map inside the campaign keeps the scores** (restart chapter, *Change map*, mission manager).
-- **`!heal` / `!restore`** undo griefing: team damage, incaps, team kills and lost items.
+- **`!heal` / `!restore`** undo griefing: team damage, incaps, team kills and lost items. **`!revivir`** brings
+  back someone who killed themselves, with what they had, so the chapter doesn't need a restart; admins are
+  told when a survivor dies on their own.
 - Per-game-mode settings in plain files (`cfg/sourcemod/gamemode_cvars/<mode>.cfg`), without confogl.
 - Server messages and connect messages, with translations.
 
@@ -124,4 +127,7 @@ These change vanilla, so they're listed honestly. Each can be turned off in `PLU
   - a forced horde if infected wait too long to attack;
   - a few tank tweaks.
 - **Map changes**: ZoneMod's Stripper map fixes (blocked exploits, stuck spots, a few props and
-  items), without its special event reworks. Scripted tanks and witches are kept.
+  items) and, since 2026-12-13, most of its route reworks (Dark Carnival, Plank Country, Return to Town,
+  Riverbank, The Barge, The Apartments, The Turnpike, The Barn). Kept vanilla: Hotel's elevator, the Mall's
+  random route, The Bridge without railings. Scripted tanks and witches are kept. The Park is no longer
+  "the medkit map" (`lef_map_cvars`).

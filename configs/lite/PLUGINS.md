@@ -314,15 +314,27 @@ These fix engine/game bugs and keep the vanilla behaviour the game *meant* to ha
   *ES: no se usa. Registra los mismos comandos `!spec` que `l4d_afk_commands`.*
 - [x] **Ours (patched)** `l4d_tank_control_eq`: everyone on infected gets a turn as tank, in order.
       The original wouldn't load without Ready-Up even though it never uses it; our copy in
-      `plugins/l4d_tank_control_eq` drops that requirement.
+      `plugins/l4d_tank_control_eq` drops that requirement, and since 2026-12-13 lets `!pass` work during
+      a finale event (before, the pass only refilled the control bar).
   *ES: (nuestro, parchado) todos los infectados tienen su turno de tank, en orden. El original no
   cargaba sin Ready-Up aunque nunca lo usa; nuestra copia en `plugins/l4d_tank_control_eq` quita
-  ese requisito.*
-- [x] **Harry** `l4d_tank_pass`: the player who gets the tank can pass it to a teammate (`!pass`,
-      the other player must accept); admins can force it. Works alongside the tank rotation.
-      Suggested: `l4d_tank_pass_count 1`.
-  *ES: quien recibe el tank se lo puede pasar a un compañero (`!pass`, el otro tiene que aceptar);
-  los admins pueden forzarlo. Funciona junto con la rotación de tank. Sugerido: `l4d_tank_pass_count 1`.*
+  ese requisito, y desde el 2026-12-13 deja que `!pass` funcione durante el evento final (antes el pase
+  solo rellenaba la barra de control).*
+- [x] **Harry, our patched copy** `l4d_tank_pass`: the player who gets the tank can pass it to a teammate
+      (`!pass`); admins can force it. Works alongside the tank rotation. We use one pass per tank and no
+      "do you want it?" menu for the receiver (`l4d_tank_pass_confirm 0`: randoms never saw it). Our copy
+      (2026-12-13) makes `lef_votes`' "choose the tank" vote work, and a pass no longer eats a control bar.
+  *ES: (de Harry, nuestra copia parchada) quien recibe el tank se lo puede pasar a un compañero (`!pass`);
+  los admins pueden forzarlo. Funciona junto con la rotación de tank. Usamos un pase por tank y sin el
+  menú "¿lo quieres?" para el que lo recibe (`l4d_tank_pass_confirm 0`: los randoms nunca lo veían).
+  Nuestra copia (2026-12-13) hace que funcione la votación "elegir el tank" de `lef_votes`, y pasar ya no
+  gasta una barra de control.*
+- [x] **Ours** `lef_tank_help`: `!pedirtank` asks the tank player for the tank (big on-screen menu and
+      sound); the new tank is told in big letters; warnings when the control bar runs out and when it's
+      the last one. *Added 2026-12-13 at the owner's request.*
+  *ES: (nuestro) `!pedirtank` le pide el tank al que lo tiene (menú grande en pantalla y sonido); al nuevo
+  tank se le avisa en grande; avisos cuando se acaba la barra de control y cuando es la última. Agregado
+  el 2026-12-13 a pedido del dueño.*
 - [x] **Ours** `lef_saferoom_doors`: announces who opened the start saferoom door and who closed the
       end one with teammates still outside.
   *ES: (nuestro) anuncia quién abrió la puerta del refugio inicial y quién cerró la final con
@@ -369,9 +381,18 @@ These fix engine/game bugs and keep the vanilla behaviour the game *meant* to ha
   *ES: (nuestro) avisa a los admins de baneos VAC/de juego/de comunidad de quien entra (solo baneos).
   Necesita REST in Pawn (incluido) y una clave de la API web de Steam.*
 - [x] **Ours** `lef_admin_restore`: `!heal` and `!restore` (undo team damage, incaps, team kills
-      and lost items), with admin heads-ups. Replaces Harry Potter's `admin_hp`.
+      and lost items), with admin heads-ups. Replaces Harry Potter's `admin_hp`. Since 2026-12-13
+      `!revivir` brings back a survivor who killed themselves, with what they had.
   *ES: (nuestro) `!heal` y `!restore` (deshace daño de equipo, derribos, muertes por compañeros y
-  objetos perdidos), con avisos a los admins. Reemplaza el `admin_hp` de Harry Potter.*
+  objetos perdidos), con avisos a los admins. Reemplaza el `admin_hp` de Harry Potter. Desde el
+  2026-12-13 `!revivir` trae de vuelta a un superviviente que se mató solo, con lo que tenía.*
+- [x] **Ours** `lef_map_cvars`: game settings for single maps, put back on the others. Used for The Park
+      (`c5m2_park`): in versus the game turns half the pills into first aid kits, and that park has the
+      most pill spots ("the medkit map"); there pills stay pills. *Added 2026-12-13.*
+  *ES: (nuestro) ajustes del juego para mapas sueltos, que vuelven en los demás. Se usa en The Park
+  (`c5m2_park`): en versus el juego convierte la mitad de las pastillas en botiquines, y ese parque tiene
+  más lugares de pastillas ("el mapa de los botiquines"); ahí las pastillas se quedan como pastillas.
+  Agregado el 2026-12-13.*
 - [x] **Harry** `gamemode-based_configs`: runs `cfg/sourcemod/gamemode_cvars/<mode>.cfg` on map start
       and whenever the game mode changes (`versus.cfg`, `coop.cfg`, `realism.cfg`, `mutation12.cfg`...).
       Per-mode settings without confogl. **Note:** it doesn't undo a mode's settings, so every mode

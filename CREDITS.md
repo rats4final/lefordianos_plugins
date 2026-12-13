@@ -70,7 +70,9 @@ Kept unchanged in [`alliedmodders/`](alliedmodders/), one folder per author.
 | `pause` (patched) | Pause plugin by CanadaRox, Sir, Forgetest and A1m` (competitive repo) |
 | `l4d_thirdpersonshoulderblock` (patched) | Thirdpersonshoulder Block by Don (competitive repo) |
 | `si_class_announce` (patched) | Special Infected Class Announce by Tabun and Forgetest (competitive repo) |
-| `l4d_tank_control_eq` | L4D2 Tank Control by arti, with Sheo, Sir and Altair-Sossai (one line changed) |
+| `l4d_tank_control_eq` (patched) | L4D2 Tank Control by arti, with Sheo, Sir and Altair-Sossai (competitive repo) |
+| `l4d_tank_pass` (patched) | Tank Pass by Harry Potter (fbef0102) |
+| `lef_tank_help` | Uses the pass of Harry Potter's `l4d_tank_pass` and the control bars of `l4d_tank_control_eq` |
 | `lef_tanktime` | Port of Tank!Time! by Merc1less: its game rules, map data, Stripper map changes and VScript changes. Spanish phrases partly from Torpedo's translation |
 
 If something is missing or a credit is wrong, please tell us and we'll fix it.
