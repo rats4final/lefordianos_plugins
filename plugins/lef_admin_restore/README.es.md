@@ -13,9 +13,19 @@ Potter, cuyo `!hp` solo cura a todos los supervivientes al máximo. Left 4 Dead 
 | `!heal <jugador>` / `!heal @survivors` | Curación completa, como un botiquín: levanta si está caído, vida al máximo, sin blanco y negro. Sin argumento abre un menú. |
 | `!restore <jugador>` | Devuelve lo que le quitaron sus *compañeros* (ver abajo). Sin argumento abre un menú con quién tiene algo para deshacer. |
 | `!teamdamage` | Lista el daño de equipo que se puede deshacer, por ejemplo `Nick: 45 HP, 1 derribo(s), objetos (Troll)`. |
+| `!revivir <jugador>` / `!revive` | Trae de vuelta a un superviviente muerto junto al equipo, con la vida, los derribos y los objetos que tenía en su último segundo con vida. Para quien se mató a propósito, así no hay que reiniciar el capítulo. Sin argumento abre un menú con los muertos. |
 
-Ambos menús también están en `!admin` → **Player Commands** (Comandos de jugador): "Curar
-supervivientes" y "Deshacer daño de equipo".
+Los menús también están en `!admin` → **Player Commands** (Comandos de jugador): "Curar
+supervivientes", "Deshacer daño de equipo" y "Revivir a un superviviente muerto".
+
+## Qué devuelve `!revivir` (1.1.0)
+
+Cada segundo el plugin anota la vida, los derribos y los objetos de cada superviviente vivo (y otra vez
+justo antes de una caída, una zona del mapa que mata o un `kill` en la consola). `!revivir` lo hace
+reaparecer junto a un compañero con eso: misma vida, mismos derribos (blanco y negro incluido), mismas
+armas, cuerpo a cuerpo, arrojable, botiquín y pastillas. Si estaba caído cuando murió, vuelve como si un
+compañero lo hubiera levantado (30 de vida temporal, un derribo más). La munición no se guarda. Funciona
+con cualquier superviviente muerto: el admin decide cuándo es justo.
 
 ## Qué devuelve `!restore`
 
@@ -48,6 +58,12 @@ Los admins (quien tenga acceso) reciben un mensaje en el chat cuando:
 
 > [Restaurar] Troll le hizo 60 de daño de equipo a Nick. !restore para deshacer.
 
+Y cuando un superviviente humano **muere solo**: `kill` en la consola, una caída o una zona del mapa que
+mata, sin que un infectado lo golpeara en los últimos 5 segundos (un charger o un golpe de tank que lo
+tira de un borde no cuenta; desangrarse en el suelo tampoco):
+
+> [Restaurar] Troll murió solo (una caída o 'kill' en la consola). Si fue a propósito: !revivir Troll
+
 El daño accidental de los bots se registra, así se puede deshacer, pero no genera mensajes.
 
 ## Acceso
@@ -72,7 +88,7 @@ override `lef_admin_restore` también funciona en `admin_overrides.cfg`.
 
 ## Todavía no probado en el juego
 
-Compila. Cosas para revisar: muerte por un compañero → `!restore` lo revive junto al equipo con sus
+Compila. Cosas para revisar: `!revivir` a alguien que se mató con `kill` le devuelve sus objetos y su vida; el aviso "murió solo" no sale cuando lo mata un infectado; muerte por un compañero → `!restore` lo revive junto al equipo con sus
 objetos; derribo por un compañero → `!restore` lo levanta con su vida de antes; las armas cuerpo a
 cuerpo y las pistolas dobles vuelven bien; el sonido del latido se detiene cuando se deshace el
 blanco y negro.

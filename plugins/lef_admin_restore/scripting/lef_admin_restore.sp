@@ -10,13 +10,20 @@
  *                                teammate downed them, a respawn next to the team if a teammate
  *                                killed them, and the items they had before the first team hit.
  *  - !teamdamage                 who has team damage that can be undone.
- *  - Admins get a heads-up when someone takes heavy team damage, an incap or a team kill.
- *  - Both actions are in the !admin menu under Player Commands.
+ *  - !revivir <player>           (also !revive) brings a dead survivor back next to the team, with the
+ *                                health, incaps and items they had right before dying. For griefers who
+ *                                kill themselves, so the chapter doesn't need a restart.
+ *  - Admins get a heads-up when someone takes heavy team damage, an incap or a team kill, and when a
+ *    survivor dies on their own (console "kill", a fall) with no infected involved.
+ *  - All actions are in the !admin menu under Player Commands.
  *
  * How it knows what to give back: for each survivor it keeps a small "ledger" of team damage.
  * On the first hit from a teammate it takes a snapshot of their health, incap count and items;
  * then it adds up the team damage, incaps and a possible team kill. The ledger is forgotten
  * after lef_restore_memory seconds without team damage, at round start, or after a restore.
+ *
+ * For !revivir it also keeps, for every living survivor, their state of the last second ("life
+ * snapshot", refreshed every second and right before self-inflicted or world damage).
  *
  * Access is set by lef_restore_access (admin flags, default root). The override name
  * "lef_admin_restore" also works in admin_overrides.cfg.
@@ -33,9 +40,10 @@
 #undef REQUIRE_PLUGIN
 #include <adminmenu>
 
-#define PLUGIN_VERSION "1.0.0"
+#define PLUGIN_VERSION "1.1.0"
 
 #define TEAM_SURVIVOR   2
+#define TEAM_INFECTED   3
 #define SLOT_COUNT      5
 #define SOUND_HEART     "player/heartbeatloop.wav"
 #define ACCESS_OVERRIDE "lef_admin_restore"
@@ -47,7 +55,7 @@ public Plugin myinfo =
 {
 	name        = "[L4D2] Lefordianos Admin Restore",
 	author      = "rats4final; inspired by admin_hp by Harry Potter",
-	description = "Heal survivors and undo team damage: HP, incaps, team kills and lost items",
+	description = "Heal survivors, undo team damage, bring back survivors who killed themselves",
 	version     = PLUGIN_VERSION,
 	url         = "https://github.com/rats4final/lefordianos_plugins"
 };
@@ -80,6 +88,16 @@ int  g_iSnapRevives[MAXPLAYERS + 1];
 bool g_bSnapDual[MAXPLAYERS + 1];
 char g_sSnapItem[MAXPLAYERS + 1][SLOT_COUNT][64]; // "give" names, "" = empty slot
 
+// --- Life snapshot: the last second alive, for !revivir --------------------
+bool  g_bLife[MAXPLAYERS + 1];
+bool  g_bLifeIncapped[MAXPLAYERS + 1];
+int   g_iLifeHealth[MAXPLAYERS + 1];
+int   g_iLifeTemp[MAXPLAYERS + 1];
+int   g_iLifeRevives[MAXPLAYERS + 1];
+bool  g_bLifeDual[MAXPLAYERS + 1];
+char  g_sLifeItem[MAXPLAYERS + 1][SLOT_COUNT][64];
+float g_fLastInfectedHit[MAXPLAYERS + 1];
+
 public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max)
 {
 	if (GetEngineVersion() != Engine_Left4Dead2)
@@ -108,12 +126,16 @@ public void OnPluginStart()
 	RegConsoleCmd("sm_heal", Cmd_Heal, "sm_heal <player|@survivors> - full heal (admin)");
 	RegConsoleCmd("sm_restore", Cmd_Restore, "sm_restore <player> - undo what teammates did to a survivor (admin)");
 	RegConsoleCmd("sm_teamdamage", Cmd_TeamDamage, "List team damage that can be undone (admin)");
+	RegConsoleCmd("sm_revivir", Cmd_Revive, "sm_revivir <player> - bring a dead survivor back with what they had (admin)");
+	RegConsoleCmd("sm_revive", Cmd_Revive, "sm_revive <player> - bring a dead survivor back with what they had (admin)");
 
 	HookEvent("player_hurt", Event_PlayerHurt);
 	HookEvent("player_incapacitated", Event_PlayerIncapacitated);
 	HookEvent("player_death", Event_PlayerDeath);
 	HookEvent("player_team", Event_PlayerTeam);
 	HookEvent("round_start", Event_RoundStart, EventHookMode_PostNoCopy);
+
+	CreateTimer(1.0, Timer_LifeSnapshots, _, TIMER_REPEAT);
 
 	for (int i = 1; i <= MaxClients; i++)
 	{
@@ -164,6 +186,7 @@ public void OnClientPutInServer(int client)
 public void OnClientDisconnect(int client)
 {
 	ClearLedger(client);
+	ClearLife(client);
 }
 
 void Event_RoundStart(Event event, const char[] name, bool dontBroadcast)
@@ -171,6 +194,7 @@ void Event_RoundStart(Event event, const char[] name, bool dontBroadcast)
 	for (int i = 1; i <= MaxClients; i++)
 	{
 		ClearLedger(i);
+		ClearLife(i);
 	}
 }
 
@@ -180,6 +204,7 @@ void Event_PlayerTeam(Event event, const char[] name, bool dontBroadcast)
 	if (client > 0)
 	{
 		ClearLedger(client);
+		ClearLife(client);
 	}
 }
 
@@ -195,6 +220,12 @@ Action OnTakeDamage(int victim, int &attacker, int &inflictor, float &damage, in
 		TakeSnapshot(victim);
 	}
 
+	// Self-inflicted or world damage (falls, "kill", trigger_hurt): remember what they had first.
+	if (damage > 0.0 && (attacker == victim || attacker <= 0 || attacker > MaxClients) && IsLivingSurvivor(victim))
+	{
+		TakeLifeSnapshot(victim);
+	}
+
 	return Plugin_Continue;
 }
 
@@ -203,6 +234,11 @@ void Event_PlayerHurt(Event event, const char[] name, bool dontBroadcast)
 	int victim   = GetClientOfUserId(event.GetInt("userid"));
 	int attacker = GetClientOfUserId(event.GetInt("attacker"));
 	int damage   = event.GetInt("dmg_health");
+
+	if (victim > 0 && IsByInfected(attacker, event.GetInt("attackerentid")))
+	{
+		g_fLastInfectedHit[victim] = GetGameTime();
+	}
 
 	// Damage to someone already down only drains their incap health; the revive covers that.
 	if (damage <= 0 || !IsTeamHit(victim, attacker) || L4D_IsPlayerIncapacitated(victim))
@@ -247,6 +283,10 @@ void Event_PlayerDeath(Event event, const char[] name, bool dontBroadcast)
 
 	if (!IsTeamHit(victim, attacker))
 	{
+		if (DiedAlone(victim, attacker, event.GetInt("attackerentid"), event.GetInt("type")))
+		{
+			NotifyAdminsAlone(victim);
+		}
 		return;
 	}
 
@@ -286,17 +326,35 @@ void RecordHit(int victim, int attacker)
 
 void TakeSnapshot(int client)
 {
-	g_bSnap[client]         = true;
-	g_bSnapIncapped[client] = L4D_IsPlayerIncapacitated(client);
-	g_iSnapHealth[client]   = GetClientHealth(client);
-	g_iSnapTemp[client]     = L4D_GetPlayerTempHealth(client);
-	g_iSnapRevives[client]  = L4D_GetPlayerReviveCount(client);
-	g_bSnapDual[client]     = false;
-	g_fLastHit[client]      = GetGameTime();
+	g_bSnap[client]    = true;
+	g_fLastHit[client] = GetGameTime();
+	Capture(client, g_bSnapIncapped[client], g_iSnapHealth[client], g_iSnapTemp[client], g_iSnapRevives[client], g_bSnapDual[client], g_sSnapItem[client]);
+}
+
+void TakeLifeSnapshot(int client)
+{
+	g_bLife[client] = true;
+	Capture(client, g_bLifeIncapped[client], g_iLifeHealth[client], g_iLifeTemp[client], g_iLifeRevives[client], g_bLifeDual[client], g_sLifeItem[client]);
+}
+
+void ClearLife(int client)
+{
+	g_bLife[client]            = false;
+	g_fLastInfectedHit[client] = 0.0;
+}
+
+// Health, incap count and items ("give" names) of a living survivor.
+void Capture(int client, bool &incapped, int &health, int &temp, int &revives, bool &dual, char[][] items)
+{
+	incapped = L4D_IsPlayerIncapacitated(client);
+	health   = GetClientHealth(client);
+	temp     = L4D_GetPlayerTempHealth(client);
+	revives  = L4D_GetPlayerReviveCount(client);
+	dual     = false;
 
 	for (int slot = 0; slot < SLOT_COUNT; slot++)
 	{
-		g_sSnapItem[client][slot][0] = '\0';
+		items[slot][0] = '\0';
 
 		int weapon = GetPlayerWeaponSlot(client, slot);
 		if (weapon == -1)
@@ -304,11 +362,85 @@ void TakeSnapshot(int client)
 			continue;
 		}
 
-		GetGiveName(weapon, g_sSnapItem[client][slot], sizeof(g_sSnapItem[][]));
+		GetGiveName(weapon, items[slot], 64);
 
 		if (slot == 1 && HasEntProp(weapon, Prop_Send, "m_hasDualWeapons") && GetEntProp(weapon, Prop_Send, "m_hasDualWeapons"))
 		{
-			g_bSnapDual[client] = true;
+			dual = true;
+		}
+	}
+}
+
+Action Timer_LifeSnapshots(Handle timer)
+{
+	for (int i = 1; i <= MaxClients; i++)
+	{
+		if (IsLivingSurvivor(i))
+		{
+			TakeLifeSnapshot(i);
+		}
+	}
+	return Plugin_Continue;
+}
+
+bool IsLivingSurvivor(int client)
+{
+	return client > 0 && client <= MaxClients && IsClientInGame(client) && GetClientTeam(client) == TEAM_SURVIVOR && IsPlayerAlive(client);
+}
+
+// Damage from a Special Infected player, a common infected or a witch.
+bool IsByInfected(int attacker, int attackerEnt)
+{
+	if (attacker > 0 && attacker <= MaxClients && IsClientInGame(attacker))
+	{
+		return GetClientTeam(attacker) == TEAM_INFECTED;
+	}
+	if (attackerEnt > MaxClients && IsValidEntity(attackerEnt))
+	{
+		char classname[32];
+		GetEntityClassname(attackerEnt, classname, sizeof(classname));
+		return StrEqual(classname, "infected") || StrEqual(classname, "witch");
+	}
+	return false;
+}
+
+// A human survivor who died by their own hand: console "kill", a fall or a map kill zone, with no
+// infected hitting them in the last few seconds (a charger or tank punch off a ledge doesn't count).
+// Bleeding out while down doesn't count either.
+bool DiedAlone(int victim, int attacker, int attackerEnt, int damageType)
+{
+	if (victim <= 0 || !IsClientInGame(victim) || IsFakeClient(victim) || GetClientTeam(victim) != TEAM_SURVIVOR)
+	{
+		return false;
+	}
+	if (GetGameTime() - g_fLastInfectedHit[victim] < 5.0)
+	{
+		return false;
+	}
+
+	bool fall    = (damageType & DMG_FALL) != 0;
+	bool trigger = false;
+	if (attackerEnt > MaxClients && IsValidEntity(attackerEnt))
+	{
+		char classname[32];
+		GetEntityClassname(attackerEnt, classname, sizeof(classname));
+		trigger = StrEqual(classname, "trigger_hurt");
+	}
+	bool self = attacker == victim && !(g_bLife[victim] && g_bLifeIncapped[victim]);
+
+	return self || fall || trigger;
+}
+
+void NotifyAdminsAlone(int victim)
+{
+	char victimName[MAX_NAME_LENGTH];
+	GetClientName(victim, victimName, sizeof(victimName));
+
+	for (int i = 1; i <= MaxClients; i++)
+	{
+		if (IsClientInGame(i) && !IsFakeClient(i) && HasAccess(i))
+		{
+			CPrintToChat(i, "%T", "Notify Alone", i, victimName);
 		}
 	}
 }
@@ -481,6 +613,152 @@ Action Cmd_TeamDamage(int client, int args)
 	return Plugin_Handled;
 }
 
+Action Cmd_Revive(int client, int args)
+{
+	if (!RequireAccess(client))
+	{
+		return Plugin_Handled;
+	}
+
+	if (args < 1)
+	{
+		if (client == 0)
+		{
+			ReplyToCommand(client, "Usage: sm_revivir <player>");
+		}
+		else
+		{
+			ShowReviveMenu(client);
+		}
+		return Plugin_Handled;
+	}
+
+	char arg[MAX_NAME_LENGTH];
+	GetCmdArg(1, arg, sizeof(arg));
+
+	int target = FindTarget(client, arg, false, false);
+	if (target > 0)
+	{
+		ReviveSurvivor(client, target);
+	}
+
+	return Plugin_Handled;
+}
+
+// ---------------------------------------------------------------------------
+// Bringing back the dead (!revivir)
+// ---------------------------------------------------------------------------
+
+// Respawns a dead survivor next to the team, as they were in their last second alive.
+void ReviveSurvivor(int admin, int target)
+{
+	char targetName[MAX_NAME_LENGTH], adminName[MAX_NAME_LENGTH];
+	GetClientName(target, targetName, sizeof(targetName));
+	GetAdminName(admin, adminName, sizeof(adminName));
+
+	if (GetClientTeam(target) != TEAM_SURVIVOR)
+	{
+		ReplyToAdmin(admin, "%T", "Revive Not Survivor", admin, targetName);
+		return;
+	}
+	if (IsPlayerAlive(target))
+	{
+		ReplyToAdmin(admin, "%T", "Revive Alive", admin, targetName);
+		return;
+	}
+
+	L4D_RespawnPlayer(target);
+	TeleportToTeam(target);
+
+	if (g_bLife[target])
+	{
+		int maxHealth = GetEntProp(target, Prop_Data, "m_iMaxHealth");
+		if (g_bLifeIncapped[target])
+		{
+			// They were down: back as if a teammate had picked them up.
+			SetEntityHealth(target, 1);
+			L4D_SetPlayerTempHealth(target, 30);
+			SetRevives(target, g_iLifeRevives[target] + 1);
+		}
+		else
+		{
+			SetEntityHealth(target, Clamp(g_iLifeHealth[target], 1, maxHealth));
+			L4D_SetPlayerTempHealth(target, g_iLifeTemp[target]);
+			SetRevives(target, g_iLifeRevives[target]);
+		}
+		GiveItems(target, true, g_sLifeItem[target], g_bLifeDual[target]);
+	}
+
+	LogAction(admin, target, "\"%L\" brought back \"%L\" (!revivir)", admin, target);
+	CPrintToChatAll("%t", "Revived", adminName, targetName);
+
+	ClearLedger(target);
+	ClearLife(target);
+	TakeLifeSnapshot(target);
+}
+
+void ShowReviveMenu(int admin)
+{
+	Menu menu = new Menu(ReviveMenu_Handler);
+	char title[64], info[16], name[MAX_NAME_LENGTH];
+
+	FormatEx(title, sizeof(title), "%T", "Menu Revive", admin);
+	menu.SetTitle(title);
+	menu.ExitBackButton = (g_hTopMenu != null);
+
+	for (int i = 1; i <= MaxClients; i++)
+	{
+		if (IsClientInGame(i) && GetClientTeam(i) == TEAM_SURVIVOR && !IsPlayerAlive(i))
+		{
+			GetClientName(i, name, sizeof(name));
+			IntToString(GetClientUserId(i), info, sizeof(info));
+			menu.AddItem(info, name);
+		}
+	}
+
+	if (menu.ItemCount == 0)
+	{
+		CPrintToChat(admin, "%T", "Nobody Dead", admin);
+		delete menu;
+		if (g_hTopMenu != null)
+		{
+			g_hTopMenu.Display(admin, TopMenuPosition_LastCategory);
+		}
+		return;
+	}
+
+	menu.Display(admin, MENU_TIME_FOREVER);
+}
+
+int ReviveMenu_Handler(Menu menu, MenuAction action, int param1, int param2)
+{
+	if (action == MenuAction_End)
+	{
+		delete menu;
+	}
+	else if (action == MenuAction_Cancel && param2 == MenuCancel_ExitBack && g_hTopMenu != null)
+	{
+		g_hTopMenu.Display(param1, TopMenuPosition_LastCategory);
+	}
+	else if (action == MenuAction_Select && HasAccess(param1))
+	{
+		char info[16];
+		menu.GetItem(param2, info, sizeof(info));
+
+		int target = GetClientOfUserId(StringToInt(info));
+		if (target == 0)
+		{
+			CPrintToChat(param1, "%T", "Player Gone", param1);
+		}
+		else
+		{
+			ReviveSurvivor(param1, target);
+		}
+	}
+
+	return 0;
+}
+
 // ---------------------------------------------------------------------------
 // Healing
 // ---------------------------------------------------------------------------
@@ -602,7 +880,7 @@ void RestoreSurvivor(int admin, int target)
 	// 3. Items they had before the first team hit.
 	if (g_bSnap[target])
 	{
-		RestoreItems(target, respawned);
+		GiveItems(target, respawned, g_sSnapItem[target], g_bSnapDual[target]);
 	}
 
 	LogAction(admin, target, "\"%L\" restored \"%L\" (%s)", admin, target, summary);
@@ -612,11 +890,11 @@ void RestoreSurvivor(int admin, int target)
 }
 
 // Gives back snapshot items for empty slots. After a respawn, the default pistol is replaced.
-void RestoreItems(int client, bool replace)
+void GiveItems(int client, bool replace, char[][] items, bool dual)
 {
 	for (int slot = 0; slot < SLOT_COUNT; slot++)
 	{
-		if (g_sSnapItem[client][slot][0] == '\0')
+		if (items[slot][0] == '\0')
 		{
 			continue;
 		}
@@ -633,11 +911,11 @@ void RestoreItems(int client, bool replace)
 			RemoveEntity(current);
 		}
 
-		GiveItem(client, g_sSnapItem[client][slot]);
+		GiveItem(client, items[slot]);
 
-		if (slot == 1 && g_bSnapDual[client])
+		if (slot == 1 && dual)
 		{
-			GiveItem(client, g_sSnapItem[client][slot]);
+			GiveItem(client, items[slot]);
 		}
 	}
 }
@@ -700,6 +978,7 @@ public void OnAdminMenuReady(Handle aTopMenu)
 	// Flags 0 here; DrawOption hides the items from admins without lef_restore_access.
 	g_hTopMenu.AddItem("lef_heal_player", AdminItem_Handler, category, "", 0, "heal");
 	g_hTopMenu.AddItem("lef_restore_player", AdminItem_Handler, category, "", 0, "restore");
+	g_hTopMenu.AddItem("lef_revive_player", AdminItem_Handler, category, "", 0, "revive");
 }
 
 void AdminItem_Handler(TopMenu topmenu, TopMenuAction action, TopMenuObject object_id, int param, char[] buffer, int maxlength)
@@ -711,7 +990,7 @@ void AdminItem_Handler(TopMenu topmenu, TopMenuAction action, TopMenuObject obje
 	{
 		case TopMenuAction_DisplayOption:
 		{
-			FormatEx(buffer, maxlength, "%T", StrEqual(info, "heal") ? "Menu Heal" : "Menu Restore", param);
+			FormatEx(buffer, maxlength, "%T", StrEqual(info, "heal") ? "Menu Heal" : (StrEqual(info, "revive") ? "Menu Revive" : "Menu Restore"), param);
 		}
 		case TopMenuAction_DrawOption:
 		{
@@ -722,6 +1001,10 @@ void AdminItem_Handler(TopMenu topmenu, TopMenuAction action, TopMenuObject obje
 			if (StrEqual(info, "heal"))
 			{
 				ShowHealMenu(param);
+			}
+			else if (StrEqual(info, "revive"))
+			{
+				ShowReviveMenu(param);
 			}
 			else
 			{

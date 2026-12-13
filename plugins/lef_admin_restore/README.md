@@ -13,8 +13,17 @@ heals every survivor to full. Left 4 Dead 2.
 | `!heal <player>` / `!heal @survivors` | Full heal, like a medkit: revives if down, full HP, no more black-and-white. No argument opens a menu. |
 | `!restore <player>` | Gives back what *teammates* took (see below). No argument opens a menu listing who has something to undo. |
 | `!teamdamage` | Lists team damage that can be undone, e.g. `Nick: 45 HP, 1 incap(s), items (Troll)`. |
+| `!revivir <player>` / `!revive` | Brings a dead survivor back next to the team, with the health, incaps and items they had in their last second alive. For someone who killed themselves on purpose, so the chapter doesn't need a restart. No argument opens a menu of dead survivors. |
 
-Both menus are also in `!admin` → **Player Commands**: "Heal survivors" and "Undo team damage".
+The menus are also in `!admin` → **Player Commands**: "Heal survivors", "Undo team damage" and "Bring back a dead survivor".
+
+## What `!revivir` gives back (1.1.0)
+
+Every second the plugin notes each living survivor's health, incap count and items (and again right
+before a fall, a map kill zone or a console `kill`). `!revivir` respawns them next to a teammate with
+that: same health, same incaps (black-and-white included), same guns, melee, throwable, kit and pills.
+If they were down when they died, they come back as if a teammate had picked them up (30 temporary HP,
+one more incap). Ammo isn't tracked. Works for any dead survivor: the admin decides when it's fair.
 
 ## What `!restore` gives back
 
@@ -47,6 +56,12 @@ Admins (anyone with access) get a chat message when:
 
 > [Restore] Troll did 60 team damage to Nick. !restore to undo.
 
+And when a human survivor **dies on their own**: console `kill`, a fall, or a map kill zone, with no infected
+hitting them in the last 5 seconds (a charger or tank punch off a ledge doesn't count; bleeding out while
+down doesn't either):
+
+> [Restore] Troll died on their own (a fall or console 'kill'). If it was on purpose: !revivir Troll
+
 Bots' accidental team damage is recorded, so it can be undone, but doesn't trigger messages.
 
 ## Access
@@ -71,6 +86,6 @@ also works in `admin_overrides.cfg`.
 
 ## Not tested in-game yet
 
-Compiles. Things to check: a team kill → `!restore` respawns them next to the team with their items;
+Compiles. Things to check: `!revivir` on someone who used `kill` gives back their items and health; the "died on their own" notice doesn't show when an infected killed them; a team kill → `!restore` respawns them next to the team with their items;
 an incap by a teammate → `!restore` revives them at their old health; melee and dual pistols come
 back correctly; the heartbeat sound stops when black-and-white is undone.

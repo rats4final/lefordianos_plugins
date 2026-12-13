@@ -68,4 +68,28 @@
 	{
 		"es"		"Todos los supervivientes"
 	}
+	"Notify Alone"
+	{
+		"es"		"{green}[Restaurar]{default} {olive}{1}{default} murió solo (una caída o 'kill' en la consola). Si fue a propósito: {green}!revivir {1}{default}"
+	}
+	"Revived"
+	{
+		"es"		"{green}[Restaurar]{default} {olive}{1}{default} revivió a {olive}{2}{default}, con lo que tenía."
+	}
+	"Revive Alive"
+	{
+		"es"		"{green}[Restaurar]{default} {olive}{1}{default} está vivo. Para curarlo: {green}!heal{default}"
+	}
+	"Revive Not Survivor"
+	{
+		"es"		"{green}[Restaurar]{default} {olive}{1}{default} no es superviviente."
+	}
+	"Nobody Dead"
+	{
+		"es"		"{green}[Restaurar]{default} No hay supervivientes muertos ahora."
+	}
+	"Menu Revive"
+	{
+		"es"		"Revivir a un superviviente muerto"
+	}
 }

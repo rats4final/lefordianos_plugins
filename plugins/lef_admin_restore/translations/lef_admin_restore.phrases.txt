@@ -85,4 +85,32 @@
 	{
 		"en"		"All survivors"
 	}
+	"Notify Alone"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Restore]{default} {olive}{1}{default} died on their own (a fall or console 'kill'). If it was on purpose: {green}!revivir {1}{default}"
+	}
+	"Revived"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		"{green}[Restore]{default} {olive}{1}{default} brought {olive}{2}{default} back, with what they had."
+	}
+	"Revive Alive"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Restore]{default} {olive}{1}{default} is alive. To heal them: {green}!heal{default}"
+	}
+	"Revive Not Survivor"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Restore]{default} {olive}{1}{default} isn't a survivor."
+	}
+	"Nobody Dead"
+	{
+		"en"		"{green}[Restore]{default} No survivor is dead right now."
+	}
+	"Menu Revive"
+	{
+		"en"		"Bring back a dead survivor"
+	}
 }
