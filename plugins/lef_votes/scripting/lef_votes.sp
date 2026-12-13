@@ -55,10 +55,11 @@
 #include <basecomm>
 #include <l4d2_mission_manager>
 
-#define PLUGIN_VERSION "1.5.0"
+#define PLUGIN_VERSION "1.6.0"
 #define CONFIG_FILE    "configs/lef_votes.cfg"
 
 #define TEAM_SPECTATOR 1
+#define TEAM_SURVIVOR_SIDE 2
 #define TEAM_INFECTED_SIDE 3
 #define ZC_TANK_CLASS  8
 #define VOTE_NONE      0
@@ -99,6 +100,7 @@ enum struct VoteItem
 ArrayList g_aGroups;
 ArrayList g_aItems;
 
+ConVar g_cvReviveAdmin;
 ConVar
 	g_cvPassPercent,
 	g_cvMinPlayers,
@@ -169,6 +171,7 @@ public void OnPluginStart()
 	g_cvImmuneFlags    = CreateConVar("lef_votes_immune_flags", "b", "Admins with any of these flags can't be vote-kicked, moved or muted.");
 	g_cvPauseByVote    = CreateConVar("lef_votes_pause_by_vote", "1", "Pausing only through a vote: typing !pause starts it.", _, true, 0.0, true, 1.0);
 	g_cvPauseAdminDirect = CreateConVar("lef_votes_pause_admin_direct", "0", "1 = admins' !pause pauses at once, without a vote (they always have force pause in the admin menu).", _, true, 0.0, true, 1.0);
+	g_cvReviveAdmin    = CreateConVar("lef_votes_revive_with_admin", "0", "The revive vote also works while someone who can use !revivir is on the server. 0 = then ask them instead.", _, true, 0.0, true, 1.0);
 	g_cvShowVoters     = CreateConVar("lef_votes_show_voters", "1", "After every vote on the vote screen, list who voted Yes and No. 0 = off, 1 = at the end, 2 = also each vote as it comes in.", _, true, 0.0, true, 2.0);
 	AutoExecConfig(true, "lef_votes");
 
@@ -461,6 +464,11 @@ bool IsItemVisible(VoteItem item, int client)
 	{
 		return false;
 	}
+	// Revive: the survivor team brings back a dead teammate (lef_admin_restore's !revivir).
+	if (StrEqual(item.type, "revive") && (!CommandExists("sm_revivir") || (!g_bAdminMode[client] && GetClientTeam(client) != TEAM_SURVIVOR_SIDE)))
+	{
+		return false;
+	}
 	// Game mode votes need Vote_Mode (its list and its sm_forcemode).
 	if (StrEqual(item.type, "mode") && !CommandExists("sm_forcemode"))
 	{
@@ -562,6 +570,16 @@ void ChooseItem(int client, int index)
 	else if (StrEqual(item.type, "tank"))
 	{
 		ShowTankPlayers(client);
+	}
+	else if (StrEqual(item.type, "revive"))
+	{
+		int admin = g_bAdminMode[client] || g_cvReviveAdmin.BoolValue ? 0 : FindReviveAdmin(client);
+		if (admin != 0)
+		{
+			CPrintToChat(client, "%T", "Revive Ask Admin", client, admin);
+			return;
+		}
+		ShowDeadSurvivors(client);
 	}
 	else
 	{
@@ -740,6 +758,48 @@ void ShowTankPlayers(int client)
 		return;
 	}
 	menu.Display(client, MENU_TIME_FOREVER);
+}
+
+// --- Revive picker: dead human survivors ---
+
+void ShowDeadSurvivors(int client)
+{
+	Menu menu = new Menu(Players_Handler);
+	char title[96], name[MAX_NAME_LENGTH], info[16];
+	ItemTitle(g_iMenuItem[client], client, title, sizeof(title));
+	menu.SetTitle(title);
+	menu.ExitBackButton = true;
+
+	for (int i = 1; i <= MaxClients; i++)
+	{
+		if (IsClientInGame(i) && !IsFakeClient(i) && GetClientTeam(i) == TEAM_SURVIVOR_SIDE && !IsPlayerAlive(i))
+		{
+			GetClientName(i, name, sizeof(name));
+			IntToString(GetClientUserId(i), info, sizeof(info));
+			menu.AddItem(info, name);
+		}
+	}
+
+	if (menu.ItemCount == 0)
+	{
+		CPrintToChat(client, "%T", "Nobody Dead", client);
+		delete menu;
+		return;
+	}
+	menu.Display(client, MENU_TIME_FOREVER);
+}
+
+// Someone else on the server who can use !revivir themselves, or 0.
+int FindReviveAdmin(int client)
+{
+	for (int i = 1; i <= MaxClients; i++)
+	{
+		if (i != client && IsClientInGame(i) && !IsFakeClient(i) && CheckCommandAccess(i, "sm_revivir", ADMFLAG_GENERIC))
+		{
+			return i;
+		}
+	}
+	return 0;
 }
 
 // The human player controlling a living tank right now, or 0.
@@ -1052,6 +1112,7 @@ bool StartVote(int client, int index, int targetUserId, const char[] map, const 
 	VoteItem voteItem;
 	g_aItems.GetArray(index, voteItem);
 	bool infectedOnly = StrEqual(voteItem.type, "tank");   // the infected team decides its own tank
+	bool survivorOnly = StrEqual(voteItem.type, "revive"); // and the survivors who gets back in
 
 	int[] voters = new int[MaxClients];
 	int count;
@@ -1061,7 +1122,9 @@ bool StartVote(int client, int index, int targetUserId, const char[] map, const 
 		{
 			continue;
 		}
-		if (infectedOnly ? GetClientTeam(i) == TEAM_INFECTED_SIDE : (GetClientTeam(i) > TEAM_SPECTATOR || g_cvSpecJoin.BoolValue))
+		if (infectedOnly ? GetClientTeam(i) == TEAM_INFECTED_SIDE
+			: survivorOnly ? GetClientTeam(i) == TEAM_SURVIVOR_SIDE
+			: (GetClientTeam(i) > TEAM_SPECTATOR || g_cvSpecJoin.BoolValue))
 		{
 			voters[count++] = i;
 		}
@@ -1200,6 +1263,13 @@ void Execute(int index, int initiator, int targetUserId, const char[] map)
 		{
 			ServerCommand("sm_givetank #%d", targetUserId);    // queue them for the next tank
 			CPrintToChatAll("%t", "Next Tank Set", target);
+		}
+	}
+	else if (StrEqual(item.type, "revive"))
+	{
+		if (target != 0 && GetClientTeam(target) == TEAM_SURVIVOR_SIDE && !IsPlayerAlive(target))
+		{
+			ServerCommand("sm_revivir #%d", targetUserId);   // lef_admin_restore: back with what they had
 		}
 	}
 	else if (StrEqual(item.type, "nextcampaign"))

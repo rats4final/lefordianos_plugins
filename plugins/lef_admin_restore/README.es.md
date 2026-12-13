@@ -64,6 +64,12 @@ tira de un borde no cuenta; desangrarse en el suelo tampoco):
 
 > [Restaurar] Troll murió solo (una caída o 'kill' en la consola). Si fue a propósito: !revivir Troll
 
+**Repetido (1.2.0).** Las muertes solas se cuentan por jugador (SteamID) durante toda la campaña. Desde
+la segunda (`lef_restore_alone_warn`), los admins leen "murió solo otra vez (2 veces esta campaña): puede
+ser un griefer". **Si no hay ningún admin en el servidor**, se le avisa al equipo superviviente, con la
+salida: `!votar` > Revivir (una votación de `lef_votes`), o expulsarlo por voto si se repite
+(`lef_restore_alone_team`).
+
 El daño accidental de los bots se registra, así se puede deshacer, pero no genera mensajes.
 
 ## Acceso
@@ -79,6 +85,8 @@ override `lef_admin_restore` también funciona en `admin_overrides.cfg`.
 | `lef_restore_access` | `z` | Permisos de admin necesarios. |
 | `lef_restore_memory` | `300` | Segundos después del último golpe de un compañero en que todavía se puede deshacer. |
 | `lef_restore_notify_damage` | `25` | Daño de equipo que dispara un aviso a los admins (0 = solo derribos/muertes). |
+| `lef_restore_alone_warn` | `2` | Muertes solas en una campaña que cuentan como "puede ser un griefer". `0` = nunca. |
+| `lef_restore_alone_team` | `1` | Sin admins conectados, avisarle al equipo superviviente (y cómo votar revivir). |
 
 ## Funciona con
 

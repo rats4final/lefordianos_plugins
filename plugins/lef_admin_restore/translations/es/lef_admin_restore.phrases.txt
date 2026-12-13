@@ -92,4 +92,17 @@
 	{
 		"es"		"Revivir a un superviviente muerto"
 	}
+
+	"Notify Alone Again"
+	{
+		"es"		"{green}[Restaurar]{default} {olive}{1}{default} murió solo otra vez ({2} veces esta campaña): puede ser un griefer. {green}!revivir {1}{default}, o expúlsalo."
+	}
+	"Team Alone"
+	{
+		"es"		"{green}[Restaurar]{default} {olive}{1}{default} murió solo. Si fue a propósito, el equipo puede traerlo de vuelta: {green}!votar{default} > Revivir."
+	}
+	"Team Alone Again"
+	{
+		"es"		"{green}[Restaurar]{default} {olive}{1}{default} murió solo {2} veces esta campaña. ¿Griefer? {green}!votar{default}: revivirlo o expulsarlo."
+	}
 }

@@ -164,4 +164,13 @@
 	{
 		"es"		"{green}[Votos]{default} Terminó la ronda: puedes volver a hablar."
 	}
+
+	"Revive Ask Admin"
+	{
+		"es"		"{green}[Votos]{default} {olive}{1}{default} es admin y puede hacerlo al instante: pídele {olive}!revivir{default}."
+	}
+	"Nobody Dead"
+	{
+		"es"		"{green}[Votos]{default} No hay ningún superviviente muerto ahora."
+	}
 }

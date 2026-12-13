@@ -113,4 +113,20 @@
 	{
 		"en"		"Bring back a dead survivor"
 	}
+
+	"Notify Alone Again"
+	{
+		"#format"	"{1:s},{2:d}"
+		"en"		"{green}[Restore]{default} {olive}{1}{default} died on their own again ({2} times this campaign): maybe a griefer. {green}!revivir {1}{default}, or kick them."
+	}
+	"Team Alone"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Restore]{default} {olive}{1}{default} died on their own. If it was on purpose, the team can bring them back: {green}!votes{default} > Revive."
+	}
+	"Team Alone Again"
+	{
+		"#format"	"{1:s},{2:d}"
+		"en"		"{green}[Restore]{default} {olive}{1}{default} died on their own {2} times this campaign. Griefing? {green}!votes{default}: revive them or vote kick."
+	}
 }

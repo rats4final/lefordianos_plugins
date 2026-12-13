@@ -14,7 +14,7 @@ means adding an entry with a server command, no code. Reload with `sm_votes_relo
 |---|---|
 | Maps | Change map (campaign → map list from the mission manager), restart this map, next campaign (played after this one, via `lef_campaigns`), change game mode (Vote_Mode's list) |
 | Teams | Shuffle, balanced shuffle (roster levels), swap survivors and infected, restore last round's teams (`lef_teams_panel`) |
-| Players | Kick, move to spectators (AFK), mute voice, chat or both until the round ends (a warning), **choose the tank** (infected team only: the picked teammate gets the next tank, or the current one if a tank is already in play) |
+| Players | Kick, move to spectators (AFK), mute voice, chat or both until the round ends (a warning), **choose the tank** (infected team only: the picked teammate gets the next tank, or the current one if a tank is already in play), **revive a dead survivor** (survivor team only, runs `lef_admin_restore`'s `!revivir`; while an admin who can revive is on, players are told to ask them) |
 | Rules | Tank and witch chance 0 / 50 / 100 %, T1 weapons only on/off, tank horde monitor on/off |
 | Game | Pause, all talk on/off |
 
@@ -82,6 +82,7 @@ vote, and we listen to that.
 | `lef_votes_pause_by_vote` | 1 | Pausing only through a vote (`!pause` starts it) |
 | `lef_votes_pause_admin_direct` | 0 | 1 = admins' `!pause` skips the vote |
 | `lef_votes_show_voters` | 1 | List who voted: 0 = off, 1 = at the end, 2 = also each vote |
+| `lef_votes_revive_with_admin` | 0 | 1 = the revive vote also works while an admin who can `!revivir` is on |
 
 The vote screen shows one text for everyone, in the server's language; the menus follow each
 player's language (English or Spanish).

@@ -15,7 +15,7 @@ agregar una entrada con un comando del servidor, sin programar. Se recarga con `
 |---|---|
 | Mapas | Cambiar mapa (campaña → lista de mapas del mission manager), reiniciar este mapa, próxima campaña (se juega después de esta, con `lef_campaigns`), cambiar modo de juego (lista de Vote_Mode) |
 | Equipos | Mezclar, mezcla balanceada (niveles del roster), intercambiar sobrevivientes e infectados, volver a los equipos de la ronda pasada (`lef_teams_panel`) |
-| Jugadores | Expulsar, mover a espectadores (AFK), silenciar voz, chat o ambos hasta que termine la ronda (como advertencia), **elegir el tank** (solo el equipo infectado: el compañero elegido recibe el próximo tank, o el actual si ya hay un tank en juego) |
+| Jugadores | Expulsar, mover a espectadores (AFK), silenciar voz, chat o ambos hasta que termine la ronda (como advertencia), **elegir el tank** (solo el equipo infectado: el compañero elegido recibe el próximo tank, o el actual si ya hay un tank en juego), **revivir a un superviviente muerto** (solo el equipo superviviente, usa el `!revivir` de `lef_admin_restore`; si hay un admin que puede revivir conectado, se les dice que se lo pidan) |
 | Reglas | Probabilidad de tank y witch 0 / 50 / 100 %, solo armas T1 sí/no, tank horde monitor sí/no |
 | Partida | Pausar, voz entre equipos sí/no |
 
@@ -86,6 +86,7 @@ muestra cada voto a medida que llega; `0` lo apaga. No hace falta otro plugin: l
 | `lef_votes_pause_by_vote` | 1 | Pausar solo con una votación (`!pause` la inicia) |
 | `lef_votes_pause_admin_direct` | 0 | 1 = el `!pause` de los admins se salta el voto |
 | `lef_votes_show_voters` | 1 | Mostrar quién votó: 0 = no, 1 = al final, 2 = también cada voto |
+| `lef_votes_revive_with_admin` | 0 | 1 = la votación de revivir también funciona si hay un admin que puede usar `!revivir` |
 
 La pantalla de votación muestra un solo texto para todos, en el idioma del servidor; los menús siguen el
 idioma de cada jugador (inglés o español).

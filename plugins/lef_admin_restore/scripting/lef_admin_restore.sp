@@ -40,7 +40,7 @@
 #undef REQUIRE_PLUGIN
 #include <adminmenu>
 
-#define PLUGIN_VERSION "1.1.0"
+#define PLUGIN_VERSION "1.2.0"
 
 #define TEAM_SURVIVOR   2
 #define TEAM_INFECTED   3
@@ -64,7 +64,12 @@ ConVar
 	g_cvAccess,
 	g_cvMemory,
 	g_cvNotifyDamage,
-	g_cvMaxIncaps;
+	g_cvMaxIncaps,
+	g_cvAloneWarn,
+	g_cvAloneTeam;
+
+// SteamID -> deaths on their own this campaign (reset on a campaign's first map).
+StringMap g_smAlone;
 
 bool g_bHeartbeat;
 
@@ -118,6 +123,9 @@ public void OnPluginStart()
 	CreateConVar("lef_admin_restore_version", PLUGIN_VERSION, "Lefordianos Admin Restore version", FCVAR_NOTIFY | FCVAR_DONTRECORD);
 	g_cvAccess       = CreateConVar("lef_restore_access", "z", "Admin flags needed for !heal, !restore and !teamdamage (z = root). Any one of the flags is enough.");
 	g_cvMemory       = CreateConVar("lef_restore_memory", "300", "Seconds after the last team hit that the damage can still be undone.", _, true, 10.0);
+	g_cvAloneWarn    = CreateConVar("lef_restore_alone_warn", "2", "From this many deaths on their own in one campaign, admins (and the team, with no admin on) are told the player may be a griefer. 0 = never.", _, true, 0.0);
+	g_cvAloneTeam    = CreateConVar("lef_restore_alone_team", "1", "With no admin on the server, tell the survivor team when someone dies on their own, and that they can vote to revive them.", _, true, 0.0, true, 1.0);
+	g_smAlone        = new StringMap();
 	g_cvNotifyDamage = CreateConVar("lef_restore_notify_damage", "25", "Tell admins when a survivor has taken this much team damage from a player (incaps and team kills are always reported). 0 = never.", _, true, 0.0);
 	AutoExecConfig(true, "lef_admin_restore");
 
@@ -285,7 +293,7 @@ void Event_PlayerDeath(Event event, const char[] name, bool dontBroadcast)
 	{
 		if (DiedAlone(victim, attacker, event.GetInt("attackerentid"), event.GetInt("type")))
 		{
-			NotifyAdminsAlone(victim);
+			NotifyAlone(victim);
 		}
 		return;
 	}
@@ -431,17 +439,69 @@ bool DiedAlone(int victim, int attacker, int attackerEnt, int damageType)
 	return self || fall || trigger;
 }
 
-void NotifyAdminsAlone(int victim)
+void NotifyAlone(int victim)
 {
-	char victimName[MAX_NAME_LENGTH];
+	char victimName[MAX_NAME_LENGTH], auth[32];
 	GetClientName(victim, victimName, sizeof(victimName));
 
+	// Count it for the campaign, by SteamID so reconnecting doesn't reset it.
+	int count = 1;
+	if (GetClientAuthId(victim, AuthId_Steam2, auth, sizeof(auth), false))
+	{
+		g_smAlone.GetValue(auth, count);
+		if (g_smAlone.ContainsKey(auth))
+		{
+			count++;
+		}
+		g_smAlone.SetValue(auth, count);
+	}
+	int warn = g_cvAloneWarn.IntValue;
+	bool again = warn > 0 && count >= warn;
+	LogAction(victim, -1, "\"%L\" died on their own (%d this campaign)", victim, count);
+
+	bool adminOn;
 	for (int i = 1; i <= MaxClients; i++)
 	{
 		if (IsClientInGame(i) && !IsFakeClient(i) && HasAccess(i))
 		{
-			CPrintToChat(i, "%T", "Notify Alone", i, victimName);
+			adminOn = true;
+			if (again)
+			{
+				CPrintToChat(i, "%T", "Notify Alone Again", i, victimName, count);
+			}
+			else
+			{
+				CPrintToChat(i, "%T", "Notify Alone", i, victimName);
+			}
 		}
+	}
+	if (adminOn || !g_cvAloneTeam.BoolValue)
+	{
+		return;
+	}
+
+	// No admin to fix it: the survivors can vote it themselves (lef_votes).
+	for (int i = 1; i <= MaxClients; i++)
+	{
+		if (i != victim && IsClientInGame(i) && !IsFakeClient(i) && GetClientTeam(i) == TEAM_SURVIVOR)
+		{
+			if (again)
+			{
+				CPrintToChat(i, "%T", "Team Alone Again", i, victimName, count);
+			}
+			else
+			{
+				CPrintToChat(i, "%T", "Team Alone", i, victimName);
+			}
+		}
+	}
+}
+
+public void OnMapStart()
+{
+	if (L4D_IsFirstMapInScenario())
+	{
+		g_smAlone.Clear();
 	}
 }
 

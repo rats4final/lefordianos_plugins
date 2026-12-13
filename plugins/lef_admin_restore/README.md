@@ -62,6 +62,11 @@ down doesn't either):
 
 > [Restore] Troll died on their own (a fall or console 'kill'). If it was on purpose: !revivir Troll
 
+**Repeated (1.2.0).** Deaths on their own are counted per player (SteamID) for the whole campaign. From
+the second one (`lef_restore_alone_warn`), admins read "died on their own again (2 times this campaign):
+maybe a griefer". **With no admin on the server**, the survivor team is told instead, with the way out:
+`!votes` > Revive (a `lef_votes` vote), or a vote kick once it repeats (`lef_restore_alone_team`).
+
 Bots' accidental team damage is recorded, so it can be undone, but doesn't trigger messages.
 
 ## Access
@@ -77,6 +82,8 @@ also works in `admin_overrides.cfg`.
 | `lef_restore_access` | `z` | Admin flags needed. |
 | `lef_restore_memory` | `300` | Seconds after the last team hit that it can still be undone. |
 | `lef_restore_notify_damage` | `25` | Team damage that triggers an admin heads-up (0 = only incaps/kills). |
+| `lef_restore_alone_warn` | `2` | Deaths on their own in one campaign that count as "maybe a griefer". `0` = never. |
+| `lef_restore_alone_team` | `1` | With no admin on, tell the survivor team (and how to vote a revive). |
 
 ## Works with
 
