@@ -156,7 +156,8 @@ smx  L4D2-Competitive-Rework/addons/sourcemod/plugins/optional/l4d2_collision_ad
 
 # --- Harry Potter (prebuilt) ---
 sp   L4D1_2-Plugins/l4d_afk_commands/scripting/l4d_afk_commands.sp
-sp   L4D1_2-Plugins/l4d_tank_pass/scripting/l4d_tank_pass.sp
+# Our patched copy: sm_forcepass from the console (tank vote), a pass keeps the control bars (plugins/l4d_tank_pass)
+ours l4d_tank_pass
 sp   L4D1_2-Plugins/l4d2_spec_stays_spec/scripting/l4d2_spec_stays_spec.sp
 sp   L4D1_2-Plugins/l4d_revive_reload_interrupt/scripting/l4d_revive_reload_interrupt.sp
 sp   L4D1_2-Plugins/l4d_switch_team_survivor_dead_fix/scripting/l4d_switch_team_survivor_dead_fix.sp
@@ -258,6 +259,8 @@ ours lef_steam_bans
 ours lef_ranks
 ours lef_campaigns
 ours lef_match
+ours lef_tank_help
+ours lef_map_cvars
 # Taaannnk!! (mutation19): port of Merc1less' Tank!Time!, idle in other modes. Its finale VScripts are
 # today's Valve scripts plus mutation19-only changes; its Stripper changes are merged by make_stripper.py.
 ours lef_tanktime
