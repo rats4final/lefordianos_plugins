@@ -55,7 +55,7 @@ public Plugin myinfo =
     name = "L4D2 Tank Control",
     author = "arti, (Contributions by: Sheo, Sir, Altair-Sossai)",
     description = "Distributes the role of the tank evenly throughout the team, allows for overrides. (Includes forwards)",
-    version = "0.0.30-lef1",
+    version = "0.0.30-lef2",
     url = "https://github.com/SirPlease/L4D2-Competitive-Rework"
 }
 
@@ -120,6 +120,13 @@ public void L4D2_OnTankPassControl(int iOldTank, int iNewTank, int iPassCount)
  */
 public Action L4D_OnTryOfferingTankBot(int tank_index, bool &enterStatis)
 {
+    // lef: a human tank whose control meter isn't empty yet is being handed over on purpose by
+    // another plugin (l4d_tank_pass passes this way during a finale event). Let the game offer it
+    // as that plugin asked: no meter refill, no queue override. Before this, !pass in a finale
+    // only refilled the meter and the tank stayed with the same player.
+    if (!IsFakeClient(tank_index) && GetTankFrustration(tank_index) > 0)
+        return Plugin_Continue;
+
     // Reset the tank's frustration if need be
     if (!IsFakeClient(tank_index)) 
     {
