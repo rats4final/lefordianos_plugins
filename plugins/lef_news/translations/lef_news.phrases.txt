@@ -1,0 +1,16 @@
+"Phrases"
+{
+	"Header"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[News]{default} What's new on the server ({1}):"
+	}
+	"Footer First"
+	{
+		"en"		"{green}[News]{default} See it again: {olive}!novedades{default} (full text in the console). Report bugs with {olive}!bug{default}."
+	}
+	"Footer"
+	{
+		"en"		"{green}[News]{default} Full text in your console. Report bugs with {olive}!bug{default}, ideas with {olive}!idea{default}."
+	}
+}

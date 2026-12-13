@@ -1,0 +1,15 @@
+"Phrases"
+{
+	"Header"
+	{
+		"es"		"{green}[Novedades]{default} Lo nuevo en el servidor ({1}):"
+	}
+	"Footer First"
+	{
+		"es"		"{green}[Novedades]{default} Para verlo otra vez: {olive}!novedades{default} (el texto completo sale en la consola). Reporta errores con {olive}!bug{default}."
+	}
+	"Footer"
+	{
+		"es"		"{green}[Novedades]{default} El texto completo está en tu consola. Errores: {olive}!bug{default}, ideas: {olive}!idea{default}."
+	}
+}
