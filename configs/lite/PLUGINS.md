@@ -592,12 +592,12 @@ carpeta de repo); **AM** = `from_alliedmodders`. `dhooks` ya viene incluido en S
   *ES: te dice qué plugins tienen versiones más nuevas. *Mantenimiento del servidor.**
 - [ ] **Silvers** `sm_configs`: keeps your config values when a plugin update changes its cfg file.
   *ES: conserva tus valores cuando una actualización de plugin cambia su archivo cfg.*
-- [x] Silvers' visual extras (`l4d_fire_glow`, `l4d_explosive_flash`, `l4d_glare`,
-      `l4d_dsp_effects`, ...; `Dynamic_Light`, the flashlight light, was removed on 2026-10-03 at the
-      owner's request) and Lux's `Enhanced_Throwables`: lights and effects. Nice, but extra
-      light changes what both teams can see.
-  *ES: extras visuales de Silvers y el `Enhanced_Throwables` de Lux: luces y efectos. Lindos, pero
-  más luz cambia lo que ambos equipos pueden ver.*
+- [x] Silvers' `l4d_dsp_effects` (sound effects). His lights (`l4d_fire_glow`, `l4d_explosive_flash`,
+      `Dynamic_Light`) and Lux's `Enhanced_Throwables` were removed (2026-10-03 and 2026-12-13): dynamic
+      lights cost FPS on old laptops, and extra light changes what both teams can see.
+  *ES: `l4d_dsp_effects` de Silvers (efectos de sonido). Sus luces (`l4d_fire_glow`, `l4d_explosive_flash`,
+  `Dynamic_Light`) y el `Enhanced_Throwables` de Lux se quitaron (2026-10-03 y 2026-12-13): las luces
+  dinámicas bajan los FPS en laptops viejas, y más luz cambia lo que ambos equipos pueden ver.*
 
 **Info and QoL (AlliedModders) · Información y comodidad (AlliedModders)**
 - [x] **AM** `l4d_throwable_announcer` (Mart): "X threw a bile bomb / molotov / pipe bomb".
@@ -613,6 +613,26 @@ carpeta de repo); **AM** = `from_alliedmodders`. `dhooks` ya viene incluido en S
   *ES: muestra la vida de a quien curas, levantas, le pasas pastillas o apuntas.*
 - [x] **AM** `l4d_pipebomb_ignore` (Silvers): bots keep shooting while a pipe bomb is out (better bots).
   *ES: los bots siguen disparando mientras hay una bomba casera (bots mejores).*
+- [x] **AM** `l4d2_sb_norevive` (BatoSaiX, 1.7.2): survivor bots don't revive or walk to a downed player
+      while a tank (1000 units) or a special infected (600) is near; they back off from the tank and one
+      keeps shooting. Ghosts don't count. Commons and witches don't stop them (`common.cfg`, owner 2026-12-13).
+  *ES: los bots no reviven ni van hacia un caído si hay un tank (1000 unidades) o un especial (600) cerca;
+  se alejan del tank y uno sigue disparando. Los fantasmas no cuentan. Comunes y witch no los frenan.*
+- [x] **AM** `l4d2_who_vomit_me` (JustMadMan): tells you which teammate covered you in bile (a popped
+      boomer or a bile jar). Spanish phrases are ours.
+  *ES: te dice qué compañero te llenó de bilis (un boomer reventado o una bomba de bilis).*
+- [x] **AM** `l4d_c1m3_alarm_announce` (Mart): on Dead Center 3, says in chat who set off or stopped the alarm.
+  *ES: en Dead Center 3 dice en el chat quién activó o apagó la alarma.*
+- [x] **AM** `l4d2_adrenaline_countdown` (Mart): shows how many seconds of adrenaline you have left.
+  *ES: muestra cuántos segundos de adrenalina te quedan.*
+- [x] **AM** `l4d_nomercy_sewers_whdoor` (Mart): ghost infected can pass through the warehouse door on
+      No Mercy 3 (The Sewers). ZoneMod's change on that door (only tanks break it) stays.
+  *ES: los infectados fantasma atraviesan la puerta del depósito en No Mercy 3. El cambio de ZoneMod en
+  esa puerta (solo el tank la rompe) sigue.*
+- [x] **Our patched copy** `discord_server_status` (Haze_of_dream): one Discord message with the map,
+      players and score, kept up to date while the server is on. Needs its own webhook.
+  *ES: un mensaje en Discord con el mapa, los jugadores y el puntaje, al día mientras el servidor está
+  prendido. Necesita su propio webhook.*
 - [x] **Silvers** `Vote_Mode`: switch game mode (coop, realism, versus, mutations). Since 2026-10-04 the
       vote is `!votes` > Change game mode (on the game's vote screen), which uses Vote_Mode's list and
       `sm_forcemode`; Vote_Mode's own menu vote is admin-only. Pairs well with `gamemode-based_configs`.
@@ -620,6 +640,19 @@ carpeta de repo); **AM** = `from_alliedmodders`. `dhooks` ya viene incluido en S
   por menú, no la pantalla de votación del juego. Combina bien con `gamemode-based_configs` (sección 5).*
 
 **Looked at, not suggested · Revisados, no sugeridos**
+- Checked 2026-12-13, sent by the owner (details in IDEAS): `crash_slots` (steeg; keeps a crasher's slot,
+  but kicks everyone while a slot is held unless `sv_maxplayers` is set, and only helps on a full server),
+  CyberZoio's `server_optimizer` (removes doors, glass and loose props: not vanilla, and could remove what
+  ZoneMod adds), `l4d_survivordamagerestore`, `l4d2_antibhop` (a balance change), `survivorid` (a library),
+  `L4D2_WorldWideRankTracker` (its "rank" is made up), CyberZoio's anti-rush, lift music, melee unlock,
+  shop and Christmas plugins.
+  *ES: revisados el 2026-12-13, mandados por el dueño (detalles en IDEAS): `crash_slots` (guarda el lugar
+  al que crashea, pero echa a todos mientras hay un lugar guardado si no se fija `sv_maxplayers`, y solo
+  sirve con el servidor lleno), el `server_optimizer` de CyberZoio (quita puertas, vidrios y objetos
+  sueltos: no es vanilla, y podría quitar lo que agrega ZoneMod), `l4d_survivordamagerestore`,
+  `l4d2_antibhop` (cambio de balance), `survivorid` (una librería), `L4D2_WorldWideRankTracker` (su
+  "ranking" es inventado), y los anti-rush, música de ascensor, armas cuerpo a cuerpo, tienda y Navidad
+  de CyberZoio.*
 - `Console_Spam_Patches`: already in section 2 (the competitive repo's copy is newer).
   *ES: ya está en la sección 2 (la copia del repo competitivo es más nueva).*
 - `Dissolve_Infected`: cosmetic; the competitive repo's ragdoll remover covers the useful part.

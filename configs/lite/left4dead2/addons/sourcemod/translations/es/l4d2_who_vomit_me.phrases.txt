@@ -1,0 +1,11 @@
+"Phrases"
+{
+	"WhoVomitExplode_Notice"
+	{
+		"es"		"{lightgreen}{1} {olive}te vomitó al reventar un Boomer."
+	}
+	"WhoVomit_Notice"
+	{
+		"es"		"{lightgreen}{1} {olive}te vomitó con una bomba de bilis."
+	}
+}

@@ -109,6 +109,8 @@ cuáles son nuevos, y qué se registró justo antes de un crash.
 | `!bug` / `!idea` a Discord: el webhook del foro (es una contraseña: en `cfg/secrets_server.cfg`), espera, etiquetas | `cfg/sourcemod/lef_reports.cfg` |
 | Novedades en el juego: prendido/apagado, demora (el texto sale de `docs/NEWS.es.md`) | `cfg/sourcemod/lef_news.cfg` |
 | Página del top 10 para el MOTD | `lef_ranks_web_file` en `cfg/sourcemod/lef_ranks.cfg` |
+| Mensaje de estado en Discord (webhook, dirección para entrar) | `sm_discordstatus_webhook`, `sm_discordstatus_address` con `sm_cvar` en `cfg/secrets_server.cfg` (ver [su README](../../plugins/discord_server_status/README.es.md)) |
+| Cuándo los bots no reviven (distancia a tank / especial / común / witch) | `l4d2_sbnorevive_*_range` en `cfg/lefordianos/common.cfg` |
 | Ajustes para mapas sueltos (The Park: las pastillas no se convierten en botiquines) | `addons/sourcemod/configs/lef_map_cvars.cfg` (`sm_mapcvars_reload`) |
 | Orden del menú `!admin` | `addons/sourcemod/configs/adminmenu_sorting.txt` |
 | Reducción de daño a bots (15%), avisos de ritmo/infectado guardado, panel de inicio y `!wait` | `cfg/sourcemod/lef_bot_protect.cfg`, `lef_game_hints.cfg`, `lef_round_start.cfg` |

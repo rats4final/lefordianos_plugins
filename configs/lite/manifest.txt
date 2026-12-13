@@ -199,7 +199,8 @@ smx  "Left-4-fix/left 4 fix/witch/Witch_Double_Startle_Fix/plugins/Witch_Double_
 sp  "Left-4-fix/left 4 fix/survivors/stop_air_revive/scripting/stop_air_revive.sp" fixes
 sp  "Left-4-fix/left 4 fix/survivors/survivor_afk_fix/scripting/survivor_afk_fix.sp" fixes
 sp  "Left-4-fix/left 4 fix/general/witch_pipebomb_exploit_fix_&_death_optmizer.sp" fixes
-sp   ./-L4D-L4D2-Enhanced-Throwables/Enhanced_Throwables.sp
+# Enhanced_Throwables (Lux, lights on held/thrown molotovs and pipe bombs) removed 2026-12-13: dynamic lights
+# cost FPS on old laptops (owner's choice). Same for l4d_fire_glow and l4d_explosive_flash below.
 
 # --- Silvers (compiled) ---
 sp   Various_Scripts_Collection/l4d_exploit_fixes.sp fixes
@@ -208,10 +209,9 @@ sp   Various_Scripts_Collection/l4d_witch_stumble_fix.sp fixes
 sp   Various_Scripts_Collection/l4d_transition_level.sp fixes
 sp   Various_Scripts_Collection/l4d_lagged_movement.sp
 sp   Various_Scripts_Collection/l4d_heartbeat.sp
-sp   Various_Scripts_Collection/l4d_fire_glow.sp
-sp   Various_Scripts_Collection/l4d_explosive_flash.sp
 sp   Various_Scripts_Collection/l4d_dsp_effects.sp
-# Dynamic_Light (Silvers) removed 2026-10-03 at the owner's request
+# Dynamic_Light (Silvers) removed 2026-10-03 at the owner's request; l4d_fire_glow and l4d_explosive_flash
+# (dynamic lights on fire and explosions) removed 2026-12-13 for friends on old laptops.
 sp   Vote_Mode/scripting/l4d_votemode.sp
 dir  Vote_Mode/translations addons/sourcemod/translations
 file Vote_Mode/data/l4d_votemode.cfg addons/sourcemod/data/l4d_votemode.cfg
@@ -225,6 +225,18 @@ sp   @repo/alliedmodders/Mart/l4d_explosion_announcer/l4d_explosion_announcer.sp
 file @repo/alliedmodders/Mart/l4d_explosion_announcer/l4d_explosion_announcer.phrases.txt addons/sourcemod/translations/l4d_explosion_announcer.phrases.txt
 sp   @repo/alliedmodders/Mart/l4d2_pack_deploy_announce/l4d2_pack_deploy_announce.sp
 file @repo/alliedmodders/Mart/l4d2_pack_deploy_announce/l4d2_pack_deploy_announce.phrases.txt addons/sourcemod/translations/l4d2_pack_deploy_announce.phrases.txt
+sp   @repo/alliedmodders/Mart/l4d_c1m3_alarm_announce/l4d_c1m3_alarm_announce.sp
+file @repo/alliedmodders/Mart/l4d_c1m3_alarm_announce/l4d_c1m3_alarm_announce.phrases.txt addons/sourcemod/translations/l4d_c1m3_alarm_announce.phrases.txt
+sp   @repo/alliedmodders/Mart/l4d2_adrenaline_countdown/l4d2_adrenaline_countdown.sp
+file @repo/alliedmodders/Mart/l4d2_adrenaline_countdown/l4d2_adrenaline_countdown.phrases.txt addons/sourcemod/translations/l4d2_adrenaline_countdown.phrases.txt
+sp   @repo/alliedmodders/Mart/l4d_nomercy_sewers_whdoor/l4d_nomercy_sewers_whdoor.sp
+
+# --- Other AlliedModders authors (compiled from our alliedmodders/ copies) ---
+# JustMadMan: who vomited you (a teammate's popped boomer or bile jar). Spanish: configs/lite/.../translations/es/.
+sp   @repo/alliedmodders/JustMadMan/l4d2_who_vomit_me/l4d2_who_vomit_me.sp
+file @repo/alliedmodders/JustMadMan/l4d2_who_vomit_me/l4d2_who_vomit_me.phrases.txt addons/sourcemod/translations/l4d2_who_vomit_me.phrases.txt
+# BatoSaiX: survivor bots don't revive while a tank or special infected is near (settings: lefordianos/common.cfg).
+sp   @repo/alliedmodders/BatoSaiX/l4d2_sb_norevive/l4d2_sb_norevive.sp
 
 # --- Anti-cheat (srcdslab forks, compiled) ---
 sp   sm-plugin-SMAC/addons/sourcemod/scripting/smac.sp anticheat
@@ -264,6 +276,7 @@ ours lef_map_cvars
 ours lef_aliases
 ours lef_reports
 ours lef_news
+ours discord_server_status
 # Taaannnk!! (mutation19): port of Merc1less' Tank!Time!, idle in other modes. Its finale VScripts are
 # today's Valve scripts plus mutation19-only changes; its Stripper changes are merged by make_stripper.py.
 ours lef_tanktime
