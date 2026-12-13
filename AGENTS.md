@@ -138,6 +138,10 @@ After moving a pin in `refs.txt`: run `upstream_diff.py` (port what changed, the
   (`OnPluginStart`, `OnAllPluginsLoaded`, `OnMapStart`). That's why `smoke_test.py` stops the server from
   outside, and why it can't see errors that need players.
 - From WSL, killing a `.exe` you started doesn't stop the Windows program: use `taskkill.exe /PID`.
+- `FormatTime("%z")` gives the time zone's *name* on Windows, not `+0100`: don't build UTC times from it.
+  For Discord, send Unix time (`<t:%d:R>` in text) instead.
+- l4dtoolz's `sv_maxplayers` stays -1 on the owner's server (the limit comes from `-maxplayers 8`): a plugin
+  that reads it as the slot count (e.g. `crash_slots`) gets nonsense.
 - GitHub Actions on Windows: a `run:` step with several commands only fails if the **last** one fails
   (PowerShell). One command per step.
 - The Valve wiki and AlliedModders block scripted fetches (bot checks); the Internet Archive copy of
@@ -169,7 +173,9 @@ real test with a friend**), `lef_tanktime` + `lef_mode_plugins` (Taaannnk!!, mut
 with friends, works, no issues: owner, 2026-12-05). Added 2026-12-13, untested in game: `lef_tank_help` (`!pedirtank`, tank
 notices), `lef_map_cvars` (per-map cvars; c5m2 pills), `lef_admin_restore` 1.1.0 (`!revivir`); later that day
 `lef_aliases` (Spanish shortcuts), `lef_reports` (`!bug` to Discord), `lef_news` (news in chat), revive vote,
-griefer count, next-tank heads-up, top 10 MOTD page. Patched copies of other people's plugins are listed in `tools/patched.txt`.
+griefer count, next-tank heads-up, top 10 MOTD page; that night, from plugins the owner sent: bots that
+don't revive near a tank/special (`l4d2_sb_norevive`), Mart's and JustMadMan's notices, and the Discord status
+message (`plugins/discord_server_status`, patched); the plugins' dynamic lights left the package (old laptops). Patched copies of other people's plugins are listed in `tools/patched.txt`.
 `lef_comeback_bonus` exists but is not in the package (a balance change nobody has chosen yet).
 
 **The owner's server.** Windows, on the owner's PC: `F:\L4D2SERVER2026\l4d2-server` (WSL `/mnt/f/...`),

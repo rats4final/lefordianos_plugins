@@ -81,6 +81,18 @@ De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que s
   que se pidió la página). `build_lite.py` escribe `configs/lef_mapnames.txt` desde `lef_mapnames.inc` para eso.
 - Las novedades en Discord llevan la hora en que se publicaron (timestamp del embed), y las segundas
   novedades del día dicen que los extras (`!bug`, top 10, demos) solo funcionan con el servidor prendido.
+- **Plugins que mandó el dueño** (revisados uno por uno, veredictos en IDEAS): `l4d2_sb_norevive` de
+  BatoSaiX (los bots no reviven con un tank a menos de 1000 o un especial a menos de 600; comunes y witch no
+  los frenan), `l4d2_who_vomit_me` de JustMadMan (con nuestras frases en español), los de Mart
+  `l4d_c1m3_alarm_announce`, `l4d2_adrenaline_countdown` y `l4d_nomercy_sewers_whdoor`, y
+  `discord_server_status` 1.0-lef1, nuestra copia parchada del de Haze_of_dream (español, nombres oficiales
+  de mapas, puntaje de la campaña; webhook e ID del mensaje fuera de git; se actualiza al entrar/salir; la
+  hora de su embed salía corrida varias horas en Windows). No agregados: `crash_slots` (echaría a todos
+  mientras hay un lugar guardado, porque nuestro servidor deja `sv_maxplayers` en -1), el optimizador de
+  CyberZoio (quita puertas y vidrios, y podría quitar objetos que agrega ZoneMod), y otros.
+- **Para PCs lentas**: `l4d_fire_glow`, `l4d_explosive_flash` y `Enhanced_Throwables` salieron del paquete
+  (luces dinámicas). En el repo del servidor: una página guía `/rendimiento` con un `autoexec.cfg` para
+  bajar (`serve.ps1` sirve archivos `.cfg`), con link en el MOTD.
 
 ## 2026-12-05
 

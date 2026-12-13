@@ -54,6 +54,7 @@ Every doc has a Spanish version next to it (`*.es.md`); the plugin picker is a s
 | [`l4d2_tank_horde_monitor`](plugins/l4d2_tank_horde_monitor/) | Patched copy of the competitive repo's tank horde monitor with an on/off switch and a rule reminder. |
 | [`l4d_tank_control_eq`](plugins/l4d_tank_control_eq/) | Patched copy of the competitive repo's tank rotation: no Ready-Up needed, and `!pass` works during a finale event. |
 | [`l4d_tank_pass`](plugins/l4d_tank_pass/) | Patched copy of Harry Potter's tank pass: the "choose the tank" vote works, and a pass doesn't eat a control bar. |
+| [`discord_server_status`](plugins/discord_server_status/) | Patched copy of Haze_of_dream's Discord status: one message with the map, players and score, in Spanish, the webhook kept out of git. |
 | [`l4d_thirdpersonshoulderblock`](plugins/l4d_thirdpersonshoulderblock/) | Patched copy of the competitive repo's third person block: tells the player why they were moved to spectators and how to come back. |
 
 ## Building

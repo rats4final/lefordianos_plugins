@@ -17,6 +17,9 @@ How it's written: one `## YYYY-MM-DD` section per update, newest on top, a few l
 - **"Get ready, you'll be the tank!"**: whoever gets the tank is told before it comes.
 - **The `!rank` top 10** now shows on the welcome screen.
 - **Demos**: the server records every game. To download them, open in your browser the address shown on the welcome screen (it ends in `/demos`). To watch one: put it in the game's `left4dead2` folder and type `playdemo name` in the console.
+- **Bots no longer go revive with a tank or a special infected near**: they back off from the tank and one keeps shooting.
+- **More notices**: which teammate covered you in bile, who set off the mall alarm (Dead Center 3), and how many seconds of adrenaline you have left. On No Mercy 3, ghost infected now pass through the warehouse door.
+- **Game running slow?** The welcome screen shows an address ending in `/rendimiento`: a short guide for old laptops and PCs, with a settings file to download. We also removed the extra lights on fire and explosions, which were heavy on old graphics.
 
 Note: the server runs on a home PC and is only on while we play. While it's off, `!bug`, the top 10 and the demos page don't work. When we get a better server, everything moves there.
 

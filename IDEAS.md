@@ -398,16 +398,43 @@ competitive configs.
   the newest reference repos and says what changed; a `!bug <text>` command that saves a player's note
   with the map, time and score next to the error log (**done 2026-12-13** as `lef_reports`, to the
   Discord forum); a watchdog for a server that freezes without closing.
-- **Owner's ideas, 2026-12-13, not started:**
-  - **Smarter survivor bots** (a small plugin): e.g. a bot doesn't go revive someone while a tank is close
-    or in play. Relates to "survivor bot AI plugins" (waiting on the owner's pick); first check what
-    Left4DHooks' bot hooks and existing plugins (Harry's, AI_HardSI is for infected) already cover.
+- **Owner's ideas, 2026-12-13:**
+  - **Smarter survivor bots**: e.g. a bot doesn't go revive someone while a tank is close. **Done
+    2026-12-13** with BatoSaiX's `l4d2_sb_norevive` (tank or special infected near; see below). The wider
+    "survivor bot AI plugins" item is still the owner's pick.
   - **Download the recorded demos from a web page**: **done 2026-12-13**. The server already recorded
     every map (see "Demo recording" in "Later"); `web/serve.ps1` in l4d2-server now lists them at `/demos`.
-  - **Smoother for friends on old laptops (2010s)**: most of that is the client (FPS), so a ready-made
-    `autoexec.cfg` with low settings and a short guide; on the server side, check rates and tickrate
-    settings and plugins that send a lot (glows, particles, sounds). Measure first: who lags, and is it
-    FPS or ping/loss (`net_graph 1`).
+  - **Smoother for friends on old laptops (2010s)**: **done 2026-12-13**. The server side was already fine
+    (30 tick, default rates). What we did: a guide at `/rendimiento` on the server's web page (net_graph
+    first, video options, laptop tips) with a downloadable `autoexec.cfg`, and the plugins' extra dynamic
+    lights are gone (`l4d_fire_glow`, `l4d_explosive_flash`, `Enhanced_Throwables`). Still to do: ask who
+    lags and what net_graph says. If it's loss for everyone at once, look at the owner's upload
+    (8 players at 30 tick is about 2 Mbit/s up).
+  - **Plugins the owner sent (checked 2026-12-13)**, with what we found:
+    - Added: `l4d2_sb_norevive` (BatoSaiX), `l4d2_who_vomit_me` (JustMadMan), Mart's
+      `l4d_c1m3_alarm_announce`, `l4d2_adrenaline_countdown`, `l4d_nomercy_sewers_whdoor`, and a patched
+      `discord_server_status` (Haze_of_dream). The bot plugin's defaults stop a bot for one common within
+      350 units, which in versus would mean bots almost never revive; we use tank 1000 and special 600
+      only. Ghosts don't count (it checks).
+    - `crash_slots` (steeg): works on Windows (no gamedata) and keeps a crasher's slot for 7 minutes, also
+      after "No Steam logon". But it counts the free slots as `sv_maxplayers` minus the held slots, and our
+      server sets the limit with `-maxplayers 8`, leaving `sv_maxplayers` at -1: while one slot is held, it
+      would kick **everyone** who joins. It needs `sv_maxplayers 8` first. Its messages are English only and
+      show the SteamID to everyone. It only helps when the server is full (8/8) and a stranger joins in
+      those minutes. **Not added**; worth it only if strangers start filling the server.
+    - CyberZoio's `server_optimizer`: deletes entities from the map before they spawn: every door that
+      isn't a saferoom, locked, rescue or scripted door, breakable window glass, loose physics props and static
+      ragdolls. Doors and windows are vanilla gameplay (closing a door on a hunter). Its list of protected
+      props matches pieces of model names, and does not cover props ZoneMod adds on purpose (traffic barrels
+      on Hard Rain 1 and 4 and The Passing 2, oil drums on Swamp Fever 3 and The Parish 3, ...), which it
+      would delete if it runs after Stripper (also with doors and glass turned off). The gain is small: official maps are far from the entity limit,
+      and a few dozen props cost little FPS next to lights, horde and shaders. **Not added.**
+    - Not added: `l4d_survivordamagerestore` (Mart; keeps the "damage to teammates" stat when someone
+      reconnects: only if we start using that stat), `l4d2_antibhop` (a balance change), `survivorid` (a
+      library), `L4D2_WorldWideRankTracker` (counts unique players and makes up a rank out of 25000),
+      CyberZoio's anti-rush (punishes rushers: a rules change), lift music (decoration, could be added),
+      melee + riot shield unlock (balance), shop / gifts / Christmas (not vanilla), and copies of Harry's
+      rescue timer and lockdown.
 
 - **Route and saferoom changes on maps**: what we use, what NeoMod/AceMod have that ZoneMod doesn't, and our own
   ideas, to decide in [docs/MAPS.md](docs/MAPS.md) (analysis 2026-12-13).

@@ -43,6 +43,12 @@ Guardados sin cambios en [`alliedmodders/`](alliedmodders/), una carpeta por aut
 | Mart | Explosion Announcer (`l4d_explosion_announcer`) | 1.0.8 | [t=328006](https://forums.alliedmods.net/showthread.php?t=328006) |
 | Mart | Upgrade Ammo Pack Deploy Announce (`l4d2_pack_deploy_announce`) | 1.0.0 | [t=341472](https://forums.alliedmods.net/showthread.php?t=341472) |
 | Mart | Scripted HUD (`l4d2_scripted_hud`) | 1.0.2 | [t=331212](https://forums.alliedmods.net/showthread.php?t=331212) |
+| Mart | Dead Center Mall - Alarm Announce (`l4d_c1m3_alarm_announce`) | 1.0.1 | [t=348587](https://forums.alliedmods.net/showthread.php?t=348587) |
+| Mart | Adrenaline Countdown (`l4d2_adrenaline_countdown`) | 1.0.0 | [t=353439](https://forums.alliedmods.net/showthread.php?t=353439) |
+| Mart | No Mercy Sewers No Ghost Collision Warehouse Door (`l4d_nomercy_sewers_whdoor`) | 1.0.0 | [t=353435](https://forums.alliedmods.net/showthread.php?t=353435) |
+| JustMadMan | Who Vomit Me (`l4d2_who_vomit_me`) | 1.0 | AlliedModders (descargado el 2026-12-13) |
+| BatoSaiX | Survivor Bots - No Revive Under Threat (`l4d2_sb_norevive`) | 1.7.2 | AlliedModders (descargado el 2026-12-13) |
+| Haze_of_dream | Discord Server Status (`discord_server_status`) | 1.0 | AlliedModders (descargado el 2026-12-13) |
 | NoroHime | Announce Health (`l4d_announce_healer`) | 1.2.1 | [Perfil de Steam](https://steamcommunity.com/id/NoroHime/) |
 | SilverShot (Silvers) | Fire Glow (`l4d_fire_glow`) | 1.8 | [t=186617](https://forums.alliedmods.net/showthread.php?t=186617) |
 | SilverShot (Silvers) | Bots Ignore PipeBombs and Shoot (`l4d_pipebomb_ignore`) | 2.0 | [t=333464](https://forums.alliedmods.net/showthread.php?t=333464) |
@@ -72,6 +78,7 @@ Guardados sin cambios en [`alliedmodders/`](alliedmodders/), una carpeta por aut
 | `si_class_announce` (parchado) | Special Infected Class Announce de Tabun y Forgetest (repo competitivo) |
 | `l4d_tank_control_eq` (parchado) | L4D2 Tank Control de arti, con Sheo, Sir y Altair-Sossai (repo competitivo) |
 | `l4d_tank_pass` (parchado) | Tank Pass de Harry Potter (fbef0102) |
+| `discord_server_status` (parchado) | Discord Server Status de Haze_of_dream |
 | `lef_tank_help` | Usa el pase de `l4d_tank_pass` de Harry Potter y las barras de control de `l4d_tank_control_eq` |
 | `lef_tanktime` | Port del Tank!Time! de Merc1less: sus reglas de juego, datos de mapas, cambios de mapas de Stripper y cambios de VScripts. Frases en español en parte de la traducción de Torpedo |
 

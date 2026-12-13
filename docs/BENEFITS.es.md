@@ -55,7 +55,9 @@ Silvers. Algunas que los jugadores van a notar:
 - `!score` explica el puntaje: cuánto vale este mapa, la diferencia y lo que todavía se puede.
 - Reporte de daño al tank, MVP de sobrevivientes y estadísticas al final de cada ronda.
 - **Quién hizo qué**: quién tiró una molotov o una bilis, quién explotó un bidón, quién desplegó munición,
-  quién abrió el refugio y quién lo cerró dejando compañeros afuera, karma kills.
+  quién abrió el refugio y quién lo cerró dejando compañeros afuera, karma kills, qué compañero te llenó
+  de bilis, quién activó la alarma en Dead Center 3.
+- **Contador de adrenalina**: cuántos segundos de adrenalina te quedan.
 - **Aparición de witches**: se anuncia en el chat con su propio sonido (la música de la witch), distinto
   al del tank.
 - **Recordatorios del tank**: mientras falta el tank, el chat recuerda dónde aparece cada 2 minutos, y
@@ -96,6 +98,10 @@ Silvers. Algunas que los jugadores van a notar:
   mitades, `!slayme` estando caído. Los plugins de tank/jefes de versus se hacen a un lado mientras corre.
 - Pasar pastillas con Recargar; los objetos golpeables brillan mientras hay tank; los cadáveres de los
   comunes desaparecen.
+- **Bots más listos**: no van a revivir a nadie si hay un tank o un infectado especial cerca.
+- **Estado del servidor en Discord**: un mensaje con el mapa, quién juega y el puntaje, mientras está prendido.
+- **¿PC lenta?** Una guía en `/rendimiento` en la página del servidor (net_graph, opciones de video, un
+  autoexec), y sin luces dinámicas extra de plugins.
 
 ## Para los admins
 

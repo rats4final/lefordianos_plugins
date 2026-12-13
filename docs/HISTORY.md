@@ -214,3 +214,16 @@ and downloads sent from a runspace pool so a 15 MB file doesn't block the MOTD f
 on Windows: the MOTD answered during a download; path tricks get 404). Nothing is deleted by default
 (`DEMODAYS 0`): the disk had 700 GB free. MAPS.md describes each ZoneMod rework from ZoneMod's own section
 titles (a first draft written from memory had several wrong).
+
+**2026-12-13 (late night):** the owner sent a batch of recent plugins (13 downloads plus CyberZoio's repo)
+and asked about smoother play on old laptops. Read each before choosing. Two findings changed the picture:
+`l4d2_sb_norevive`'s defaults (one common within 350 units blocks a revive) would make bots almost never
+revive in versus, so it runs with tank and special ranges only; and `crash_slots` computes free slots from
+l4dtoolz's `sv_maxplayers`, which our server leaves at -1 (the limit comes from `-maxplayers 8`), so it
+would kick every joiner while a slot is held. The owner asked to study it and the CyberZoio optimizer
+further: the optimizer deletes doors, glass and loose props before spawn, and its name-fragment whitelist
+misses props ZoneMod adds (barrels, oil drums), so neither went in. `discord_server_status` became a
+patched copy: the server keeps `cfg/sourcemod/` in git, and the original saved the webhook there; its
+embed time used `FormatTime("%z")`, which on Windows is the zone's name, so it was hours off. For the
+laptops: the server side was already fine (30 tick, default rates), so the work went to the players'
+side (a `/rendimiento` page and an autoexec) and to removing the plugins' dynamic lights.

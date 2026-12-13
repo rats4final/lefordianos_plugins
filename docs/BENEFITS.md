@@ -51,7 +51,9 @@ Silvers. Some players will notice:
 - `!score` explains the score: what this map is worth, the gap, and what's still possible.
 - Tank damage report, survivor MVP and round stats at the end of each round.
 - **Who did what**: who threw a molotov or bile, who blew up a gascan, who deployed ammo, who opened
-  the saferoom and who closed it on teammates, karma kills.
+  the saferoom and who closed it on teammates, karma kills, which teammate covered you in bile, who set
+  off the alarm in Dead Center 3.
+- **Adrenaline countdown**: how many seconds of adrenaline you have left.
 - **Witch spawns** are announced in chat with their own sound (the witch's tune), different from the tank's.
 - **Tank reminders**: while a tank is still to come, chat reminds where it spawns every 2 minutes, and
   warns when survivors are getting close.
@@ -90,6 +92,10 @@ Silvers. Some players will notice:
   for versus (Tank!Time!): respawn timers, the same tank spots in both halves, `!slayme` when incapped.
   The versus tank/boss plugins step aside while it runs.
 - Pass pills with Reload; hittables glow while a tank is up; dead commons' ragdolls disappear.
+- **Smarter survivor bots**: they don't go revive someone while a tank or a special infected is near.
+- **Server status on Discord**: one message with the map, who's playing and the score, while the server is on.
+- **Slow PC?** A guide at `/rendimiento` on the server's web page (net_graph, video options, an autoexec),
+  and no extra dynamic lights from plugins.
 
 ## For admins
 

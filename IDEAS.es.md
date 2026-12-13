@@ -443,17 +443,45 @@ competitivas más pesadas.
   lo último de los repos de referencia y dice qué cambió; un comando `!bug <texto>` que guarda la nota
   de un jugador con el mapa, la hora y el puntaje junto al log de errores (**hecho 2026-12-13** como
   `lef_reports`, al foro de Discord); un vigilante para un servidor que se congela sin cerrarse.
-- **Ideas del dueño, 2026-12-13, sin empezar:**
-  - **Bots supervivientes más listos** (un plugin chico): p. ej. un bot no va a levantar a alguien si hay un
-    tank cerca o en juego. Se relaciona con "plugins de IA para bots" (esperando que el dueño elija);
-    primero ver qué cubren los hooks de bots de Left4DHooks y los plugins que ya existen (los de Harry;
-    AI_HardSI es para infectados).
+- **Ideas del dueño, 2026-12-13:**
+  - **Bots supervivientes más listos**: p. ej. un bot no va a levantar a alguien si hay un tank cerca.
+    **Hecho 2026-12-13** con el `l4d2_sb_norevive` de BatoSaiX (tank o especial cerca; ver abajo). Lo más
+    amplio de "plugins de IA para bots" sigue esperando que el dueño elija.
   - **Descargar las demos grabadas desde una página**: **hecho 2026-12-13**. El servidor ya grababa cada
     mapa (ver "Grabación de demos" en "Más adelante"); `web/serve.ps1` en l4d2-server ahora las muestra en `/demos`.
-  - **Más fluido para los amigos con laptops viejas (de los 2010)**: casi todo es del cliente (FPS), así que
-    un `autoexec.cfg` listo con ajustes bajos y una guía corta; del lado del servidor, revisar rates y
-    tickrate y los plugins que mandan mucho (brillos, partículas, sonidos). Medir primero: quién tiene lag,
-    y si son FPS o ping/pérdida (`net_graph 1`).
+  - **Más fluido para los amigos con laptops viejas (de los 2010)**: **hecho 2026-12-13**. Del lado del
+    servidor ya estaba bien (30 tick, rates por defecto). Lo que hicimos: una guía en `/rendimiento` en la
+    página del servidor (primero net_graph, opciones de video, consejos de laptop) con un `autoexec.cfg`
+    para bajar, y se fueron las luces dinámicas extra de los plugins (`l4d_fire_glow`,
+    `l4d_explosive_flash`, `Enhanced_Throwables`). Falta: preguntar quién tiene lag y qué dice net_graph. Si
+    es pérdida para todos a la vez, mirar la subida del dueño (8 jugadores a 30 tick son unos 2 Mbit/s).
+  - **Plugins que mandó el dueño (revisados el 2026-12-13)**, con lo que encontramos:
+    - Agregados: `l4d2_sb_norevive` (BatoSaiX), `l4d2_who_vomit_me` (JustMadMan), los de Mart
+      `l4d_c1m3_alarm_announce`, `l4d2_adrenaline_countdown`, `l4d_nomercy_sewers_whdoor`, y una copia
+      parchada de `discord_server_status` (Haze_of_dream). El plugin de bots por defecto frena a un bot por
+      un solo común a 350 unidades, y en versus eso haría que casi nunca revivan; usamos solo tank 1000 y
+      especial 600. Los fantasmas no cuentan (lo revisa).
+    - `crash_slots` (steeg): funciona en Windows (sin gamedata) y guarda el lugar del que crashea 7 minutos,
+      también tras "No Steam logon". Pero calcula los lugares libres como `sv_maxplayers` menos los
+      guardados, y nuestro servidor pone el límite con `-maxplayers 8`, dejando `sv_maxplayers` en -1:
+      mientras haya un lugar guardado, echaría a **todos** los que entren. Primero hace falta
+      `sv_maxplayers 8`. Sus mensajes son solo en inglés y muestran el SteamID a todos. Solo sirve con el
+      servidor lleno (8/8) y un extraño entrando en esos minutos. **No se agregó**; vale la pena solo si
+      empiezan a llenar el servidor desconocidos.
+    - El `server_optimizer` de CyberZoio: borra entidades del mapa antes de que aparezcan: toda puerta que no
+      sea de refugio, cerrada con llave, de rescate o de un evento, los vidrios rompibles, los objetos sueltos con física y
+      los cuerpos decorativos. Puertas y ventanas son juego vanilla (cerrarle la puerta a un hunter). Su lista
+      de objetos protegidos busca pedazos de nombres de modelos y no cubre lo que ZoneMod agrega a propósito
+      (barriles en Hard Rain 1 y 4 y The Passing 2, tambores en Swamp Fever 3 y The Parish 3, ...), que
+      borraría si corre después de Stripper (también con puertas y vidrios apagados). La ganancia es chica: los mapas oficiales están lejos del límite
+      de entidades, y unas decenas de objetos cuestan pocos FPS al lado de las luces, la horda y los shaders.
+      **No se agregó.**
+    - No agregados: `l4d_survivordamagerestore` (Mart; guarda la estadística de "daño a compañeros" al
+      reconectar: solo si empezamos a usar ese dato), `l4d2_antibhop` (cambio de balance), `survivorid` (una
+      librería), `L4D2_WorldWideRankTracker` (cuenta jugadores únicos e inventa un puesto entre 25000), el
+      anti-rush de CyberZoio (castiga al que se adelanta: cambio de reglas), la música de ascensor (adorno,
+      se podría sumar), el desbloqueo de armas cuerpo a cuerpo + escudo (balance), tienda / regalos / Navidad
+      (no vanilla), y copias del temporizador de rescate y lockdown de Harry.
 
 - **Cambios de rutas y refugios en los mapas**: lo que usamos, lo que NeoMod/AceMod tienen y ZoneMod no, y nuestras
   propias ideas, para decidir en [docs/MAPS.es.md](docs/MAPS.es.md) (análisis 2026-12-13).

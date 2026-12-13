@@ -77,6 +77,17 @@ From the owner's night with friends: passing the tank "didn't work", griefers ki
   `build_lite.py` writes `configs/lef_mapnames.txt` from `lef_mapnames.inc` for it.
 - Discord news carry the time they were posted (embed timestamp), and the second news of the day says the
   extras (`!bug`, top 10, demos) only work while the server is on.
+- **Plugins the owner sent** (checked one by one, verdicts in IDEAS): BatoSaiX's `l4d2_sb_norevive` (bots
+  don't revive with a tank within 1000 or a special within 600; commons and witches don't stop them),
+  JustMadMan's `l4d2_who_vomit_me` (with our Spanish phrases), Mart's `l4d_c1m3_alarm_announce`,
+  `l4d2_adrenaline_countdown` and `l4d_nomercy_sewers_whdoor`, and `discord_server_status` 1.0-lef1, our
+  patched copy of Haze_of_dream's (Spanish, official map names, campaign score; webhook and message ID
+  kept out of git; updates on join/leave; its embed time was hours off on Windows). Not added:
+  `crash_slots` (would kick everyone while a slot is held, since our server leaves `sv_maxplayers` at -1),
+  CyberZoio's optimizer (removes doors and glass, and could remove props ZoneMod adds), and others.
+- **For slow PCs**: `l4d_fire_glow`, `l4d_explosive_flash` and `Enhanced_Throwables` left the package
+  (dynamic lights). In the server repo: a `/rendimiento` guide page with a downloadable `autoexec.cfg`
+  (`serve.ps1` serves `.cfg` files), linked from the MOTD.
 
 ## 2026-12-05
 

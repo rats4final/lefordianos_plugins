@@ -17,6 +17,9 @@ versión en inglés ([NEWS.md](NEWS.md)) es solo para el repo y no se publica.
 - **"¡Prepárate, vas a ser el tank!"**: al que le toca el tank se le avisa antes de que salga.
 - **El top 10 de `!rank`** ahora sale en la pantalla de bienvenida.
 - **Demos**: el servidor graba todas las partidas. Para bajarlas, abre en tu navegador la dirección que sale en la pantalla de bienvenida (termina en `/demos`). Para verlas: ponla en la carpeta `left4dead2` del juego y escribe `playdemo nombre` en la consola.
+- **Los bots ya no van a revivir con un tank o un especial cerca**: se alejan del tank y uno sigue disparando.
+- **Más avisos**: qué compañero te llenó de bilis, quién activó la alarma del centro comercial (Dead Center 3), y cuántos segundos de adrenalina te quedan. En No Mercy 3, los infectados fantasma ya atraviesan la puerta del depósito.
+- **¿El juego te va lento?** En la pantalla de bienvenida hay una dirección que termina en `/rendimiento`: una guía corta para laptops y PCs viejas, con un archivo de ajustes para bajar. Además quitamos las luces extra del fuego y las explosiones, que pesaban en gráficos viejos.
 
 Ojo: el servidor corre en una compu de la casa y solo está prendido cuando jugamos. Mientras esté apagado no funcionan `!bug`, el top 10 ni la página de demos. Cuando consigamos un servidor mejor, todo pasa ahí.
 
