@@ -379,8 +379,8 @@ competitive configs.
   without closing (a watchdog would have to ask it something every minute and kill it when it stops
   answering).
 - **A fixed name instead of the IP** (free dynamic DNS, e.g. DuckDNS): if the public IP changes, the MOTD and
-  friends' `connect` keep working. **Done 2026-12-13** (`dns-update.ps1` in l4d2-server; the owner still
-  makes the DuckDNS account).
+  friends' `connect` keep working. **Built 2026-12-13, not in use**: `dns-update.ps1` is in
+  l4d2-server, but the owner postponed making the DuckDNS account (2026-12-13).
 - **`!rank` top 10 in the MOTD**: `lef_ranks` writes an HTML page into `web/public/` at the end of each map.
   **Done 2026-12-13** (`lef_ranks` 1.1.0, `lef_ranks_web_file`).
 - **FastDL from the MOTD web server**: the karma sounds (and any custom file) download from port 27080; no
@@ -402,39 +402,15 @@ competitive configs.
   - **Smarter survivor bots** (a small plugin): e.g. a bot doesn't go revive someone while a tank is close
     or in play. Relates to "survivor bot AI plugins" (waiting on the owner's pick); first check what
     Left4DHooks' bot hooks and existing plugins (Harry's, AI_HardSI is for infected) already cover.
-  - **Download the recorded demos from a web page**: needs demo recording first (parked, see "Later");
-    then the MOTD web server (port 27080) could list `demos/` for download.
+  - **Download the recorded demos from a web page**: **done 2026-12-13**. The server already recorded
+    every map (see "Demo recording" in "Later"); `web/serve.ps1` in l4d2-server now lists them at `/demos`.
   - **Smoother for friends on old laptops (2010s)**: most of that is the client (FPS), so a ready-made
     `autoexec.cfg` with low settings and a short guide; on the server side, check rates and tickrate
     settings and plugins that send a lot (glows, particles, sounds). Measure first: who lags, and is it
     FPS or ping/loss (`net_graph 1`).
 
-### Route and saferoom changes from other configs (analysis, 2026-12-13)
-
-The owner asked which other maps could get changes like ZoneMod's reworks. We now ship every ZoneMod map
-rework except three, so the next source is the other configs in the competitive repo. Comparing their
-Stripper files with ZoneMod's, these route and saferoom changes exist in **NeoMod** and **AceMod** (the
-newest, most vanilla-minded of them) and not in ZoneMod. Nothing applied; each needs the owner's choice,
-a small `make_stripper.py` change (it only reads ZoneMod's files today) and a test on the map:
-
-1. **The Passing 2 (Underground, c6m2)**, "Plank crossing rework" (NeoMod, AceMod): survivors can't skip
-   the Red Flight bar building through the alley; a second route opens through the tunnel used in
-   survival, and the Jones & Sons building makes them go up to the top floor. Plus NeoMod's "event route
-   rework" (a ladder to the walkway at the first gate). The biggest change on the list.
-2. **Hard Rain 1 (Milltown, c4m1)**, "Playground route rework" (NeoMod): hedges and fences so the way to
-   the playground isn't a straight line; an SUV to jump the fences; infected ladders. ZoneMod already does
-   the Hard Rain 4 half of it (Return to Town, back since today).
-3. **Blood Harvest 4 (Train Station, c12m4)**, "Warehouse path rework" (NeoMod): barriers close the warehouse
-   entrances, a button in the forklift room opens them, the tank can break the office door.
-4. **The Parish 2 (Park, c5m2)**, "Event runback blocker" (AceMod): an AC unit falls and blocks running
-   back through the alley during the event; the entrance door is removed.
-5. **Dark Carnival 2 and 4**: NeoMod's fuller versions of what we now ship: more props in front of the
-   Fairground saferoom, the full "bumper cars route change" on Barns (14 parts; ZoneMod has 5).
-6. **The Parish 3 (Cemetery, c5m3)**, "Cemetery pathing" (NeoMod, AceMod): always the default versus path,
-   blocked with crypt walls. *Not recommended*: it takes away variety, like the Mall's fixed route.
-7. **Dead Center 3 (Mall)**: NeoMod/AceMod have the same saferoom route rework we keep out on purpose.
-
-Recommended to try first: 1 and 2 (they make known short maps longer without new rules).
+- **Route and saferoom changes on maps**: what we use, what NeoMod/AceMod have that ZoneMod doesn't, and our own
+  ideas, to decide in [docs/MAPS.md](docs/MAPS.md) (analysis 2026-12-13).
 
 ### Left 4 Dead 2: Outbreak (to watch, 2026-11-11)
 
@@ -464,12 +440,14 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
   round. To check first: which of our plugins change behaviour when Ready-Up is loaded (`pause`,
   `l4d_tank_control_eq`, `lef_round_start`'s `!wait` overlaps with it), and whether loading it mid-map
   works.
-- **Demo recording** for both configs (parked 2026-10-01, we'll come back to it):
-  - the [sourcetvsupport](https://github.com/shqke/sourcetvsupport) extension (fixes SourceTV
-    in L4D2; the binary has to be downloaded from its GitHub releases or built from source);
-  - a small `lef_demo_recorder` plugin that starts recording when a round goes live and names
-    the files `date_map_round.dem`. No auto-record plugin exists in the reference repos;
-    shqke's `autorecorder` (sp_public repo) is the one to look at.
+- **Demo recording** for both configs (parked 2026-10-01). Found on 2026-12-13: the owner's server
+  **already records every map** with the game's own `tv_autorecord 1` (in its `custom.cfg`) and the
+  [sourcetvsupport](https://github.com/shqke/sourcetvsupport) extension (in its `addons/`, installed
+  2026-09-15; its CI builds are the only binaries), as `auto-<date>-<time>-<map>.dem`, ~10 MB a map
+  (151 demos, 1.9 GB so far). So no recorder plugin is needed on that server. Left for later:
+  - ship sourcetvsupport (and the `tv_autorecord` line) in the lite package for other servers;
+  - shqke's `autorecorder` (sp_public) if we ever want one file per half instead of per map, or no
+    recording with only bots (it needs the SourceTV Manager extension too).
 
 ## Brainstorm (from the first read-through, 2026-10-01)
 
@@ -507,7 +485,10 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
   in `lef_votes` 1.6.0 (survivors only, when no admin is on), repeated "died on their own" warnings in
   `lef_admin_restore` 1.2.0, the next-tank heads-up in `lef_tank_help` 1.1.0, the top 10 page in
   `lef_ranks` 1.1.0, DuckDNS updater in l4d2-server, official map names (`plugins/include/lef_mapnames.inc`).
-  Not yet tested with players.
+  Not yet tested with players. Then the **demos page**: `web/serve.ps1` (l4d2-server) lists the recorded
+  demos by night at `/demos` with official map names (`build_lite.py` writes `configs/lef_mapnames.txt`),
+  downloads in the background, optional cleanup (`DEMODAYS`); the MOTD shows the address. Discord news
+  carry the time they were posted. The map analysis moved to [docs/MAPS.md](docs/MAPS.md).
 - **Discord news and reports** (2026-12-13, owner's choices): after an update that passes the smoke test,
   `update_server.py` posts the new sections of `docs/NEWS.es.md` (a short text for players, written by
   hand, not the changelog) to a Discord webhook, pinging `@everyone`; the webhook lives in the server

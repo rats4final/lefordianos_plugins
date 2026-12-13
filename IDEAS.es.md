@@ -422,8 +422,8 @@ competitivas más pesadas.
   se congela sin cerrarse (un vigilante tendría que preguntarle algo cada minuto y matarlo cuando deje
   de responder).
 - **Un nombre fijo en vez de la IP** (DNS dinámico gratis, p. ej. DuckDNS): si la IP pública cambia, el MOTD
-  y el `connect` de los amigos siguen funcionando. **Hecho 2026-12-13** (`dns-update.ps1` en l4d2-server;
-  falta que el dueño cree la cuenta de DuckDNS).
+  y el `connect` de los amigos siguen funcionando. **Armado 2026-12-13, sin usar**: `dns-update.ps1` está en
+  l4d2-server, pero el dueño dejó para después crear la cuenta de DuckDNS (2026-12-13).
 - **Top 10 de `!rank` en el MOTD**: `lef_ranks` escribe una página HTML en `web/public/` al terminar cada
   mapa. **Hecho 2026-12-13** (`lef_ranks` 1.1.0, `lef_ranks_web_file`).
 - **FastDL desde el servidor web del MOTD**: los sonidos de karma (y cualquier archivo propio) se bajan del
@@ -448,42 +448,15 @@ competitivas más pesadas.
     tank cerca o en juego. Se relaciona con "plugins de IA para bots" (esperando que el dueño elija);
     primero ver qué cubren los hooks de bots de Left4DHooks y los plugins que ya existen (los de Harry;
     AI_HardSI es para infectados).
-  - **Descargar las demos grabadas desde una página**: primero hace falta grabar demos (en pausa, ver "Más
-    adelante"); después el servidor web del MOTD (puerto 27080) podría listar `demos/` para bajarlas.
+  - **Descargar las demos grabadas desde una página**: **hecho 2026-12-13**. El servidor ya grababa cada
+    mapa (ver "Grabación de demos" en "Más adelante"); `web/serve.ps1` en l4d2-server ahora las muestra en `/demos`.
   - **Más fluido para los amigos con laptops viejas (de los 2010)**: casi todo es del cliente (FPS), así que
     un `autoexec.cfg` listo con ajustes bajos y una guía corta; del lado del servidor, revisar rates y
     tickrate y los plugins que mandan mucho (brillos, partículas, sonidos). Medir primero: quién tiene lag,
     y si son FPS o ping/pérdida (`net_graph 1`).
 
-### Cambios de rutas y refugios de otras configs (análisis, 2026-12-13)
-
-El dueño preguntó qué otros mapas podrían tener cambios como los retrabajos de ZoneMod. Ya usamos todos
-los retrabajos de mapas de ZoneMod menos tres, así que la siguiente fuente son las otras configs del repo
-competitivo. Comparando sus archivos de Stripper con los de ZoneMod, estos cambios de rutas y refugios
-existen en **NeoMod** y **AceMod** (las más nuevas y más cercanas a vanilla) y no en ZoneMod. Nada
-aplicado; cada uno necesita que el dueño elija, un cambio chico en `make_stripper.py` (hoy solo lee los
-archivos de ZoneMod) y una prueba en el mapa:
-
-1. **The Passing 2 (Underground, c6m2)**, "Plank crossing rework" (NeoMod, AceMod): los supervivientes ya no
-   pueden saltarse el edificio del bar Red Flight por el callejón; se abre una segunda ruta por el túnel
-   que se usa en supervivencia, y en el edificio Jones & Sons tienen que subir al último piso. Más el
-   "event route rework" de NeoMod (una escalera a la pasarela en el primer portón). El cambio más grande
-   de la lista.
-2. **Hard Rain 1 (Milltown, c4m1)**, "Playground route rework" (NeoMod): setos y rejas para que el camino al
-   parque de juegos no sea una línea recta; una camioneta para saltar las rejas; escaleras para infectados.
-   ZoneMod ya hace la mitad de Hard Rain 4 (Return to Town, de vuelta desde hoy).
-3. **Blood Harvest 4 (Train Station, c12m4)**, "Warehouse path rework" (NeoMod): barreras cierran las entradas
-   del depósito, un botón en el cuarto del montacargas las abre, el tank puede romper la puerta de la oficina.
-4. **The Parish 2 (Park, c5m2)**, "Event runback blocker" (AceMod): un aire acondicionado cae y bloquea
-   volver corriendo por el callejón durante el evento; se quita la puerta de entrada.
-5. **Dark Carnival 2 y 4**: las versiones más completas de NeoMod de lo que ya usamos: más objetos frente al
-   refugio de The Fairground, el "bumper cars route change" completo en Barns (14 partes; ZoneMod tiene 5).
-6. **The Parish 3 (Cemetery, c5m3)**, "Cemetery pathing" (NeoMod, AceMod): siempre el camino normal de
-   versus, cerrado con paredes de criptas. *No recomendado*: quita variedad, como la ruta fija del Mall.
-7. **Dead Center 3 (Mall)**: NeoMod/AceMod tienen el mismo retrabajo de ruta del refugio que dejamos fuera
-   a propósito.
-
-Recomendado para probar primero: 1 y 2 (alargan mapas conocidos por cortos sin reglas nuevas).
+- **Cambios de rutas y refugios en los mapas**: lo que usamos, lo que NeoMod/AceMod tienen y ZoneMod no, y nuestras
+  propias ideas, para decidir en [docs/MAPS.es.md](docs/MAPS.es.md) (análisis 2026-12-13).
 
 ### Left 4 Dead 2: Outbreak (para seguir de cerca, 2026-11-11)
 
@@ -514,12 +487,15 @@ Qué significa para nosotros:
   `lef_mode_plugins`, y reiniciar la ronda. A revisar antes: qué plugins nuestros cambian cuando Ready-Up
   está cargado (`pause`, `l4d_tank_control_eq`; el `!wait` de `lef_round_start` se superpone con él), y si
   cargarlo a mitad de mapa funciona.
-- **Grabación de demos** para ambas configs (en pausa desde el 2026-10-01, volveremos a esto):
-  - la extensión [sourcetvsupport](https://github.com/shqke/sourcetvsupport) (arregla SourceTV en
-    L4D2; hay que descargar el binario de sus releases de GitHub o compilarlo desde el código);
-  - un plugin pequeño `lef_demo_recorder` que empiece a grabar cuando arranca la ronda y nombre los
-    archivos `fecha_mapa_ronda.dem`. No hay ningún plugin de grabación automática en los repos de
-    referencia; el `autorecorder` de shqke (repo sp_public) es el que hay que mirar.
+- **Grabación de demos** para ambas configs (en pausa desde el 2026-10-01). Descubierto el 2026-12-13:
+  el servidor del dueño **ya graba cada mapa** con el `tv_autorecord 1` del propio juego (en su
+  `custom.cfg`) y la extensión [sourcetvsupport](https://github.com/shqke/sourcetvsupport) (en su
+  `addons/`, instalada el 2026-09-15; sus builds de CI son los únicos binarios), como
+  `auto-<fecha>-<hora>-<mapa>.dem`, unos 10 MB por mapa (151 demos, 1,9 GB hasta ahora). Así que en ese
+  servidor no hace falta un plugin para grabar. Queda para después:
+  - incluir sourcetvsupport (y la línea de `tv_autorecord`) en el paquete lite para otros servidores;
+  - el `autorecorder` de shqke (sp_public) si alguna vez queremos un archivo por mitad en vez de por
+    mapa, o no grabar con solo bots (también necesita la extensión SourceTV Manager).
 
 ## Lluvia de ideas (de la primera revisión, 2026-10-01)
 
@@ -557,7 +533,11 @@ Qué significa para nosotros:
   de revivir en `lef_votes` 1.6.0 (solo supervivientes, cuando no hay admin), avisos de "murió solo"
   repetido en `lef_admin_restore` 1.2.0, el aviso al próximo tank en `lef_tank_help` 1.1.0, la página del
   top 10 en `lef_ranks` 1.1.0, el actualizador de DuckDNS en l4d2-server, nombres oficiales de mapas
-  (`plugins/include/lef_mapnames.inc`). Todavía no probado con jugadores.
+  (`plugins/include/lef_mapnames.inc`). Todavía no probado con jugadores. Después, la **página de demos**:
+  `web/serve.ps1` (l4d2-server) muestra las demos grabadas por noche en `/demos` con los nombres oficiales
+  de los mapas (`build_lite.py` escribe `configs/lef_mapnames.txt`), descargas aparte, limpieza opcional
+  (`DEMODAYS`); el MOTD muestra la dirección. Las novedades en Discord llevan la hora en que se publicaron.
+  El análisis de mapas pasó a [docs/MAPS.es.md](docs/MAPS.es.md).
 - **Novedades y reportes en Discord** (2026-12-13, elecciones del dueño): después de una actualización que
   pasa la prueba, `update_server.py` publica las secciones nuevas de `docs/NEWS.es.md` (un texto corto
   para jugadores, escrito a mano, no el registro de cambios) en un webhook de Discord, con `@everyone`;

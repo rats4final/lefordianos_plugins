@@ -16,6 +16,9 @@ How it's written: one `## YYYY-MM-DD` section per update, newest on top, a few l
 - **If someone kills themselves on purpose and no admin is on**, the survivors can vote to revive them: `!votes` > Revive.
 - **"Get ready, you'll be the tank!"**: whoever gets the tank is told before it comes.
 - **The `!rank` top 10** now shows on the welcome screen.
+- **Demos**: the server records every game. To download them, open in your browser the address shown on the welcome screen (it ends in `/demos`). To watch one: put it in the game's `left4dead2` folder and type `playdemo name` in the console.
+
+Note: the server runs on a home PC and is only on while we play. While it's off, `!bug`, the top 10 and the demos page don't work. When we get a better server, everything moves there.
 
 ## 2026-12-13
 

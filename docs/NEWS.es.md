@@ -16,6 +16,9 @@ versión en inglés ([NEWS.md](NEWS.md)) es solo para el repo y no se publica.
 - **Si alguien se mata a propósito y no hay admin**, los supervivientes pueden votar revivirlo: `!votar` > Revivir.
 - **"¡Prepárate, vas a ser el tank!"**: al que le toca el tank se le avisa antes de que salga.
 - **El top 10 de `!rank`** ahora sale en la pantalla de bienvenida.
+- **Demos**: el servidor graba todas las partidas. Para bajarlas, abre en tu navegador la dirección que sale en la pantalla de bienvenida (termina en `/demos`). Para verlas: ponla en la carpeta `left4dead2` del juego y escribe `playdemo nombre` en la consola.
+
+Ojo: el servidor corre en una compu de la casa y solo está prendido cuando jugamos. Mientras esté apagado no funcionan `!bug`, el top 10 ni la página de demos. Cuando consigamos un servidor mejor, todo pasa ahí.
 
 ## 2026-12-13
 

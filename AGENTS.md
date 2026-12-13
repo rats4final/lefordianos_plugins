@@ -194,7 +194,13 @@ its own short `AGENTS.md`): SourceMod/MetaMod, the lite package, and the server'
   `boomer_horde_equalizer_refactored` (blamed for "endless hordes"; `l4d2_antibaiter` is the other suspect).
 - MOTD: public repo `rats4final/lefordianos-motd` (`../lefordianos-motd`, on Vercel); the game can't open
   https, so it loads a plain-HTML copy served by l4d2-server's `web/serve.ps1` (port 27080). Keep both
-  texts in sync.
+  texts in sync (parts that need the running server, like the top 10 and demos, are only in the server copy).
+- Demos: the server records every map itself (`tv_autorecord 1` in its `custom.cfg` + sourcetvsupport in
+  its `addons/`, not in our package) as `left4dead2/auto-*.dem`; `serve.ps1` lists them at `/demos` with
+  names from our `configs/lef_mapnames.txt`. Everything on port 27080 and `!bug` only work while the
+  owner's PC runs the server: say so to players.
+- Route/saferoom changes on maps are decided in [docs/MAPS.md](docs/MAPS.md). DuckDNS (`dns-update.ps1`)
+  is built but not in use (the owner postponed it).
 
 **Waiting on the owner:** survivor bot AI plugins, karma sound files, FastDL host.
 
@@ -202,7 +208,7 @@ its own short `AGENTS.md`): SourceMod/MetaMod, the lite package, and the server'
 stagger" report, Crash Course c9m2 transition, Big Wat Night, the "bogus payload data" lobby error
 (suspect: hairpin NAT, see [docs/CONNECTION.md](docs/CONNECTION.md)), "No Steam logon" waves.
 
-**Parked:** tickrate, 9+ players, demo auto-recording, the Vanilla+ confogl mode, stats-based balance
+**Parked:** tickrate, 9+ players, demo recording in the package, the Vanilla+ confogl mode, stats-based balance
 levels, Family Sharing detection, Ready-Up on demand, the gameplay modes in IDEAS.
 
 **The owner's routine:** to update, `update_server.py`; before a night, `smoke_test.py`; after it, `log_report.py` (exit code 1 = something

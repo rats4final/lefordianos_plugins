@@ -202,3 +202,15 @@ official name table: c12m4 is The Train Station, not "The Barn" (already in the 
 owner also raised, for later: smarter survivor bots (no reviving with a tank near), a page to download
 recorded demos, and smoother play for friends on 2010s laptops. Deployed with `--no-discord` while the owner
 slept, so they can read the `(2)` news before it pings everyone.
+
+**2026-12-13 (night):** the owner postponed DuckDNS, asked for a timestamp on Discord news, a note that the
+extras only work while their PC runs the server ("solo lo usamos cuando juego"), the map analysis in its own
+doc to decide on (docs/MAPS.md), and then the demo download page. Looking into recording first turned up a
+surprise: the server had been recording every map since 2026-09 (`tv_autorecord 1` in its `custom.cfg`, the
+sourcetvsupport extension installed by hand in `addons/`), 151 demos, 1.9 GB, about 10 MB a map. So the
+planned `lef_demo_recorder` wasn't needed; the work went into `web/serve.ps1`: a `/demos` page grouped by
+night (noon to noon, since nights run past midnight), official map names from a table build_lite writes,
+and downloads sent from a runspace pool so a 15 MB file doesn't block the MOTD for someone joining (tested
+on Windows: the MOTD answered during a download; path tricks get 404). Nothing is deleted by default
+(`DEMODAYS 0`): the disk had 700 GB free. MAPS.md describes each ZoneMod rework from ZoneMod's own section
+titles (a first draft written from memory had several wrong).

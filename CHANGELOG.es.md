@@ -72,7 +72,15 @@ De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que s
 - En el repo del servidor: `dns-update.ps1` mantiene un nombre de DuckDNS en la IP pública del servidor
   (cuando el dueño cree la cuenta), y el MOTD muestra los comandos nuevos.
 - Análisis de cambios de rutas y refugios de otras configs (NeoMod, AceMod) que ZoneMod no tiene: en
-  IDEAS, para que el dueño elija.
+  [docs/MAPS.es.md](docs/MAPS.es.md), una tabla para decidir, con lugar para nuestras propias ideas.
+- **Página de demos** (repo del servidor): el servidor ya grababa cada mapa (`tv_autorecord 1` más la
+  extensión sourcetvsupport). `web/serve.ps1` ahora muestra las demos en `/demos`, por noche, con los
+  nombres oficiales de los mapas, y manda las descargas desde un hilo aparte para que el MOTD siga rápido;
+  solo se sirven archivos con el nombre de las demos del juego. `DEMODAYS` en `start-server.bat` borra las
+  viejas (apagado por defecto). El MOTD muestra la dirección (`{{HOST}}` se llena con la dirección con la
+  que se pidió la página). `build_lite.py` escribe `configs/lef_mapnames.txt` desde `lef_mapnames.inc` para eso.
+- Las novedades en Discord llevan la hora en que se publicaron (timestamp del embed), y las segundas
+  novedades del día dicen que los extras (`!bug`, top 10, demos) solo funcionan con el servidor prendido.
 
 ## 2026-12-05
 
