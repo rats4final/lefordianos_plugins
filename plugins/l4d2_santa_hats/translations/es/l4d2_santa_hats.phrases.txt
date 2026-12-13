@@ -1,0 +1,151 @@
+"Phrases"
+{
+	"SH_Downloads"
+	{
+		"es"		"{olive}[Gorros]{default} Para ver los gorros activa {green}Opciones > Multijugador > Contenido personalizado del servidor > Permitir todo{default} (o todo menos sonidos), reinicia el juego y vuelve a entrar."
+	}
+	"SH_ServerOff"
+	{
+		"es"		"{olive}[Gorros]{default} Los gorros de Navidad están apagados en este servidor."
+	}
+	"SH_Reset"
+	{
+		"es"		"{olive}[Gorros]{default} Tu gorro volvió a la posición {green}normal{default}."
+	}
+	"SH_Off"
+	{
+		"es"		"{olive}[Gorros]{default} Tu gorro de Navidad está {green}apagado{default}. {green}!gorro{default} lo vuelve a poner."
+	}
+	"SH_On"
+	{
+		"es"		"{olive}[Gorros]{default} Tu gorro de Navidad está {green}puesto{default}. {green}!gorromenu{default} para ajustarlo."
+	}
+	"SH_MainTitle"
+	{
+		"es"		"Gorro de Navidad - tu ajuste"
+	}
+	"SH_Size"
+	{
+		"es"		"Tamaño"
+	}
+	"SH_Custom"
+	{
+		"es"		"personalizado"
+	}
+	"SH_Default"
+	{
+		"es"		"normal"
+	}
+	"SH_ItemHatOn"
+	{
+		"es"		"Gorro: [PUESTO]"
+	}
+	"SH_ItemHatOff"
+	{
+		"es"		"Gorro: [QUITADO]"
+	}
+	"SH_ItemRed"
+	{
+		"es"		"Color: [Rojo]"
+	}
+	"SH_ItemBlue"
+	{
+		"es"		"Color: [Azul]"
+	}
+	"SH_ItemPos"
+	{
+		"es"		"Mover (X / Y / Z)"
+	}
+	"SH_ItemAng"
+	{
+		"es"		"Girar (Pitch / Yaw / Roll)"
+	}
+	"SH_ItemScale"
+	{
+		"es"		"Tamaño"
+	}
+	"SH_ItemReset"
+	{
+		"es"		"Volver a lo normal"
+	}
+	"SH_PosTitle"
+	{
+		"es"		"Mover el gorro"
+	}
+	"SH_ThirdPerson"
+	{
+		"es"		"(usa tercera persona para verlo en vivo)"
+	}
+	"SH_Forward"
+	{
+		"es"		"Adelante"
+	}
+	"SH_Back"
+	{
+		"es"		"Atrás"
+	}
+	"SH_Left"
+	{
+		"es"		"Izquierda"
+	}
+	"SH_Right"
+	{
+		"es"		"Derecha"
+	}
+	"SH_Up"
+	{
+		"es"		"Arriba"
+	}
+	"SH_Down"
+	{
+		"es"		"Abajo"
+	}
+	"SH_Step"
+	{
+		"es"		"Paso"
+	}
+	"SH_StepDeg"
+	{
+		"es"		"Paso (grados)"
+	}
+	"SH_AngTitle"
+	{
+		"es"		"Girar el gorro"
+	}
+	"SH_Tilt"
+	{
+		"es"		"Inclinar"
+	}
+	"SH_Turn"
+	{
+		"es"		"Girar"
+	}
+	"SH_Roll"
+	{
+		"es"		"Ladear"
+	}
+	"SH_ScaleTitle"
+	{
+		"es"		"Tamaño del gorro"
+	}
+	"SH_Bigger"
+	{
+		"es"		"Más grande"
+	}
+	"SH_Smaller"
+	{
+		"es"		"Más chico"
+	}
+	"SH_BiggerFast"
+	{
+		"es"		"Mucho más grande"
+	}
+	"SH_SmallerFast"
+	{
+		"es"		"Mucho más chico"
+	}
+	"SH_SizeDefault"
+	{
+		"es"		"Tamaño normal"
+	}
+}

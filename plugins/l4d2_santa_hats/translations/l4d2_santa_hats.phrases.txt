@@ -1,0 +1,151 @@
+"Phrases"
+{
+	"SH_Downloads"
+	{
+		"en"		"{olive}[Gorros]{default} To see the hats turn on {green}Options > Multiplayer > Custom server content > Allow all{default} (or all but sounds), then restart the game and reconnect."
+	}
+	"SH_ServerOff"
+	{
+		"en"		"{olive}[Gorros]{default} Christmas hats are off on this server."
+	}
+	"SH_Reset"
+	{
+		"en"		"{olive}[Gorros]{default} Your hat is back to the {green}default{default}."
+	}
+	"SH_Off"
+	{
+		"en"		"{olive}[Gorros]{default} Your Christmas hat is {green}off{default}. {green}!gorro{default} puts it back."
+	}
+	"SH_On"
+	{
+		"en"		"{olive}[Gorros]{default} Your Christmas hat is {green}on{default}. {green}!gorromenu{default} to adjust it."
+	}
+	"SH_MainTitle"
+	{
+		"en"		"Christmas hat - your settings"
+	}
+	"SH_Size"
+	{
+		"en"		"Size"
+	}
+	"SH_Custom"
+	{
+		"en"		"custom"
+	}
+	"SH_Default"
+	{
+		"en"		"default"
+	}
+	"SH_ItemHatOn"
+	{
+		"en"		"Hat: [ON]"
+	}
+	"SH_ItemHatOff"
+	{
+		"en"		"Hat: [OFF]"
+	}
+	"SH_ItemRed"
+	{
+		"en"		"Color: [Red]"
+	}
+	"SH_ItemBlue"
+	{
+		"en"		"Color: [Blue]"
+	}
+	"SH_ItemPos"
+	{
+		"en"		"Move (X / Y / Z)"
+	}
+	"SH_ItemAng"
+	{
+		"en"		"Rotate (Pitch / Yaw / Roll)"
+	}
+	"SH_ItemScale"
+	{
+		"en"		"Size"
+	}
+	"SH_ItemReset"
+	{
+		"en"		"Back to default"
+	}
+	"SH_PosTitle"
+	{
+		"en"		"Move the hat"
+	}
+	"SH_ThirdPerson"
+	{
+		"en"		"(use third person to see it live)"
+	}
+	"SH_Forward"
+	{
+		"en"		"Forward"
+	}
+	"SH_Back"
+	{
+		"en"		"Back"
+	}
+	"SH_Left"
+	{
+		"en"		"Left"
+	}
+	"SH_Right"
+	{
+		"en"		"Right"
+	}
+	"SH_Up"
+	{
+		"en"		"Up"
+	}
+	"SH_Down"
+	{
+		"en"		"Down"
+	}
+	"SH_Step"
+	{
+		"en"		"Step"
+	}
+	"SH_StepDeg"
+	{
+		"en"		"Step (degrees)"
+	}
+	"SH_AngTitle"
+	{
+		"en"		"Rotate the hat"
+	}
+	"SH_Tilt"
+	{
+		"en"		"Tilt"
+	}
+	"SH_Turn"
+	{
+		"en"		"Turn"
+	}
+	"SH_Roll"
+	{
+		"en"		"Lean"
+	}
+	"SH_ScaleTitle"
+	{
+		"en"		"Hat size"
+	}
+	"SH_Bigger"
+	{
+		"en"		"Bigger"
+	}
+	"SH_Smaller"
+	{
+		"en"		"Smaller"
+	}
+	"SH_BiggerFast"
+	{
+		"en"		"Much bigger"
+	}
+	"SH_SmallerFast"
+	{
+		"en"		"Much smaller"
+	}
+	"SH_SizeDefault"
+	{
+		"en"		"Normal size"
+	}
+}
