@@ -34,7 +34,7 @@
 	}
 	"Tank Is"
 	{
-		"es"		"{green}[Tank]{default} {olive}{1}{default} es el tank. Aparezcan junto al tank y esperen su aviso."
+		"es"		"{green}[Tank]{default} {olive}{1}{default} es el tank. Aparezcan junto al tank y esperen su aviso. ¿Lo quieres? {olive}!pedirtank{default}"
 	}
 	"Tank Team Respawning"
 	{

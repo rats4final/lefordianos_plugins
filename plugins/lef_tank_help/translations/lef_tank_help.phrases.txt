@@ -1,0 +1,102 @@
+"Phrases"
+{
+	"Request Off"
+	{
+		"en"		"{green}[Tank]{default} !pedirtank is turned off on this server."
+	}
+	"Only Infected"
+	{
+		"en"		"{green}[Tank]{default} Only the infected team can ask for the tank."
+	}
+	"Already Tank"
+	{
+		"en"		"{green}[Tank]{default} You already are the tank."
+	}
+	"Tank Is Bot"
+	{
+		"en"		"{green}[Tank]{default} The AI has the tank now: it can't be asked for."
+	}
+	"Already Asked"
+	{
+		"en"		"{green}[Tank]{default} You already asked. Wait for the tank player's answer."
+	}
+	"Asked Team"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Tank]{default} {olive}{1}{default} asked for the tank ({olive}!pedirtank{default})."
+	}
+	"Asked Wait"
+	{
+		"en"		"{green}[Tank]{default} Nobody has the tank yet: whoever gets it will be asked right away."
+	}
+	"Menu Title"
+	{
+		"en"		"Your team wants the tank. Who gets it?"
+	}
+	"Menu Keep"
+	{
+		"en"		"I keep it"
+	}
+	"Center Asked One"
+	{
+		"#format"	"{1:s}"
+		"en"		"{1} wants the tank: pick in the menu (number keys)"
+	}
+	"Center Asked Many"
+	{
+		"#format"	"{1:d}"
+		"en"		"{1} players want the tank: pick in the menu (number keys)"
+	}
+	"Kept"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Tank]{default} {olive}{1}{default} keeps the tank."
+	}
+	"No Answer"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Tank]{default} {olive}{1}{default} didn't answer. Ask again with {olive}!pedirtank{default}."
+	}
+	"Player Gone"
+	{
+		"en"		"{green}[Tank]{default} That player can't take the tank anymore."
+	}
+	"Pass Failed"
+	{
+		"en"		"{green}[Tank]{default} The tank couldn't be passed (it was already passed once, or it's on fire)."
+	}
+	"Center You Are Tank"
+	{
+		"en"		"YOU ARE THE TANK NOW!"
+	}
+	"Hint You Are Tank"
+	{
+		"en"		"Hit the survivors, or your control bar drains"
+	}
+	"Pass Two Bars"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Tank]{default} {olive}{1}{default} gave you the tank. You have {olive}2 control bars{default}: they drain while you don't hit survivors. The first one refills once; when the second runs out, the tank goes to the AI."
+	}
+	"Pass Last Bar"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Tank]{default} {olive}{1}{default} gave you the tank. This is your {red}last control bar{default}: if it runs out, the tank goes to the AI. Hit the survivors!"
+	}
+	"Center Low"
+	{
+		"en"		"Your control bar is running out! Hit a survivor (it refills once)"
+	}
+	"Center Low Last"
+	{
+		"en"		"LAST control bar running out! Hit a survivor or the tank goes to the AI"
+	}
+	"Center Refilled"
+	{
+		"en"		"Control bar refilled: it's your LAST one!"
+	}
+	"Chat Refilled"
+	{
+		"en"		"{green}[Tank]{default} Your control bar was refilled. It's your {red}last one{default}: if it runs out, the tank goes to the AI."
+	}
+}

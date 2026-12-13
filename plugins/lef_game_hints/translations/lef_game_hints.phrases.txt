@@ -39,7 +39,7 @@
 	"Tank Is"
 	{
 		"#format"	"{1:s}"
-		"en"		"{green}[Tank]{default} {olive}{1}{default} is the tank. Spawn with the tank and wait for the call."
+		"en"		"{green}[Tank]{default} {olive}{1}{default} is the tank. Spawn with the tank and wait for the call. Want it? {olive}!pedirtank{default}"
 	}
 	"Tank Team Respawning"
 	{

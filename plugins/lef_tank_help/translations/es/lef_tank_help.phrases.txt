@@ -1,0 +1,95 @@
+"Phrases"
+{
+	"Request Off"
+	{
+		"es"		"{green}[Tank]{default} !pedirtank está apagado en este servidor."
+	}
+	"Only Infected"
+	{
+		"es"		"{green}[Tank]{default} Solo el equipo infectado puede pedir el tank."
+	}
+	"Already Tank"
+	{
+		"es"		"{green}[Tank]{default} Ya eres el tank."
+	}
+	"Tank Is Bot"
+	{
+		"es"		"{green}[Tank]{default} El tank ya lo tiene la IA: no se puede pedir."
+	}
+	"Already Asked"
+	{
+		"es"		"{green}[Tank]{default} Ya lo pediste. Espera la respuesta del que tiene el tank."
+	}
+	"Asked Team"
+	{
+		"es"		"{green}[Tank]{default} {olive}{1}{default} pidió el tank ({olive}!pedirtank{default})."
+	}
+	"Asked Wait"
+	{
+		"es"		"{green}[Tank]{default} Nadie tiene el tank todavía: apenas alguien lo tenga, se le preguntará."
+	}
+	"Menu Title"
+	{
+		"es"		"Tu equipo quiere el tank. ¿A quién se lo das?"
+	}
+	"Menu Keep"
+	{
+		"es"		"Me lo quedo"
+	}
+	"Center Asked One"
+	{
+		"es"		"{1} te pide el tank: elige en el menú (teclas de número)"
+	}
+	"Center Asked Many"
+	{
+		"es"		"{1} jugadores te piden el tank: elige en el menú (teclas de número)"
+	}
+	"Kept"
+	{
+		"es"		"{green}[Tank]{default} {olive}{1}{default} se queda con el tank."
+	}
+	"No Answer"
+	{
+		"es"		"{green}[Tank]{default} {olive}{1}{default} no respondió. Pídelo otra vez con {olive}!pedirtank{default}."
+	}
+	"Player Gone"
+	{
+		"es"		"{green}[Tank]{default} Ese jugador ya no puede recibir el tank."
+	}
+	"Pass Failed"
+	{
+		"es"		"{green}[Tank]{default} No se pudo pasar el tank (ya se pasó una vez, o está en llamas)."
+	}
+	"Center You Are Tank"
+	{
+		"es"		"¡AHORA ERES EL TANK!"
+	}
+	"Hint You Are Tank"
+	{
+		"es"		"Golpea a los sobrevivientes, o tu barra de control baja"
+	}
+	"Pass Two Bars"
+	{
+		"es"		"{green}[Tank]{default} {olive}{1}{default} te pasó el tank. Tienes {olive}2 barras de control{default}: bajan mientras no golpeas a los sobrevivientes. La primera se rellena una vez; cuando se acaba la segunda, el tank pasa a la IA."
+	}
+	"Pass Last Bar"
+	{
+		"es"		"{green}[Tank]{default} {olive}{1}{default} te pasó el tank. Es tu {red}última barra de control{default}: si se acaba, el tank pasa a la IA. ¡Golpea a los sobrevivientes!"
+	}
+	"Center Low"
+	{
+		"es"		"¡Tu barra de control se acaba! Golpea a un sobreviviente (se rellena una vez)"
+	}
+	"Center Low Last"
+	{
+		"es"		"¡Se acaba tu ÚLTIMA barra! Golpea a un sobreviviente o el tank pasa a la IA"
+	}
+	"Center Refilled"
+	{
+		"es"		"Barra de control rellenada: ¡es la ÚLTIMA!"
+	}
+	"Chat Refilled"
+	{
+		"es"		"{green}[Tank]{default} Se rellenó tu barra de control. Es la {red}última{default}: si se acaba, el tank pasa a la IA."
+	}
+}
