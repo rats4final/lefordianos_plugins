@@ -111,6 +111,24 @@ class UpdateServer(unittest.TestCase):
         self.assertEqual(smoke_ran, [])              # never tested a half-updated server
         self.assertIn("changed on the server", read(os.path.join(self.live, "cfg", "custom.cfg")))
 
+    def test_news_only_after_a_good_update(self):
+        posted = []
+        self.publish_update()
+        self.assertEqual(self.update(1, announce=lambda: posted.append(1)), 1)
+        self.assertEqual(posted, [])                 # a rolled-back update announces nothing
+        self.assertEqual(self.update(0, announce=lambda: posted.append(1)), 0)
+        self.assertEqual(posted, [1])
+
+    def test_a_discord_failure_keeps_the_good_update(self):
+        before = self.head()
+        self.publish_update()
+
+        def broken():
+            raise RuntimeError("no internet")
+        self.assertEqual(self.update(0, announce=broken), 0)
+        self.assertNotEqual(self.head(), before)
+        self.assertTrue(any("Discord" in line for line in self.said))
+
     def test_repo_root(self):
         self.assertEqual(us.repo_root(self.live), self.live)
         self.assertEqual(us.repo_root(os.path.join(self.live, "l4d2")), self.live)   # the game folder

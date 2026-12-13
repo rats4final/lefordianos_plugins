@@ -10,13 +10,16 @@ folder back exactly as it was before the pull, so a bad update never reaches gam
     python3 tools/update_server.py                 the server found by itself
     python3 tools/update_server.py <server path>   the clone to update (the folder with start-server.bat)
     python3 tools/update_server.py --no-rollback   keep the new version even if the test fails
+    python3 tools/update_server.py --no-discord    don't post the update news to Discord
 
 What it does, in order:
   1. refuses if the server is running (stop it first);
   2. git pull (fast-forward only: it never merges or rewrites anything);
   3. smoke test;
   4. test failed -> back to the commit it was on (git reset --keep: your own uncommitted changes to
-     cfg files stay untouched), and it tells you what failed.
+     cfg files stay untouched), and it tells you what failed;
+  5. test passed -> posts the new player news (docs/NEWS.es.md) to Discord, if the server clone has a
+     webhook set (tools/discord_news.py). A Discord problem never undoes a good update.
 It does not start the server afterwards: do that yourself, as always.
 
 The server is looked for in $LEF_SERVER, ../l4d2-server and the owner's F: drive, and only a folder
@@ -30,6 +33,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import discord_news  # noqa: E402
 import smoke_test  # noqa: E402
 from lefbuild import HERE  # noqa: E402
 
@@ -56,10 +60,11 @@ def say_now(text):
     print(text, flush=True)
 
 
-def update(root, smoke, rollback=True, say=say_now):
+def update(root, smoke, rollback=True, say=say_now, announce=None):
     """
     Pulls `root`, runs smoke() (a function returning the smoke test's exit code) and rolls back when
-    it fails. Returns the exit code described at the top of this file.
+    it fails; after a good update it calls announce() (Discord news), if given. Returns the exit code
+    described at the top of this file.
     """
     code, before = git(root, "rev-parse", "HEAD")
     if code != 0:
@@ -81,6 +86,11 @@ def update(root, smoke, rollback=True, say=say_now):
     result = smoke()
     if result == 0:
         say("\nUpdate OK: the server is on the new version and everything loads. Start it when you want.")
+        if announce:
+            try:
+                announce()
+            except Exception as e:  # the update is good either way
+                say(f"Discord: posting the news failed ({e}). Run tools/discord_news.py later.")
         return 0
 
     reason = "failed the smoke test" if result == 1 else "could not be tested"
@@ -104,6 +114,7 @@ def main():
     ap = argparse.ArgumentParser(description="Pull the server's new version, test it, go back if it's broken.")
     ap.add_argument("path", nargs="?", help="the server clone (folder with start-server.bat), or its game folder")
     ap.add_argument("--no-rollback", action="store_true", help="keep the new version even if the test fails")
+    ap.add_argument("--no-discord", action="store_true", help="don't post the update news to Discord")
     args = ap.parse_args()
 
     folder, launcher = smoke_test.find_server(args.path)
@@ -121,7 +132,8 @@ def main():
     # Our lines and the smoke test's lines come out in the order they happen.
     sys.stdout.reconfigure(line_buffering=True)
     print(f"Server: {root}")
-    return update(root, lambda: run_smoke(folder), rollback=not args.no_rollback)
+    announce = None if args.no_discord else (lambda: discord_news.announce(root))
+    return update(root, lambda: run_smoke(folder), rollback=not args.no_rollback, announce=announce)
 
 
 if __name__ == "__main__":
