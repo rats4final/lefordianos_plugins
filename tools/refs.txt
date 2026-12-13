@@ -3,8 +3,8 @@
 Console_Spam_Patches https://github.com/SilvDev/Console_Spam_Patches d6044aef47487e33d386ca478920c79fd7b409d2
 Dissolve_Infected https://github.com/SilvDev/Dissolve_Infected 957b7167b815d7e3fe4439fa0bfdc58ee481749c
 Dynamic_Light https://github.com/SilvDev/Dynamic_Light a079916ebf2a00f19f460b25ae609d859b296bff
-Game-Private_Plugin https://github.com/fbef0102/Game-Private_Plugin 1c897c8d60b6d744b328ef13ec800dd4a2fcd7b7
-L4D1_2-Plugins https://github.com/fbef0102/L4D1_2-Plugins 2a5762f9b9a97760ca321a21c263cf07908ef63b
+Game-Private_Plugin https://github.com/fbef0102/Game-Private_Plugin 477497e14540b2302bab97c76310e9739cec7aa1
+L4D1_2-Plugins https://github.com/fbef0102/L4D1_2-Plugins 74109793a1d9c6c5ecec70630461a8a615cd000d
 L4D2-Competitive-Rework https://github.com/SirPlease/L4D2-Competitive-Rework 85139a242fafc913add3862c7066880b0ed9b991
 Left-4-fix https://github.com/LuxLuma/Left-4-fix a3016b7c182049ca77ad3f817a7124ed812d5880
 Left4DHooks https://github.com/SilvDev/Left4DHooks 7672bdefc4e03a693ae7fdc06e470df41b4cc069
@@ -18,7 +18,7 @@ l4dtoolz https://github.com/lakwsh/l4dtoolz efa19444081c0ff02913a1365930a09c49cb
 sm-plugin-SMAC https://github.com/srcdslab/sm-plugin-SMAC 9dd843fe8d93ad3e3446d89f2cc617ec7d29c11b
 sourcetvsupport https://github.com/shqke/sourcetvsupport a19d90cda0a2299d3b737675d68e2d1a50596a8a
 sm-plugin-lilac https://github.com/srcdslab/sm-plugin-lilac 899f7ac5c21eb815594e34a2b8bff67207a1299c
-Sourcemod-Plugins https://github.com/fbef0102/Sourcemod-Plugins a7eea4c0ba8c7740fc87ab417269542ad907be23
+Sourcemod-Plugins https://github.com/fbef0102/Sourcemod-Plugins cb2f6d291fa2a424ffcc08d3d8c181d9fe75aa53
 Multi-Colors https://github.com/Bara/Multi-Colors d2f2dc9126255571c0fc4499d5729cacb57265ca
 CallVote-Manager https://github.com/AoC-Gamers/CallVote-Manager feb179e7e48b2295173cbe8667f0c9375be62c67
 L4D2-Family-Share https://github.com/AoC-Gamers/L4D2-Family-Share e37d69a8ea21b9d09d2bcf34b999351df740525a
