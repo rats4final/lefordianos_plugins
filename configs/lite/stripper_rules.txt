@@ -26,9 +26,9 @@ ITEM PICKUP FIX
 [map-exclude-sections]
 # Special reworks on official maps (decided 2026-10-02) / Retrabajos especiales en mapas oficiales.
 # On 2026-12-13 the owner brought back the reworks of The Fairground, Coaster, Barns, Plank Country,
-# Return to Town, Riverbank, The Barge, The Apartments, The Turnpike and The Barn. These stay out:
+# Return to Town, Riverbank, The Barge, The Apartments, The Turnpike and The Train Station. These stay out:
 # El 2026-12-13 el dueno trajo de vuelta los retrabajos de The Fairground, Coaster, Barns, Plank Country,
-# Return to Town, Riverbank, The Barge, The Apartments, The Turnpike y The Barn. Estos siguen fuera:
+# Return to Town, Riverbank, The Barge, The Apartments, The Turnpike y The Train Station. Estos siguen fuera:
 # Dead Center 1 (Hotel): elevator mini-holdout / mini-evento del ascensor
 c1m1_hotel: ELEVATOR HOLDOUT
 # Dead Center 3 (Mall): ZoneMod always forces the lower path; vanilla picks upper or lower at random.

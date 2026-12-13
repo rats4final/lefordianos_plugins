@@ -261,6 +261,9 @@ ours lef_campaigns
 ours lef_match
 ours lef_tank_help
 ours lef_map_cvars
+ours lef_aliases
+ours lef_reports
+ours lef_news
 # Taaannnk!! (mutation19): port of Merc1less' Tank!Time!, idle in other modes. Its finale VScripts are
 # today's Valve scripts plus mutation19-only changes; its Stripper changes are merged by make_stripper.py.
 ours lef_tanktime
