@@ -17,6 +17,10 @@ the original stays here, so we can always compare against it.
 | Buster "Mr. Zero" Nielsen; fork by cravenge and Dragokas | `sceneprocessor` 1.33.3 (needed by Harry's `l4d2_survivor_mourn_fix`; copy from Harry Potter's Rotoblin-AZMod repo) | [AlliedModders t=241585](https://forums.alliedmods.net/showthread.php?t=241585) | — |
 | pan0s | `l4d2_menu`, `l4d2_srs` (zip contents, without compiled binaries) | AlliedModders | — |
 | Merc1less | `l4d2_tanktime` (Tank!Time! 1.2.3 for mutation19: plugin, gamedata, translations, Stripper files, VScripts; without the binary and its bundled colors.inc) | [AlliedModders t=248745](https://forums.alliedmods.net/showthread.php?t=248745) | [`lef_tanktime`](../plugins/lef_tanktime/) |
+| Mart | Mall alarm announce, Adrenaline countdown, No Mercy sewers ghost door | AlliedModders | — |
+| JustMadMan | `l4d2_who_vomit_me` | AlliedModders | — |
+| BatoSaiX | `l4d2_sb_norevive` (1.7.2) | AlliedModders | — |
+| Haze_of_dream | `discord_server_status` (1.0) | AlliedModders | [`discord_server_status`](../plugins/discord_server_status/) |
 
 Versions and forum links for each one are in [CREDITS.md](../CREDITS.md). Compiled files (`.smx`, `.so`, `.dll`) are not kept.
 

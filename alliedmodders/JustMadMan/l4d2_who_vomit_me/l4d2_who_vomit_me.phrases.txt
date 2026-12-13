@@ -1,0 +1,15 @@
+"Phrases"
+{
+	"WhoVomitExplode_Notice"
+	{
+		"#format"	"{1:N}"
+		"en"		"Player {lightgreen}{1} {olive}vomited you with explode the Boomer."
+        "ru"        "Игрок {lightgreen}{1} {olive}заблевал вас взрывом Толстяка"
+	}
+	"WhoVomit_Notice"
+	{
+		"#format"	"{1:N}"
+		"en"		"Player {lightgreen}{1} {olive}vomited you with vomitjar"
+        "ru"        "Игрок {lightgreen}{1} {olive}заблевал вас банкой рвоты"
+	}
+}

@@ -1,0 +1,101 @@
+/*
+	******************************************************************************************************************************************************
+
+	You can display phrases in chat with color using any of the methods below:
+
+	Using color codes:
+		•  // Default (use instead of \x01), Alt + 01 Keyboard Shortcut
+		•  // Light Green (use instead of \x03), Alt + 03 Keyboard Shortcut
+		•  // Orange (use instead of \x04), Alt + 04 Keyboard Shortcut
+		•  // Olive (use instead of \x05), Alt + 05 Keyboard Shortcut
+
+	or
+
+	Using color tags:
+		• {default} // Default (use instead of \x01)
+		• {lightgreen} // Light Green (use instead of \x03)
+		• {orange} // Orange (use instead of \x04)
+		• {olive} // Olive (use instead of \x05)
+
+	Only the colors above work by default.
+	Recompile the plugin with colors.inc for more (e.g. {red}, {blue}).
+
+	******************************************************************************************************************************************************
+*/
+
+"Phrases"
+{
+	"Adrenaline Remaining Time"
+	{
+		"#format"	"{1:d}"
+		"en"	"{lightgreen}The {olive}adrenaline {lightgreen}effect ends in {orange}{1}"
+		"pt"	"{lightgreen}O efeito da {olive}adrenalina {lightgreen}termina em {orange}{1}"
+		"pt_p"	"{lightgreen}O efeito da {olive}adrenalina {lightgreen}termina em {orange}{1}"
+		"es"	"{lightgreen}El efecto de la {olive}adrenalina {lightgreen}termina en {orange}{1}"
+		"las"	"{lightgreen}El efecto de la {olive}adrenalina {lightgreen}termina en {orange}{1}"
+		"ar"	"{lightgreen}ينتهي تأثير {olive}الأدرينالين {lightgreen}خلال {orange}{1}"
+		"bg"	"{lightgreen}Ефектът на {olive}адреналина {lightgreen}свършва след {orange}{1}"
+		"cze"	"{lightgreen}Účinek {olive}adrenalinu {lightgreen}skončí za {orange}{1}"
+		"da"	"{lightgreen}Effekten af {olive}adrenalinen {lightgreen}slutter om {orange}{1}"
+		"de"	"{lightgreen}Die Wirkung des {olive}Adrenalins {lightgreen}endet in {orange}{1}"
+		"el"	"{lightgreen}Η επίδραση της {olive}αδρεναλίνης {lightgreen}λήγει σε {orange}{1}"
+		"fi"	"{olive}Adrenaliinin {lightgreen}vaikutus päättyy: {orange}{1}"
+		"fr"	"{lightgreen}L'effet de l'{olive}adrénaline {lightgreen}se termine dans {orange}{1}"
+		"he"	"{lightgreen}השפעת {olive}האדרנלין {lightgreen}מסתיימת בעוד {orange}{1}"
+		"hu"	"{lightgreen}Az {olive}adrenalin {lightgreen}hatása véget ér: {orange}{1}"
+		"it"	"{lightgreen}L'effetto dell'{olive}adrenalina {lightgreen}termina tra {orange}{1}"
+		"jp"	"{olive}アドレナリン{lightgreen}の効果終了まで {orange}{1}"
+		"ko"	"{olive}아드레날린 {lightgreen}효과 종료까지 {orange}{1}"
+		"lt"	"{olive}Adrenalino {lightgreen}poveikis baigsis po {orange}{1}"
+		"lv"	"{olive}Adrenalīna {lightgreen}iedarbība beigsies pēc {orange}{1}"
+		"nl"	"{lightgreen}Het effect van de {olive}adrenaline {lightgreen}eindigt over {orange}{1}"
+		"no"	"{lightgreen}Effekten av {olive}adrenalinet {lightgreen}slutter om {orange}{1}"
+		"pl"	"{lightgreen}Działanie {olive}adrenaliny {lightgreen}kończy się za {orange}{1}"
+		"ro"	"{lightgreen}Efectul {olive}adrenalinei {lightgreen}se termină în {orange}{1}"
+		"ru"	"{lightgreen}Действие {olive}адреналина {lightgreen}закончится через {orange}{1}"
+		"sk"	"{lightgreen}Účinok {olive}adrenalínu {lightgreen}skončí o {orange}{1}"
+		"sv"	"{lightgreen}Effekten av {olive}adrenalinet {lightgreen}upphör om {orange}{1}"
+		"th"	"{lightgreen}ฤทธิ์{olive}อะดรีนาลีน{lightgreen}จะหมดใน {orange}{1}"
+		"tr"	"{olive}Adrenalin {lightgreen}etkisi bitiyor: {orange}{1}"
+		"ua"	"{lightgreen}Дія {olive}адреналіну {lightgreen}закінчиться через {orange}{1}"
+		"vi"	"{lightgreen}Hiệu ứng {olive}adrenaline {lightgreen}kết thúc sau {orange}{1}"
+		"chi"	"{olive}肾上腺素{lightgreen}效果剩余 {orange}{1}"
+		"zho"	"{olive}腎上腺素{lightgreen}效果剩餘 {orange}{1}"
+	}
+	"Adrenaline Ended"
+	{
+		"en"	"{lightgreen}The {olive}adrenaline {lightgreen}effect has ended"
+		"pt"	"{lightgreen}O efeito da {olive}adrenalina {lightgreen}terminou"
+		"pt_p"	"{lightgreen}O efeito da {olive}adrenalina {lightgreen}terminou"
+		"es"	"{lightgreen}El efecto de la {olive}adrenalina {lightgreen}terminó"
+		"las"	"{lightgreen}El efecto de la {olive}adrenalina {lightgreen}terminó"
+		"ar"	"{lightgreen}انتهى تأثير {olive}الأدرينالين"
+		"bg"	"{lightgreen}Ефектът на {olive}адреналина {lightgreen}свърши"
+		"cze"	"{lightgreen}Účinek {olive}adrenalinu {lightgreen}skončil"
+		"da"	"{lightgreen}Effekten af {olive}adrenalinen {lightgreen}er slut"
+		"de"	"{lightgreen}Die Wirkung des {olive}Adrenalins {lightgreen}ist vorbei"
+		"el"	"{lightgreen}Η επίδραση της {olive}αδρεναλίνης {lightgreen}έληξε"
+		"fi"	"{olive}Adrenaliinin {lightgreen}vaikutus päättyi"
+		"fr"	"{lightgreen}L'effet de l'{olive}adrénaline {lightgreen}est terminé"
+		"he"	"{lightgreen}השפעת {olive}האדרנלין {lightgreen}הסתיימה"
+		"hu"	"{lightgreen}Az {olive}adrenalin {lightgreen}hatása véget ért"
+		"it"	"{lightgreen}L'effetto dell'{olive}adrenalina {lightgreen}è terminato"
+		"jp"	"{olive}アドレナリン{lightgreen}の効果が切れました"
+		"ko"	"{olive}아드레날린 {lightgreen}효과가 끝났습니다"
+		"lt"	"{olive}Adrenalino {lightgreen}poveikis baigėsi"
+		"lv"	"{olive}Adrenalīna {lightgreen}iedarbība ir beigusies"
+		"nl"	"{lightgreen}Het effect van de {olive}adrenaline {lightgreen}is voorbij"
+		"no"	"{lightgreen}Effekten av {olive}adrenalinet {lightgreen}er over"
+		"pl"	"{lightgreen}Działanie {olive}adrenaliny {lightgreen}dobiegło końca"
+		"ro"	"{lightgreen}Efectul {olive}adrenalinei {lightgreen}s-a terminat"
+		"ru"	"{lightgreen}Действие {olive}адреналина {lightgreen}закончилось"
+		"sk"	"{lightgreen}Účinok {olive}adrenalínu {lightgreen}skončil"
+		"sv"	"{lightgreen}Effekten av {olive}adrenalinet {lightgreen}har upphört"
+		"th"	"{lightgreen}ฤทธิ์{olive}อะดรีนาลีน{lightgreen}หมดแล้ว"
+		"tr"	"{olive}Adrenalin {lightgreen}etkisi sona erdi"
+		"ua"	"{lightgreen}Дія {olive}адреналіну {lightgreen}закінчилася"
+		"vi"	"{lightgreen}Hiệu ứng {olive}adrenaline {lightgreen}đã kết thúc"
+		"chi"	"{olive}肾上腺素{lightgreen}效果已结束"
+		"zho"	"{olive}腎上腺素{lightgreen}效果已結束"
+	}
+}
