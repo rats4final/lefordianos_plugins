@@ -63,6 +63,13 @@ class Parse(unittest.TestCase):
         self.assertNotIn("content", quiet)
         self.assertEqual(quiet["allowed_mentions"], {"parse": []})
 
+    def test_last_message_has_the_time(self):
+        import datetime
+        when = datetime.datetime(2026, 12, 13, 22, 30, tzinfo=datetime.timezone.utc)
+        messages = dn.payloads("2026-12-13", "\n".join("- " + "y" * 100 for _ in range(100)), "", now=when)
+        self.assertEqual(messages[-1]["embeds"][0]["timestamp"], "2026-12-13T22:30:00+00:00")
+        self.assertNotIn("timestamp", messages[0]["embeds"][0])
+
     def test_long_news_ping_once(self):
         messages = dn.payloads("2026-12-13", "\n".join("- " + "y" * 100 for _ in range(100)), "@everyone")
         self.assertGreater(len(messages), 1)

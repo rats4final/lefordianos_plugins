@@ -24,6 +24,7 @@ Exit code 0 = posted or nothing new, 1 = Discord refused or couldn't be reached,
 Windows and Linux, Python's standard library only.
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -100,15 +101,20 @@ def nice_date(date):
     return f"{d}/{m}/{y}"
 
 
-def payloads(date, body, mention):
-    """The webhook messages for one date: the first one pings, the last one links the full changelog."""
+def payloads(date, body, mention, now=None):
+    """The webhook messages for one date: the first one pings, the last one links the full changelog and
+    carries the time it was posted (Discord shows it in each reader's own time zone)."""
     pieces = split_text(body + f"\n\n[Todos los detalles (registro de cambios)]({CHANGELOG_URL})")
+    stamp = (now or datetime.datetime.now(datetime.timezone.utc)).isoformat()
     out = []
     for i, piece in enumerate(pieces):
         embed = {"description": piece, "color": COLOR}
         if i == 0:
             embed["title"] = f"Novedades del servidor ({nice_date(date)})"
             embed["url"] = CHANGELOG_URL
+        if i == len(pieces) - 1:
+            embed["timestamp"] = stamp
+            embed["footer"] = {"text": "Servidor Lefordianos"}
         message = {"embeds": [embed], "allowed_mentions": {"parse": []}}
         if i == 0 and mention:
             message["content"] = mention

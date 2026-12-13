@@ -175,6 +175,20 @@ Intro.
         self.assertIsNone(bl.news_config({"es": "# Novedades\n\nnada\n"}))
 
 
+class MapNames(unittest.TestCase):
+    def test_table_from_the_include(self):
+        text = bl.mapnames_text('''static const char g[][][] = {
+	{"c8m1_apartment",        "No Mercy 1: Apartments"},
+	{"c13m4_cutthroatcreek",  "Cold Stream 4: Cut-throat Creek"}
+};''')
+        self.assertIn("c8m1_apartment\tNo Mercy 1: Apartments\n", text)
+        self.assertIn("c13m4_cutthroatcreek\tCold Stream 4: Cut-throat Creek\n", text)
+
+    def test_the_real_include_has_every_official_map(self):
+        text = bl.mapnames_text(bl.read_text(bl.MAPNAMES_INC))
+        self.assertEqual(len([l for l in text.splitlines() if l and not l.startswith("#")]), 57)
+
+
 class Manifest(unittest.TestCase):
     def test_every_line_is_a_known_kind_with_enough_arguments(self):
         import shlex
