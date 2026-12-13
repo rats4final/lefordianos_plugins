@@ -629,6 +629,22 @@ carpeta de repo); **AM** = `from_alliedmodders`. `dhooks` ya viene incluido en S
       No Mercy 3 (The Sewers). ZoneMod's change on that door (only tanks break it) stays.
   *ES: los infectados fantasma atraviesan la puerta del depósito en No Mercy 3. El cambio de ZoneMod en
   esa puerta (solo el tank la rompe) sigue.*
+- [x] **AM** `l4d_survivordamagerestore` (Mart): an infected player who disconnects and comes back in the
+      same round keeps their "damage to survivors" in the round summary.
+  *ES: un infectado que se desconecta y vuelve en la misma ronda conserva su "daño a supervivientes" del
+  resumen de la ronda.*
+- [x] **AM** `L4D2_WorldWideRankTracker` (Garphyield): fills the game's own "server rank" display (Valve's
+      ranking is long gone) with a rank made up from how many players the server has had. Decorative.
+  *ES: llena el cartel de "puesto del servidor" del propio juego (el ranking de Valve ya no existe) con un
+      puesto inventado según cuántos jugadores pasaron. Es un adorno.*
+- [x] **AM** `l4d_lift_music` (Silvers, 1.6.1 by CyberZoio): the game's jukebox songs play in elevators
+      (Dead Center 1 and 4, Hard Rain 2 and 3, The Passing 3, No Mercy 4) and on the Swamp Fever ferry.
+  *ES: suenan las canciones de la rocola del juego en los ascensores y en el ferry de Swamp Fever.*
+- [x] `optional/l4d2_melee_spawn_control` (competitive repo): every melee weapon, riot shield included,
+      can spawn on every map (owner's choice 2026-12-13; vanilla gives each campaign its own set).
+      Used instead of CyberZoio's `l4d2_unlock_melees_riotshield`, which needs `l4d_info_editor`.
+  *ES: todas las armas cuerpo a cuerpo, con el escudo antidisturbios, pueden aparecer en todos los mapas
+  (elección del dueño; en vanilla cada campaña tiene las suyas).*
 - [x] **Our patched copy** `discord_server_status` (Haze_of_dream): one Discord message with the map,
       players and score, kept up to date while the server is on. Needs its own webhook.
   *ES: un mensaje en Discord con el mapa, los jugadores y el puntaje, al día mientras el servidor está
@@ -643,16 +659,13 @@ carpeta de repo); **AM** = `from_alliedmodders`. `dhooks` ya viene incluido en S
 - Checked 2026-12-13, sent by the owner (details in IDEAS): `crash_slots` (steeg; keeps a crasher's slot,
   but kicks everyone while a slot is held unless `sv_maxplayers` is set, and only helps on a full server),
   CyberZoio's `server_optimizer` (removes doors, glass and loose props: not vanilla, and could remove what
-  ZoneMod adds), `l4d_survivordamagerestore`, `l4d2_antibhop` (a balance change), `survivorid` (a library),
-  `L4D2_WorldWideRankTracker` (its "rank" is made up), CyberZoio's anti-rush, lift music, melee unlock,
-  shop and Christmas plugins.
+  ZoneMod adds), `l4d2_antibhop` (we already block bunny-hopping with `l4d2_nobhaps`), `survivorid` (a library), CyberZoio's anti-rush,
+  shop and gift plugins.
   *ES: revisados el 2026-12-13, mandados por el dueño (detalles en IDEAS): `crash_slots` (guarda el lugar
   al que crashea, pero echa a todos mientras hay un lugar guardado si no se fija `sv_maxplayers`, y solo
   sirve con el servidor lleno), el `server_optimizer` de CyberZoio (quita puertas, vidrios y objetos
-  sueltos: no es vanilla, y podría quitar lo que agrega ZoneMod), `l4d_survivordamagerestore`,
-  `l4d2_antibhop` (cambio de balance), `survivorid` (una librería), `L4D2_WorldWideRankTracker` (su
-  "ranking" es inventado), y los anti-rush, música de ascensor, armas cuerpo a cuerpo, tienda y Navidad
-  de CyberZoio.*
+  sueltos: no es vanilla, y podría quitar lo que agrega ZoneMod), `l4d2_antibhop` (ya frenamos el bunnyhop con `l4d2_nobhaps`),
+  `survivorid` (una librería), y el anti-rush, la tienda y los regalos de CyberZoio.*
 - `Console_Spam_Patches`: already in section 2 (the competitive repo's copy is newer).
   *ES: ya está en la sección 2 (la copia del repo competitivo es más nueva).*
 - `Dissolve_Infected`: cosmetic; the competitive repo's ragdoll remover covers the useful part.

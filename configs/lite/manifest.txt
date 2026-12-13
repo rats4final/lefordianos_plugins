@@ -230,6 +230,8 @@ file @repo/alliedmodders/Mart/l4d_c1m3_alarm_announce/l4d_c1m3_alarm_announce.ph
 sp   @repo/alliedmodders/Mart/l4d2_adrenaline_countdown/l4d2_adrenaline_countdown.sp
 file @repo/alliedmodders/Mart/l4d2_adrenaline_countdown/l4d2_adrenaline_countdown.phrases.txt addons/sourcemod/translations/l4d2_adrenaline_countdown.phrases.txt
 sp   @repo/alliedmodders/Mart/l4d_nomercy_sewers_whdoor/l4d_nomercy_sewers_whdoor.sp
+# Keeps an infected player's "damage to survivors" (round summary) if they disconnect and come back in the same round.
+sp   @repo/alliedmodders/Mart/l4d_survivordamagerestore/l4d_survivordamagerestore.sp
 
 # --- Other AlliedModders authors (compiled from our alliedmodders/ copies) ---
 # JustMadMan: who vomited you (a teammate's popped boomer or bile jar). Spanish: configs/lite/.../translations/es/.
@@ -237,6 +239,13 @@ sp   @repo/alliedmodders/JustMadMan/l4d2_who_vomit_me/l4d2_who_vomit_me.sp
 file @repo/alliedmodders/JustMadMan/l4d2_who_vomit_me/l4d2_who_vomit_me.phrases.txt addons/sourcemod/translations/l4d2_who_vomit_me.phrases.txt
 # BatoSaiX: survivor bots don't revive while a tank or special infected is near (settings: lefordianos/common.cfg).
 sp   @repo/alliedmodders/BatoSaiX/l4d2_sb_norevive/l4d2_sb_norevive.sp
+# Garphyield: fills the game's own "server rank" display (Valve's ranking is gone) from the players served. Decorative.
+sp   @repo/alliedmodders/Garphyield/L4D2_WorldWideRankTracker/L4D2_WorldWideRankTracker.sp
+# CyberZoio's 1.6.1 of Silvers' Lift Music: the game's jukebox songs in elevators and on the Swamp Fever ferry.
+# Track list: configs/lite/left4dead2/addons/sourcemod/data/l4d_lift_music.cfg.
+sp   @repo/alliedmodders/CyberZoio/l4d_lift_music/l4d_lift_music.sp
+# Every melee weapon (and the riot shield) on every map: owner's choice 2026-12-13. List in lefordianos/common.cfg.
+smx  L4D2-Competitive-Rework/addons/sourcemod/plugins/optional/l4d2_melee_spawn_control.smx L4D2-Competitive-Rework/addons/sourcemod/scripting/l4d2_melee_spawn_control.sp
 
 # --- Anti-cheat (srcdslab forks, compiled) ---
 sp   sm-plugin-SMAC/addons/sourcemod/scripting/smac.sp anticheat
