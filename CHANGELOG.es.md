@@ -90,6 +90,12 @@ De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que s
   hora de su embed salía corrida varias horas en Windows). No agregados: `crash_slots` (echaría a todos
   mientras hay un lugar guardado, porque nuestro servidor deja `sv_maxplayers` en -1), el optimizador de
   CyberZoio (quita puertas y vidrios, y podría quitar objetos que agrega ZoneMod), y otros.
+- **Cuatro más elegidos por el dueño**: `l4d_survivordamagerestore` de Mart (un infectado conserva su daño
+  en el resumen de la ronda al reconectar), `L4D2_WorldWideRankTracker` de Garphyield (llena el cartel de
+  "puesto del servidor" del juego; un adorno), `l4d_lift_music` (de Silvers, la 1.6.1 de CyberZoio) con las
+  seis canciones de la rocola del juego, y todas las armas cuerpo a cuerpo con el escudo en todos los mapas
+  con el `l4d2_melee_spawn_control` del repo competitivo (el plugin de CyberZoio necesita `l4d_info_editor`,
+  que no tenemos).
 - **Para PCs lentas**: `l4d_fire_glow`, `l4d_explosive_flash` y `Enhanced_Throwables` salieron del paquete
   (luces dinámicas). En el repo del servidor: una página guía `/rendimiento` con un `autoexec.cfg` para
   bajar (`serve.ps1` sirve archivos `.cfg`), con link en el MOTD.

@@ -85,6 +85,11 @@ From the owner's night with friends: passing the tank "didn't work", griefers ki
   kept out of git; updates on join/leave; its embed time was hours off on Windows). Not added:
   `crash_slots` (would kick everyone while a slot is held, since our server leaves `sv_maxplayers` at -1),
   CyberZoio's optimizer (removes doors and glass, and could remove props ZoneMod adds), and others.
+- **Four more of the owner's picks**: Mart's `l4d_survivordamagerestore` (an infected player keeps their
+  damage in the round summary after a reconnect), Garphyield's `L4D2_WorldWideRankTracker` (fills the game's
+  "server rank" display; decorative), `l4d_lift_music` (Silvers', CyberZoio's 1.6.1) with the game's six
+  jukebox songs, and every melee weapon plus the riot shield on every map through the competitive repo's
+  `l4d2_melee_spawn_control` (CyberZoio's unlock plugin needs `l4d_info_editor`, which we don't have).
 - **For slow PCs**: `l4d_fire_glow`, `l4d_explosive_flash` and `Enhanced_Throwables` left the package
   (dynamic lights). In the server repo: a `/rendimiento` guide page with a downloadable `autoexec.cfg`
   (`serve.ps1` serves `.cfg` files), linked from the MOTD.

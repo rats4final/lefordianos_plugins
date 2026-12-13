@@ -54,6 +54,7 @@ Silvers. Some players will notice:
   the saferoom and who closed it on teammates, karma kills, which teammate covered you in bile, who set
   off the alarm in Dead Center 3.
 - **Adrenaline countdown**: how many seconds of adrenaline you have left.
+- An infected player who drops and comes back in the same round keeps their damage in the round summary.
 - **Witch spawns** are announced in chat with their own sound (the witch's tune), different from the tank's.
 - **Tank reminders**: while a tank is still to come, chat reminds where it spawns every 2 minutes, and
   warns when survivors are getting close.
@@ -92,6 +93,7 @@ Silvers. Some players will notice:
   for versus (Tank!Time!): respawn timers, the same tank spots in both halves, `!slayme` when incapped.
   The versus tank/boss plugins step aside while it runs.
 - Pass pills with Reload; hittables glow while a tank is up; dead commons' ragdolls disappear.
+- The game's jukebox songs play in elevators and on the Swamp Fever ferry.
 - **Smarter survivor bots**: they don't go revive someone while a tank or a special infected is near.
 - **Server status on Discord**: one message with the map, who's playing and the score, while the server is on.
 - **Slow PC?** A guide at `/rendimiento` on the server's web page (net_graph, video options, an autoexec),
@@ -133,6 +135,7 @@ Silvers. Some players will notice:
 These change vanilla, so they're listed honestly. Each can be turned off in `PLUGINS.md` or its config:
 - **Tank and witch chance**: tank 60%, witch 50% per map, the same for both teams (vanilla uses its own odds).
 - **Survivor bots**: take 15% less damage from infected players.
+- **Every melee weapon on every map**, riot shield included (vanilla gives each campaign its own set).
 - **ZoneMod gameplay picks**:
   - no bunny-hopping, louder jockeys, fixed SI spawn order, no spitter while a tank is up;
   - SI regain health when they despawn;

@@ -429,12 +429,19 @@ competitive configs.
       on Hard Rain 1 and 4 and The Passing 2, oil drums on Swamp Fever 3 and The Parish 3, ...), which it
       would delete if it runs after Stripper (also with doors and glass turned off). The gain is small: official maps are far from the entity limit,
       and a few dozen props cost little FPS next to lights, horde and shaders. **Not added.**
-    - Not added: `l4d_survivordamagerestore` (Mart; keeps the "damage to teammates" stat when someone
-      reconnects: only if we start using that stat), `l4d2_antibhop` (a balance change), `survivorid` (a
-      library), `L4D2_WorldWideRankTracker` (counts unique players and makes up a rank out of 25000),
-      CyberZoio's anti-rush (punishes rushers: a rules change), lift music (decoration, could be added),
-      melee + riot shield unlock (balance), shop / gifts / Christmas (not vanilla), and copies of Harry's
-      rescue timer and lockdown.
+    - Added later the same night (owner's picks): `l4d_survivordamagerestore` (Mart; it is an infected
+      player's "damage to survivors" in the round summary, `m_missionSurvivorDamage`, the same number
+      `l4d2_karma_kill` adds its reward to; kept on a reconnect within the round), `L4D2_WorldWideRankTracker`
+      (sets the game's own `m_iServerRank` / `m_iServerPlayerCount`: Valve's ranking is gone, so the rank is
+      25000 minus players/6. It counts each player once per server run, so the same friends count again
+      after each restart), `l4d_lift_music` (CyberZoio's 1.6.1 of Silvers'; its track list ships empty, we
+      use the game's six jukebox songs in `sound/music/flu/jukebox/`, which every client has), and every melee
+      plus the riot shield on every map. For that, CyberZoio's `l4d2_unlock_melees_riotshield` needs
+      Silvers' `l4d_info_editor` (not in our reference repos); the competitive repo's
+      `l4d2_melee_spawn_control` does the same mission-list change with Windows signatures, so we use it.
+    - Not added: `l4d2_antibhop` (ZoneMod's `l4d2_nobhaps` already blocks bunny-hopping), `survivorid` (a library), CyberZoio's anti-rush
+      (punishes rushers: a rules change), shop / gifts (not vanilla), and copies of Harry's rescue timer and
+      lockdown. Christmas (`l4d2_santa_hats`, `l4d2_xmas`): explained to the owner, waiting on the choice.
 
 - **Route and saferoom changes on maps**: what we use, what NeoMod/AceMod have that ZoneMod doesn't, and our own
   ideas, to decide in [docs/MAPS.md](docs/MAPS.md) (analysis 2026-12-13).

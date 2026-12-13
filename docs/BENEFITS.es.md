@@ -58,6 +58,7 @@ Silvers. Algunas que los jugadores van a notar:
   quién abrió el refugio y quién lo cerró dejando compañeros afuera, karma kills, qué compañero te llenó
   de bilis, quién activó la alarma en Dead Center 3.
 - **Contador de adrenalina**: cuántos segundos de adrenalina te quedan.
+- Un infectado que se cae y vuelve en la misma ronda conserva su daño en el resumen de la ronda.
 - **Aparición de witches**: se anuncia en el chat con su propio sonido (la música de la witch), distinto
   al del tank.
 - **Recordatorios del tank**: mientras falta el tank, el chat recuerda dónde aparece cada 2 minutos, y
@@ -98,6 +99,7 @@ Silvers. Algunas que los jugadores van a notar:
   mitades, `!slayme` estando caído. Los plugins de tank/jefes de versus se hacen a un lado mientras corre.
 - Pasar pastillas con Recargar; los objetos golpeables brillan mientras hay tank; los cadáveres de los
   comunes desaparecen.
+- Las canciones de la rocola del juego suenan en los ascensores y en el ferry de Swamp Fever.
 - **Bots más listos**: no van a revivir a nadie si hay un tank o un infectado especial cerca.
 - **Estado del servidor en Discord**: un mensaje con el mapa, quién juega y el puntaje, mientras está prendido.
 - **¿PC lenta?** Una guía en `/rendimiento` en la página del servidor (net_graph, opciones de video, un
@@ -146,6 +148,8 @@ su config:
 - **Probabilidad de tank y witch**: tank 60%, witch 50% por mapa, igual para los dos equipos (vanilla usa sus propias
   probabilidades).
 - **Bots sobrevivientes**: reciben 15% menos daño de los jugadores infectados.
+- **Todas las armas cuerpo a cuerpo en todos los mapas**, con el escudo antidisturbios (en vanilla cada
+  campaña tiene las suyas).
 - **Elecciones de juego de ZoneMod**:
   - sin bunny-hop, jockeys más ruidosos, orden fijo de aparición de infectados, sin spitter mientras hay
     tank;

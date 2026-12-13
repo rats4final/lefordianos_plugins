@@ -175,7 +175,8 @@ notices), `lef_map_cvars` (per-map cvars; c5m2 pills), `lef_admin_restore` 1.1.0
 `lef_aliases` (Spanish shortcuts), `lef_reports` (`!bug` to Discord), `lef_news` (news in chat), revive vote,
 griefer count, next-tank heads-up, top 10 MOTD page; that night, from plugins the owner sent: bots that
 don't revive near a tank/special (`l4d2_sb_norevive`), Mart's and JustMadMan's notices, and the Discord status
-message (`plugins/discord_server_status`, patched); the plugins' dynamic lights left the package (old laptops). Patched copies of other people's plugins are listed in `tools/patched.txt`.
+message (`plugins/discord_server_status`, patched); the plugins' dynamic lights left the package (old laptops); then
+every melee + riot shield on every map (`l4d2_melee_spawn_control`), lift music, damage restore, server rank. Patched copies of other people's plugins are listed in `tools/patched.txt`.
 `lef_comeback_bonus` exists but is not in the package (a balance change nobody has chosen yet).
 
 **The owner's server.** Windows, on the owner's PC: `F:\L4D2SERVER2026\l4d2-server` (WSL `/mnt/f/...`),

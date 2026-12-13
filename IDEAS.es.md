@@ -476,12 +476,22 @@ competitivas más pesadas.
       borraría si corre después de Stripper (también con puertas y vidrios apagados). La ganancia es chica: los mapas oficiales están lejos del límite
       de entidades, y unas decenas de objetos cuestan pocos FPS al lado de las luces, la horda y los shaders.
       **No se agregó.**
-    - No agregados: `l4d_survivordamagerestore` (Mart; guarda la estadística de "daño a compañeros" al
-      reconectar: solo si empezamos a usar ese dato), `l4d2_antibhop` (cambio de balance), `survivorid` (una
-      librería), `L4D2_WorldWideRankTracker` (cuenta jugadores únicos e inventa un puesto entre 25000), el
-      anti-rush de CyberZoio (castiga al que se adelanta: cambio de reglas), la música de ascensor (adorno,
-      se podría sumar), el desbloqueo de armas cuerpo a cuerpo + escudo (balance), tienda / regalos / Navidad
-      (no vanilla), y copias del temporizador de rescate y lockdown de Harry.
+    - Agregados más tarde esa misma noche (elegidos por el dueño): `l4d_survivordamagerestore` (Mart; es el
+      "daño a supervivientes" de un infectado en el resumen de la ronda, `m_missionSurvivorDamage`, el mismo
+      número al que `l4d2_karma_kill` le suma su premio; se conserva al reconectar dentro de la ronda),
+      `L4D2_WorldWideRankTracker` (pone el `m_iServerRank` / `m_iServerPlayerCount` del propio juego: el
+      ranking de Valve ya no existe, así que el puesto es 25000 menos jugadores/6. Cuenta a cada jugador una
+      vez por arranque del servidor, así que los mismos amigos vuelven a contar tras cada reinicio),
+      `l4d_lift_music` (la 1.6.1 de CyberZoio del de Silvers; su lista de canciones viene vacía, usamos las
+      seis canciones de la rocola del juego en `sound/music/flu/jukebox/`, que todos tienen), y todas las
+      armas cuerpo a cuerpo con el escudo en todos los mapas. Para eso, el `l4d2_unlock_melees_riotshield` de
+      CyberZoio necesita el `l4d_info_editor` de Silvers (no está en nuestros repos de referencia); el
+      `l4d2_melee_spawn_control` del repo competitivo hace el mismo cambio en la lista de la campaña y tiene
+      firmas de Windows, así que usamos ese.
+    - No agregados: `l4d2_antibhop` (el `l4d2_nobhaps` de ZoneMod ya frena el bunnyhop), `survivorid` (una librería), el anti-rush de
+      CyberZoio (castiga al que se adelanta: cambio de reglas), tienda / regalos (no vanilla), y copias del
+      temporizador de rescate y lockdown de Harry. Navidad (`l4d2_santa_hats`, `l4d2_xmas`): explicados al
+      dueño, esperando su elección.
 
 - **Cambios de rutas y refugios en los mapas**: lo que usamos, lo que NeoMod/AceMod tienen y ZoneMod no, y nuestras
   propias ideas, para decidir en [docs/MAPS.es.md](docs/MAPS.es.md) (análisis 2026-12-13).

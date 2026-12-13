@@ -227,3 +227,10 @@ patched copy: the server keeps `cfg/sourcemod/` in git, and the original saved t
 embed time used `FormatTime("%z")`, which on Windows is the zone's name, so it was hours off. For the
 laptops: the server side was already fine (30 tick, default rates), so the work went to the players'
 side (a `/rendimiento` page and an autoexec) and to removing the plugins' dynamic lights.
+Then the owner picked four of the left-out ones. Two corrections came from reading them again: the "damage
+restore" is an infected player's damage to survivors (the round summary number `l4d2_karma_kill` also adds
+to), not friendly fire; and the "world rank" plugin isn't just made up, it fills the game's own server-rank
+display, which Valve stopped feeding. The melee unlock needed Silvers' `l4d_info_editor`, missing from our
+references, so the competitive repo's `l4d2_melee_spawn_control` does the job. Lift music ships with an
+empty track list; the client's loose `sound/music/flu/jukebox/` has six songs (one Christmas), so no
+download is needed (the dedicated server has no sounds, so the client install was where to look).

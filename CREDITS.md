@@ -47,6 +47,9 @@ Kept unchanged in [`alliedmodders/`](alliedmodders/), one folder per author.
 | Mart | Adrenaline Countdown (`l4d2_adrenaline_countdown`) | 1.0.0 | [t=353439](https://forums.alliedmods.net/showthread.php?t=353439) |
 | Mart | No Mercy Sewers No Ghost Collision Warehouse Door (`l4d_nomercy_sewers_whdoor`) | 1.0.0 | [t=353435](https://forums.alliedmods.net/showthread.php?t=353435) |
 | JustMadMan | Who Vomit Me (`l4d2_who_vomit_me`) | 1.0 | AlliedModders (downloaded 2026-12-13) |
+| Mart | Restore Mission Survivor Damage on Reconnect (`l4d_survivordamagerestore`) | 1.0.1 | [t=353361](https://forums.alliedmods.net/showthread.php?t=353361) |
+| Garphyield | L4D2 Server World Wide Rank & Tracker (`L4D2_WorldWideRankTracker`) | 1.0 | AlliedModders (downloaded 2026-12-13) |
+| SilverShot (Silvers); 1.6.1 by CyberZoio | Lift Music (`l4d_lift_music`) | 1.6.1 | [t=157267](https://forums.alliedmods.net/showthread.php?t=157267), [CyberZoio's repo](https://github.com/CyberZoio/cyberzoio-l4d2-plugins-public) |
 | BatoSaiX | Survivor Bots - No Revive Under Threat (`l4d2_sb_norevive`) | 1.7.2 | AlliedModders (downloaded 2026-12-13) |
 | Haze_of_dream | Discord Server Status (`discord_server_status`) | 1.0 | AlliedModders (downloaded 2026-12-13) |
 | NoroHime | Announce Health (`l4d_announce_healer`) | 1.2.1 | [Steam profile](https://steamcommunity.com/id/NoroHime/) |
