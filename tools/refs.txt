@@ -32,3 +32,5 @@ SuperVanilla https://github.com/AoC-Gamers/SuperVanilla 59bd95a2845390c44a9bef05
 L4D2-Competitive-Rework-Fix https://github.com/AoC-Gamers/L4D2-Competitive-Rework-Fix 13407cbcc3d45a862de492d5cf013a72e5ee04b0
 Lilac-SourceTV https://github.com/AoC-Gamers/Lilac-SourceTV 7dce26d5bbdf65449fd91bb78f1aaf710918646f
 L4D2-Translation-Localizer https://github.com/AoC-Gamers/L4D2-Translation-Localizer 5516cd3bc7c89d43fa54df6474b14f1f58fd0774
+cyberzoio-l4d2-plugins-public https://github.com/CyberZoio/cyberzoio-l4d2-plugins-public b5399692c0902f955cd67ec5910fd72cbd5fc162
+Mission_and_Weapons-Info_Editor https://github.com/SilvDev/Mission_and_Weapons-Info_Editor 7733742c5c5d368362d73ba57aceca6bf9a073eb
