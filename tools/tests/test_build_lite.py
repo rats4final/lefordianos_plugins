@@ -138,6 +138,43 @@ class Checks(PackageCase):
         self.assertEqual(found, ["extension lonely.ext has no .so build"])
 
 
+class News(unittest.TestCase):
+    ES = """# Novedades
+
+Intro.
+
+## 2026-12-13
+
+- **Pasar el tank ya funciona.** La votación "elegir el tank" lo pasa.
+- **`!pedirtank`**: pide el tank. Ver [registro](../CHANGELOG.es.md).
+- Una línea sin negrita.
+
+## 2026-12-05
+
+- **Viejo**: no sale.
+"""
+    EN = """# News
+
+## 2026-12-13
+
+- **Passing the tank works.** The vote passes it.
+"""
+
+    def test_newest_section_both_languages(self):
+        text = bl.news_config({"en": self.EN, "es": self.ES})
+        self.assertIn('"date"\t"2026-12-13"', text)
+        self.assertIn('"lead" "Pasar el tank ya funciona"', text)
+        self.assertIn("'elegir el tank'", text)            # double quotes would break KeyValues
+        self.assertIn('"lead" "!pedirtank"', text)          # no backticks
+        self.assertIn("Ver registro", text)                  # links lose their address
+        self.assertIn('"lead" "Una línea sin negrita"', text)
+        self.assertNotIn("Viejo", text)
+        self.assertIn('"lead" "Passing the tank works"', text)
+
+    def test_no_dated_section(self):
+        self.assertIsNone(bl.news_config({"es": "# Novedades\n\nnada\n"}))
+
+
 class Manifest(unittest.TestCase):
     def test_every_line_is_a_known_kind_with_enough_arguments(self):
         import shlex

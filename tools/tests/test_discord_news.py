@@ -41,6 +41,12 @@ class Parse(unittest.TestCase):
         self.assertEqual([d for d, _ in dn.pending(entries, "2026-12-01")], ["2026-12-05", "2026-12-13"])
         self.assertEqual(dn.pending(entries, "2026-12-13"), [])
 
+    def test_second_update_same_day(self):
+        text = "## 2026-12-13 (2)\n\n- b\n\n" + NEWS
+        entries = dn.parse_news(text)
+        self.assertEqual([d for d, _ in dn.pending(entries, "2026-12-13")], ["2026-12-13 (2)"])
+        self.assertIn("13/12/2026", dn.payloads("2026-12-13 (2)", "- b", "")[0]["embeds"][0]["title"])
+
     def test_split_keeps_lines_whole(self):
         text = "\n".join(f"- line {i} " + "x" * 50 for i in range(200))
         pieces = dn.split_text(text, 1000)

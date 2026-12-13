@@ -41,7 +41,8 @@ STATE = "discord_news_last.txt"
 CHANGELOG_URL = "https://github.com/rats4final/lefordianos_plugins/blob/main/CHANGELOG.es.md"
 EMBED_LIMIT = 4000          # Discord allows 4096 characters in an embed description
 COLOR = 0xC0392B
-DATE_HEADING = re.compile(r"^##\s+(\d{4}-\d{2}-\d{2})\s*$")
+# "## 2026-12-13", or "## 2026-12-13 (2)" for a second update the same day.
+DATE_HEADING = re.compile(r"^##\s+(\d{4}-\d{2}-\d{2}(?: \(\d+\))?)\s*$")
 
 
 def parse_news(text):
@@ -95,7 +96,7 @@ def split_text(text, limit=EMBED_LIMIT):
 
 
 def nice_date(date):
-    y, m, d = date.split("-")
+    y, m, d = date[:10].split("-")
     return f"{d}/{m}/{y}"
 
 
