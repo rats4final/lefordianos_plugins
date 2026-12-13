@@ -26,7 +26,7 @@
 #include <left4dhooks>
 #include <colors>
 
-#define PLUGIN_VERSION "1.0.0"
+#define PLUGIN_VERSION "1.1.0"
 
 #define TEAM_SURVIVOR 2
 #define TEAM_INFECTED 3
@@ -50,6 +50,7 @@ enum struct Rank
 	bool  loaded;
 }
 
+ConVar g_cvWebFile;
 ConVar
 	g_cvStart,
 	g_cvKNew,
@@ -89,6 +90,7 @@ public void OnPluginStart()
 	g_cvSettledGames = CreateConVar("lef_ranks_settled_games", "20", "Maps after which a player counts as established.", _, true, 0.0);
 	g_cvMinPlayers   = CreateConVar("lef_ranks_min_players", "2", "Humans needed on each side for a map to count.", _, true, 1.0);
 	g_cvMinGames     = CreateConVar("lef_ranks_min_games", "5", "Maps needed to appear in !top and to be used by the balanced shuffle.", _, true, 0.0);
+	g_cvWebFile      = CreateConVar("lef_ranks_web_file", "", "Write the top 10 as a web page to this file after every ranked map (relative to the game folder), e.g. ../../web/public/top.html for the MOTD. Empty = off.");
 	g_cvAnnounce     = CreateConVar("lef_ranks_announce", "1", "Tell each player their points change after a map.", _, true, 0.0, true, 1.0);
 	AutoExecConfig(true, "lef_ranks");
 
@@ -111,6 +113,7 @@ void OnConnected(Database db, const char[] error, any data)
 	}
 	g_hDb = db;
 	g_hDb.Query(OnQueryDone, "CREATE TABLE IF NOT EXISTS lef_ranks (steamid VARCHAR(24) PRIMARY KEY, name VARCHAR(64), rating FLOAT, games INT, wins INT, losses INT, draws INT, last_seen INT)");
+	WriteTopPage();
 
 	for (int i = 1; i <= MaxClients; i++)
 	{
@@ -305,6 +308,7 @@ public void L4D2_OnEndVersusModeRound_Post()
 			}
 		}
 		LogMessage("Map ranked: %d vs %d (teams of %d and %d)", scoreA, scoreB, members[0].Length, members[1].Length);
+		WriteTopPage();   // queued after the updates above, so it sees them
 	}
 
 	delete members[0];
@@ -509,4 +513,83 @@ any Native_GetRating(Handle plugin, int numParams)
 	}
 	SetNativeCellRef(2, r.games);
 	return RoundToNearest(r.rating);
+}
+
+// --- Top 10 as a web page, for the MOTD (lef_ranks_web_file) ---
+
+// The cvar comes from the server configs, which run after the database connects.
+public void OnConfigsExecuted()
+{
+	WriteTopPage();
+}
+
+void WriteTopPage()
+{
+	char path[PLATFORM_MAX_PATH];
+	g_cvWebFile.GetString(path, sizeof(path));
+	if (path[0] == '\0' || g_hDb == null)
+	{
+		return;
+	}
+	char query[200];
+	g_hDb.Format(query, sizeof(query), "SELECT name, rating, games, wins, losses FROM lef_ranks WHERE games >= %d ORDER BY rating DESC LIMIT 10", g_cvMinGames.IntValue);
+	g_hDb.Query(OnTopPage, query);
+}
+
+void OnTopPage(Database db, DBResultSet results, const char[] error, any data)
+{
+	if (results == null)
+	{
+		LogError("Top page query failed: %s", error);
+		return;
+	}
+	char path[PLATFORM_MAX_PATH], temp[PLATFORM_MAX_PATH];
+	g_cvWebFile.GetString(path, sizeof(path));
+	FormatEx(temp, sizeof(temp), "%s.tmp", path);
+	File f = OpenFile(temp, "w");
+	if (f == null)
+	{
+		LogError("Couldn't write the top page to %s (does the folder exist?)", temp);
+		return;
+	}
+	char when[32];
+	FormatTime(when, sizeof(when), "%d/%m/%Y %H:%M");
+	f.WriteLine("<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"utf-8\"><title>Top 10</title>");
+	f.WriteLine("<!-- Written by lef_ranks after every ranked map. Don't edit: it's overwritten. -->");
+	f.WriteLine("<style>body{margin:0;background:#0f0f0f;color:#e6e6e6;font-family:Verdana,Tahoma,Arial,sans-serif;font-size:14px}");
+	f.WriteLine("table{width:100%%;border-collapse:collapse}th,td{padding:4px 8px;border-bottom:1px solid #262626;text-align:left}");
+	f.WriteLine("th{color:#f0a030;font-weight:normal}td.n{text-align:right;color:#b8b8b8}td.p{color:#ffd27a}.s{color:#8c8c8c;font-size:12px}</style></head><body>");
+	f.WriteLine("<table><tr><th>#</th><th>Jugador <span class=\"s\">player</span></th><th>Puntos</th><th>Mapas</th><th>G-P</th></tr>");
+
+	char name[64], safe[384];
+	int position;
+	while (results.FetchRow())
+	{
+		results.FetchString(0, name, sizeof(name));
+		HtmlEscape(name, safe, sizeof(safe));
+		f.WriteLine("<tr><td class=\"n\">%d</td><td>%s</td><td class=\"p\">%d</td><td class=\"n\">%d</td><td class=\"n\">%d-%d</td></tr>",
+			++position, safe, RoundToNearest(results.FetchFloat(1)), results.FetchInt(2), results.FetchInt(3), results.FetchInt(4));
+	}
+	if (position == 0)
+	{
+		f.WriteLine("<tr><td colspan=\"5\">Todav&iacute;a nadie tiene %d mapas jugados. <span class=\"s\">Nobody has played %d maps yet.</span></td></tr>", g_cvMinGames.IntValue, g_cvMinGames.IntValue);
+	}
+	f.WriteLine("</table><p class=\"s\">Actualizado / updated: %s &middot; m&iacute;nimo %d mapas &middot; !rank !top</p></body></html>", when, g_cvMinGames.IntValue);
+	delete f;
+
+	// Swap in the finished file, so the web server never serves half a page.
+	DeleteFile(path);
+	if (!RenameFile(path, temp))
+	{
+		LogError("Couldn't move %s to %s", temp, path);
+	}
+}
+
+void HtmlEscape(const char[] text, char[] out, int maxlength)
+{
+	strcopy(out, maxlength, text);
+	ReplaceString(out, maxlength, "&", "&amp;");
+	ReplaceString(out, maxlength, "<", "&lt;");
+	ReplaceString(out, maxlength, ">", "&gt;");
+	ReplaceString(out, maxlength, "\"", "&quot;");
 }

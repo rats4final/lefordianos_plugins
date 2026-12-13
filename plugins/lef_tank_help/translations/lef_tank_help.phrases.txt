@@ -99,4 +99,13 @@
 	{
 		"en"		"{green}[Tank]{default} Your control bar was refilled. It's your {red}last one{default}: if it runs out, the tank goes to the AI."
 	}
+
+	"Center Next Tank"
+	{
+		"en"		"GET READY: YOU'LL BE THE TANK SOON!"
+	}
+	"Chat Next Tank"
+	{
+		"en"		"{green}[Tank]{default} The survivors are close to the tank's spot: {olive}you{default} get it. Don't want it? Give it away with {olive}!pass{default} once you have it."
+	}
 }

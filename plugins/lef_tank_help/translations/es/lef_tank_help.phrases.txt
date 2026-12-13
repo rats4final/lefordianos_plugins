@@ -92,4 +92,13 @@
 	{
 		"es"		"{green}[Tank]{default} Se rellenó tu barra de control. Es la {red}última{default}: si se acaba, el tank pasa a la IA."
 	}
+
+	"Center Next Tank"
+	{
+		"es"		"¡PREPÁRATE: VAS A SER EL TANK!"
+	}
+	"Chat Next Tank"
+	{
+		"es"		"{green}[Tank]{default} Los supervivientes están cerca del lugar del tank: te toca a {olive}ti{default}. ¿No lo quieres? Pásalo con {olive}!pass{default} cuando lo tengas."
+	}
 }

@@ -24,7 +24,7 @@
 #include <left4dhooks>
 #include <colors>
 
-#define PLUGIN_VERSION "1.0.0"
+#define PLUGIN_VERSION "1.1.0"
 
 #define TEAM_INFECTED 3
 #define ZC_TANK       8
@@ -45,7 +45,14 @@ ConVar
 	g_cvRequest,
 	g_cvAskTime,
 	g_cvWarn,
-	g_cvNotify;
+	g_cvNotify,
+	g_cvNextWarn,
+	g_cvBossBuffer;
+
+bool g_bNextWarned;                // "you'll be the tank soon" shown this round
+
+// l4d_tank_control_eq: who gets the next tank.
+native int GetTankSelection();
 
 bool g_bWants[MAXPLAYERS + 1];     // asked for the tank (until a tank dies, is passed or the round ends)
 
@@ -62,7 +69,7 @@ public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max
 		strcopy(error, err_max, "Plugin only supports Left 4 Dead 2.");
 		return APLRes_SilentFailure;
 	}
-
+	MarkNativeAsOptional("GetTankSelection");   // l4d_tank_control_eq, for the next-tank heads-up
 	return APLRes_Success;
 }
 
@@ -74,6 +81,7 @@ public void OnPluginStart()
 	g_cvRequest = CreateConVar("lef_tankhelp_request", "1", "Allow !pedirtank: infected players ask the tank player for the tank. 0 = off.", _, true, 0.0, true, 1.0);
 	g_cvAskTime = CreateConVar("lef_tankhelp_ask_time", "20", "Seconds the tank player has to answer a !pedirtank menu.", _, true, 5.0, true, 60.0);
 	g_cvWarn    = CreateConVar("lef_tankhelp_warn", "25", "Warn the tank in big letters when the control bar drops to this percent. 0 = off.", _, true, 0.0, true, 90.0);
+	g_cvNextWarn = CreateConVar("lef_tankhelp_next_warn", "5", "Tell the infected player who gets the next tank, in big letters, when the survivors are this many percent from the tank's spot. 0 = off.", _, true, 0.0, true, 50.0);
 	g_cvNotify  = CreateConVar("lef_tankhelp_notify", "1", "Big notice and sound for the new tank when the tank is passed, and when the bar is refilled. 0 = off.", _, true, 0.0, true, 1.0);
 	AutoExecConfig(true, "lef_tank_help");
 
@@ -99,8 +107,14 @@ public void OnClientDisconnect(int client)
 	ForgetTank(client);
 }
 
+public void OnAllPluginsLoaded()
+{
+	g_cvBossBuffer = FindConVar("versus_boss_buffer");
+}
+
 void Event_RoundStart(Event event, const char[] name, bool dontBroadcast)
 {
+	g_bNextWarned = false;
 	for (int i = 1; i <= MaxClients; i++)
 	{
 		g_bWants[i] = false;
@@ -385,6 +399,7 @@ void Frame_PassNotice(DataPack pack)
 
 Action Timer_Check(Handle timer)
 {
+	CheckNextTank();
 	int passed = L4D2Direct_GetTankPassedCount();
 	int warnAt = g_cvWarn.IntValue;
 
@@ -501,4 +516,38 @@ bool AnyTankAlive()
 		}
 	}
 	return false;
+}
+
+// "You'll be the tank soon": the queued player hears it when the survivors near the tank's spot,
+// measured like lef_boss_spawns' own warning (furthest survivor + versus_boss_buffer).
+void CheckNextTank()
+{
+	float warn = g_cvNextWarn.FloatValue / 100.0;
+	if (g_bNextWarned || warn <= 0.0 || !L4D_IsVersusMode() || !L4D_HasAnySurvivorLeftSafeArea() || AnyTankAlive()
+		|| GetFeatureStatus(FeatureType_Native, "GetTankSelection") != FeatureStatus_Available)
+	{
+		return;
+	}
+	int half = GameRules_GetProp("m_bInSecondHalfOfRound") != 0 ? 1 : 0;
+	float maxFlow = L4D2Direct_GetMapMaxFlowDistance();
+	if (!L4D2Direct_GetVSTankToSpawnThisRound(half) || maxFlow <= 0.0)
+	{
+		return;
+	}
+	float tank     = L4D2Direct_GetVSTankFlowPercent(half);
+	float progress = (L4D2_GetFurthestSurvivorFlow() + (g_cvBossBuffer != null ? g_cvBossBuffer.FloatValue : 0.0)) / maxFlow;
+	if (tank - progress > warn)
+	{
+		return;
+	}
+	g_bNextWarned = true;
+
+	int next = GetTankSelection();
+	if (next <= 0 || next > MaxClients || !IsClientInGame(next) || IsFakeClient(next) || GetClientTeam(next) != TEAM_INFECTED)
+	{
+		return;
+	}
+	PrintCenterText(next, "%T", "Center Next Tank", next);
+	CPrintToChat(next, "%T", "Chat Next Tank", next);
+	EmitSoundToClient(next, SOUND_NOTICE);
 }

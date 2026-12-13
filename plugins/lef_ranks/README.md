@@ -45,6 +45,7 @@ After each map, every player sees their change in chat ("Map won: +14 points, no
 | `lef_ranks_min_players` | 2 | Humans needed per side for a map to count |
 | `lef_ranks_min_games` | 5 | Maps needed to appear in `!top` |
 | `lef_ranks_announce` | 1 | Tell each player their change after a map |
+| `lef_ranks_web_file` | empty | (1.1.0) Write the top 10 as a web page to this file after every ranked map and on each map load, relative to the game folder. Our server: `../../web/public/top.html`, shown inside the MOTD |
 
 ## Storage and cost
 

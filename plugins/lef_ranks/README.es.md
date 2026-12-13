@@ -45,6 +45,7 @@ puntos). Así empieza con el roster y se vuelve más precisa cuanto más juegan.
 | `lef_ranks_min_players` | 2 | Humanos necesarios por lado para que un mapa cuente |
 | `lef_ranks_min_games` | 5 | Mapas necesarios para aparecer en `!top` |
 | `lef_ranks_announce` | 1 | Avisarle a cada jugador su cambio después de un mapa |
+| `lef_ranks_web_file` | vacío | (1.1.0) Escribir el top 10 como página web en este archivo después de cada mapa con puntaje y al cargar cada mapa, relativo a la carpeta del juego. Nuestro servidor: `../../web/public/top.html`, que se ve dentro del MOTD |
 
 ## Dónde se guarda y cuánto cuesta
 

@@ -20,6 +20,7 @@ Makes passing the tank something every player notices, randoms included. Left 4 
 | When the tank is passed | The new tank gets "YOU ARE THE TANK NOW!" in big letters, a sound, and how many control bars they have. |
 | Control bar low | The tank gets a big warning and a beep when the bar drops to 25%: "hit a survivor". On the last bar: "or the tank goes to the AI". |
 | Bar refilled | "It's your LAST one!" in big letters and in chat. |
+| Tank coming (1.1.0) | When the survivors are 5% from the tank's spot, the infected player who gets it reads "GET READY: YOU'LL BE THE TANK SOON!", with a sound (asks `l4d_tank_control_eq` who's next). Everyone's "tank close" warning comes from `lef_boss_spawns`. |
 
 The fair order in which `l4d_tank_control_eq` hands out tanks doesn't change: the tank player decides
 whether to give it away. Requests end when the tank dies, is passed, or the round ends.
@@ -35,6 +36,7 @@ Turned off in Taaannnk!! (mutation19), where everyone is a tank.
 | `lef_tankhelp_request` | `1` | Allow `!pedirtank`. |
 | `lef_tankhelp_ask_time` | `20` | Seconds the tank player has to answer. |
 | `lef_tankhelp_warn` | `25` | Big warning when the control bar drops to this percent. `0` = off. |
+| `lef_tankhelp_next_warn` | `5` | Percent from the tank's spot at which the next tank player is told. `0` = off. |
 | `lef_tankhelp_notify` | `1` | Big notice for the new tank, and when the bar is refilled. |
 
 ## Not tested in-game yet
