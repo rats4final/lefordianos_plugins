@@ -1,0 +1,15 @@
+"Phrases"
+{
+	"Not Available"
+	{
+		"es"		"{green}[Atajos]{default} {olive}!{1}{default} no está disponible ahora."
+	}
+	"List Title"
+	{
+		"es"		"{green}[Atajos]{default} Nombres fáciles para los comandos de siempre (el menú completo: {olive}!menu{default}):"
+	}
+	"List Title Plain"
+	{
+		"es"		"[Atajos] Nombres fáciles para los comandos de siempre (el menú completo: !menu):"
+	}
+}

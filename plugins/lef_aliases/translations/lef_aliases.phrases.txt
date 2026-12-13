@@ -1,0 +1,16 @@
+"Phrases"
+{
+	"Not Available"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}[Shortcuts]{default} {olive}!{1}{default} isn't available right now."
+	}
+	"List Title"
+	{
+		"en"		"{green}[Shortcuts]{default} Easy names for the usual commands (the full menu: {olive}!menu{default}):"
+	}
+	"List Title Plain"
+	{
+		"en"		"[Shortcuts] Easy names for the usual commands (the full menu: !menu):"
+	}
+}
