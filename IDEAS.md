@@ -390,7 +390,8 @@ competitive configs.
   update; it needs a Discord webhook address kept as a secret, never in the repo. Could later grow
   into the other Discord ideas (a "game on, 3/8 playing" message, the match recap).
   Raised again 2026-12-13, with a second part: a **small ticket system** in Discord so players can report
-  bugs and suggest ideas. Not started.
+  bugs and suggest ideas. **Done 2026-12-13** (see Done): news through a webhook from `update_server.py`,
+  tickets as a Discord forum channel, no bot.
 - **Other ideas from the same day, not started:** a weekly check on GitHub that tries the build against
   the newest reference repos and says what changed; a `!bug <text>` command that saves a player's note
   with the map, time and score next to the error log; a watchdog for a server that freezes without
@@ -461,6 +462,11 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
 
 ## Done
 
+- **Discord news and reports** (2026-12-13, owner's choices): after an update that passes the smoke test,
+  `update_server.py` posts the new sections of `docs/NEWS.es.md` (a short text for players, written by
+  hand, not the changelog) to a Discord webhook, pinging `@everyone`; the webhook lives in the server
+  clone's ignored `secrets_discord.cfg`. Bug reports and ideas: a Discord forum channel with tags, no
+  bot to host. Setup in [docs/DISCORD.md](docs/DISCORD.md). Not yet set up in Discord.
 - **Tank, revive and maps** (2026-12-13, from the owner's night with friends):
   - **Tank passing.** The "choose the tank" vote never passed a tank already in play (Harry's
     `sm_forcepass` ignored the server console; logs show four tries in one night). `!pass` during a finale

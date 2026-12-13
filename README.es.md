@@ -8,7 +8,8 @@ los cambios de balance competitivo.
 
 Qué les da a jugadores y admins: [docs/BENEFITS.es.md](docs/BENEFITS.es.md). Qué se hizo y cuándo:
 [CHANGELOG.es.md](CHANGELOG.es.md). Problemas conocidos y cómo se arreglan:
-[docs/KNOWLEDGE.es.md](docs/KNOWLEDGE.es.md). Contexto para asistentes de IA: [AGENTS.md](AGENTS.md) (en inglés).
+[docs/KNOWLEDGE.es.md](docs/KNOWLEDGE.es.md). Contexto para asistentes de IA: [AGENTS.md](AGENTS.md) (en inglés). Novedades y reportes
+en Discord: [docs/DISCORD.es.md](docs/DISCORD.es.md).
 
 ## Estructura
 

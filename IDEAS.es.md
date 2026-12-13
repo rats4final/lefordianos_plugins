@@ -435,7 +435,9 @@ competitivas más pesadas.
   necesita la dirección de un webhook de Discord guardada como secreto, nunca en el repo. Más adelante
   puede crecer hacia las otras ideas de Discord (un mensaje "hay partida, 3/8 jugando", el resumen de
   la partida). El dueño la volvió a pedir el 2026-12-13, con una segunda parte: un **pequeño sistema de
-  tickets** en Discord para que los jugadores reporten errores y propongan ideas. Sin empezar.
+  tickets** en Discord para que los jugadores reporten errores y propongan ideas. **Hecho 2026-12-13**
+  (ver Hecho): novedades por un webhook desde `update_server.py`, tickets como canal foro de Discord,
+  sin bot.
 - **Otras ideas del mismo día, sin empezar:** una revisión semanal en GitHub que prueba compilar contra
   lo último de los repos de referencia y dice qué cambió; un comando `!bug <texto>` que guarda la nota
   de un jugador con el mapa, la hora y el puntaje junto al log de errores; un vigilante para un
@@ -507,6 +509,12 @@ Qué significa para nosotros:
 
 ## Hecho
 
+- **Novedades y reportes en Discord** (2026-12-13, elecciones del dueño): después de una actualización que
+  pasa la prueba, `update_server.py` publica las secciones nuevas de `docs/NEWS.es.md` (un texto corto
+  para jugadores, escrito a mano, no el registro de cambios) en un webhook de Discord, con `@everyone`;
+  el webhook vive en `secrets_discord.cfg` del clon del servidor, ignorado por git. Errores e ideas: un
+  canal foro de Discord con etiquetas, sin bot que hostear. Cómo armarlo en
+  [docs/DISCORD.es.md](docs/DISCORD.es.md). Todavía no armado en Discord.
 - **Tank, revivir y mapas** (2026-12-13, de la noche del dueño con amigos):
   - **Pasar el tank.** La votación "elegir el tank" nunca pasaba un tank que ya estaba en juego (el
     `sm_forcepass` de Harry ignoraba la consola del servidor; los registros muestran cuatro intentos en una

@@ -1,0 +1,22 @@
+# News for the players
+
+What gets posted to Discord when the server is updated: short, no plugin names, for the players.
+The technical detail is in the [changelog](../CHANGELOG.md).
+
+How it's written: one `## YYYY-MM-DD` section per update, newest on top, a few lines starting with
+`-`. `tools/update_server.py` posts the new sections after an update that passed the smoke test
+(`tools/discord_news.py --dry-run` shows how it will look). Only the Spanish file
+([NEWS.es.md](NEWS.es.md)) is posted; this English copy is for the repo.
+
+## 2026-12-13
+
+- **Passing the tank works.** The "choose the tank" vote passes it, `!pass` also works in the finale event, and whoever gets the tank doesn't lose a control bar.
+- **`!pedirtank`**: if you want to be the tank, type it. The tank player gets a big menu to give it to you (or keep it). Also in `!menu`.
+- **The tank tells you**: "YOU ARE THE TANK NOW!" in big letters when it's passed to you, and a warning when your control bar runs low or is the last one.
+- **Finales no longer bring a sure tank** before the event: it comes with the same chance as on any map, so games aren't cut short.
+- **`!revivir`** (admins): someone who kills themselves on purpose comes back with their health and items, no chapter restart.
+- **Maps**: ZoneMod's route changes are back on The Fairground, Coaster, Barns, Plank Country, Return to Town, Riverbank, The Barge, The Apartments (No Mercy 1, longer route), The Turnpike and The Barn.
+- **The Park (The Parish 2)** is no longer the medkit map: it has pills now.
+- **If the server crashes**, the same match should come back with scores and teams. Tell us if it doesn't.
+
+Found a bug or have an idea? Post it in the reports channel.

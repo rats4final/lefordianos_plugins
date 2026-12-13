@@ -180,3 +180,12 @@ confirmed with official names: back on c2m2-c2m4, c3m1, c4m4, c6m1, c7m2, c8m1, 
 c1m1 elevator, c1m3 (vanilla's random upper/lower route stays), c5m5 railings. c1m1's railings were already
 in (PROPS section). Nothing tested in game yet. The owner also asked again for Discord update posts, plus a
 small ticket system for bug reports and ideas (not started).
+
+**2026-12-13 (later):** pin check before the deploy: only Harry Potter's repos moved (l4d_wind,
+l4d_MusicMapStart, readmes; nothing we ship), pins moved. Deployed: `update_server.py` passed (207 plugins
+running, empty error log); `lef_match` 1.1.0 went live with it. Then Discord: the owner chose news posted by
+`update_server.py` after a good update (not by the GitHub release, which can come before the server has the
+version), a separate short text for players (`docs/NEWS.es.md`, not the changelog), `@everyone`, and a forum
+channel for tickets instead of a bot (nothing to keep running). Webhook in the server clone's ignored
+`secrets_discord.cfg`; `discord_news_last.txt` remembers what was posted; the first run posts only the newest
+section. Discord's firewall rejects Python's default user agent, so the tool sends its own.

@@ -9,6 +9,11 @@ in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](d
 
 From the owner's night with friends: passing the tank "didn't work", griefers killing themselves, and maps.
 
+- **Update news in Discord** (new `tools/discord_news.py`): after an update that passes the smoke test,
+  `update_server.py` posts the new player news from `docs/NEWS.es.md` to a Discord channel, with
+  `@everyone`. Reports and ideas go to a Discord forum channel. How to set both up:
+  [docs/DISCORD.md](docs/DISCORD.md).
+
 - **The "choose the tank" vote works.** When a tank was already in play, the vote asked Harry Potter's
   `l4d_tank_pass` to pass it from the server console, which that plugin ignored. The server logs show the
   same player voting four times in one night with nothing happening. Fixed in our copy of the plugin.

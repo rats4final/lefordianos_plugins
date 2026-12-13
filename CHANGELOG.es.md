@@ -10,6 +10,11 @@ están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores es
 
 De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que se suicidan, y mapas.
 
+- **Novedades en Discord** (nuevo `tools/discord_news.py`): después de una actualización que pasa la
+  prueba, `update_server.py` publica las novedades para jugadores de `docs/NEWS.es.md` en un canal de
+  Discord, con `@everyone`. Los reportes e ideas van a un canal foro de Discord. Cómo armar las dos
+  cosas: [docs/DISCORD.es.md](docs/DISCORD.es.md).
+
 - **La votación "elegir el tank" funciona.** Cuando ya había un tank en juego, la votación le pedía a
   `l4d_tank_pass` de Harry Potter que lo pasara desde la consola del servidor, y ese plugin lo ignoraba.
   Los registros del servidor muestran al mismo jugador votando cuatro veces en una noche sin que pasara

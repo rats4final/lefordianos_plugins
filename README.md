@@ -8,7 +8,8 @@ competitive balance changes.
 
 What it gives players and admins: [docs/BENEFITS.md](docs/BENEFITS.md). What was built when:
 [CHANGELOG.md](CHANGELOG.md). Known problems and their fixes: [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md).
-Context for AI assistants: [AGENTS.md](AGENTS.md).
+Context for AI assistants: [AGENTS.md](AGENTS.md). Update news and bug reports in Discord:
+[docs/DISCORD.md](docs/DISCORD.md).
 
 ## Layout
 

@@ -54,6 +54,7 @@ python3 tools/upstream_diff.py    # did upstream change a plugin we carry a patc
 python3 tools/smoke_test.py       # before a night: starts srcds ~25 s on port 27099, lists plugins/extensions that didn't load (server must be stopped)
 python3 tools/log_report.py       # after a night: errors_*.log grouped per problem, NEW ones, what came before the server died (--nights N, --date, --all)
 python3 tools/update_server.py    # deploy step on the live clone: git pull --ff-only, smoke test, and back to the old commit if it fails (server must be stopped)
+python3 tools/discord_news.py     # post new docs/NEWS.es.md sections to Discord (update_server.py runs it; --dry-run, --date)
 python3 tools/make_release.py <version>   # zip of build/lite; .github/workflows/release.yml runs it for every v* tag and publishes a GitHub release
 ```
 
@@ -73,6 +74,8 @@ After moving a pin in `refs.txt`: run `upstream_diff.py` (port what changed, the
 - Adding a plugin means also updating: `configs/lite/manifest.txt`, `PLUGINS.md`, the plugin tables
   in `README.md`/`.es.md`, `CREDITS` (if based on someone's work), `IDEAS` "Done", `CHANGELOG`,
   `docs/BENEFITS`, and the settings table in `configs/lite/INSTALL*.md` if it has things to configure.
+- **Every update for players gets a short `## YYYY-MM-DD` section in `docs/NEWS.es.md`** (+ `NEWS.md`):
+  plain Spanish, no plugin names; it is what Discord shows (`@everyone`), the CHANGELOG stays technical.
 - Config files the admin fills in (roster, keys) ship as `*.example.cfg` or in `cfg/sourcemod/`
   so an update never overwrites them. **Never commit secrets** (Steam API key) or real SteamIDs.
 
@@ -170,7 +173,8 @@ its own short `AGENTS.md`): SourceMod/MetaMod, the lite package, and the server'
 
 - **Deploy = `build_lite.py`, `sync_server.py`, commit + push in l4d2-server, then `update_server.py`
   with the server stopped** (it pulls in the F: clone, smoke-tests, and rolls back by itself if a
-  plugin doesn't load). Never copy straight to F:. Every build makes new `.smx` bytes, so each sync
+  plugin doesn't load; after a good update it posts the new `docs/NEWS.es.md` sections to Discord,
+  see [docs/DISCORD.md](docs/DISCORD.md)). Never copy straight to F:. Every build makes new `.smx` bytes, so each sync
   shows ~85 changed plugins even when one changed. `sync_server.py` tracks package files in
   `lefordianos-package.txt` (removes ones that left the package) and skips plugins found in the server's
   `plugins/disabled/`.
