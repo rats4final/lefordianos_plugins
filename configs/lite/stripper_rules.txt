@@ -24,20 +24,19 @@ ITEM PICKUP FIX
 # INFECTED CLIP / TRIGGER FIX is KEPT (decided 2026-10-02). / INFECTED CLIP / TRIGGER FIX SE QUEDA (decidido el 2026-10-02).
 
 [map-exclude-sections]
-# Special reworks on official maps (decided 2026-10-02) / Retrabajos especiales en mapas oficiales
+# Special reworks on official maps (decided 2026-10-02) / Retrabajos especiales en mapas oficiales.
+# On 2026-12-13 the owner brought back the reworks of The Fairground, Coaster, Barns, Plank Country,
+# Return to Town, Riverbank, The Barge, The Apartments, The Turnpike and The Barn. These stay out:
+# El 2026-12-13 el dueno trajo de vuelta los retrabajos de The Fairground, Coaster, Barns, Plank Country,
+# Return to Town, Riverbank, The Barge, The Apartments, The Turnpike y The Barn. Estos siguen fuera:
+# Dead Center 1 (Hotel): elevator mini-holdout / mini-evento del ascensor
 c1m1_hotel: ELEVATOR HOLDOUT
+# Dead Center 3 (Mall): ZoneMod always forces the lower path; vanilla picks upper or lower at random.
+# Dead Center 3 (Mall): ZoneMod obliga siempre el camino de abajo; vanilla elige arriba o abajo al azar.
 c1m3_mall: LOWER EVENT PATH | SAFEROOM ROUTE REWORK
-c2m2_fairgrounds: STARTING SAFEROOM REWORK | CUT SCAVENGE AREA | CAROUSEL ROOM | C2M3 SAFEROOM REWORK
-c2m3_coaster: STARTING SAFEROOM REWORK | C2M4 SAFEROOM REWORK
-c2m4_barns: STARTING SAFEROOM REWORK | BUMPER CARS ROUTE CHANGE
-c3m1_plankcountry: TOWN ONE WAY DROP
-c4m4_milltown_b: PLAYGROUND ROUTE REWORK
+# The Parish 5 (The Bridge): no railings, falls stay possible (owner, 2026-12-13).
+# The Parish 5 (The Bridge): sin rejas, se puede caer (dueno, 2026-12-13).
 c5m5_bridge: BRIDGE RAILINGS
-c6m1_riverbank: EMPTY APARTMENT ROOMS REWORK
-c7m2_barge: SAFEROOM ONE WAY DROP
-c8m1_apartment: BLOCK STREET
-c10m1_caves: TREE CARDS
-c12m4_barn: WAREHOUSE AWNING
 
 [map-exclude-blocks]
 # Keep vanilla scripted bosses / Mantener los jefes programados del vanilla
