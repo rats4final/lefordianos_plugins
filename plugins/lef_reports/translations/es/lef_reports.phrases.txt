@@ -1,0 +1,23 @@
+"Phrases"
+{
+	"Usage Bug"
+	{
+		"es"		"{green}[Reportes]{default} Escribe {olive}!bug{default} y lo que pasó, por ej. {olive}!bug el tank se trabó detrás de la reja{default}. Les llega a los admins en Discord con el mapa y la hora."
+	}
+	"Usage Idea"
+	{
+		"es"		"{green}[Reportes]{default} Escribe {olive}!idea{default} y lo que cambiarías, por ej. {olive}!idea más pastillas en los mapas largos{default}."
+	}
+	"Wait"
+	{
+		"es"		"{green}[Reportes]{default} Espera {1} s antes del siguiente reporte."
+	}
+	"Sent"
+	{
+		"es"		"{green}[Reportes]{default} ¡Gracias! Ya está en el canal de reportes de Discord."
+	}
+	"Saved Only"
+	{
+		"es"		"{green}[Reportes]{default} ¡Gracias! Quedó guardado en el servidor para los admins."
+	}
+}

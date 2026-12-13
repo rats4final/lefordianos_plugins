@@ -1,0 +1,24 @@
+"Phrases"
+{
+	"Usage Bug"
+	{
+		"en"		"{green}[Reports]{default} Type {olive}!bug{default} and what happened, e.g. {olive}!bug the tank got stuck behind the fence{default}. The admins get it on Discord with the map and time."
+	}
+	"Usage Idea"
+	{
+		"en"		"{green}[Reports]{default} Type {olive}!idea{default} and what you'd change, e.g. {olive}!idea more pills on the long maps{default}."
+	}
+	"Wait"
+	{
+		"#format"	"{1:d}"
+		"en"		"{green}[Reports]{default} Wait {1} s before the next report."
+	}
+	"Sent"
+	{
+		"en"		"{green}[Reports]{default} Thanks! It's on the reports channel in Discord."
+	}
+	"Saved Only"
+	{
+		"en"		"{green}[Reports]{default} Thanks! Saved on the server for the admins."
+	}
+}
