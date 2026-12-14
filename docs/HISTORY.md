@@ -239,3 +239,7 @@ Spanish copy. The server already had `sv_allowdownload 1`, so it sends the 250 K
 still not needed. His Christmas snow plugin was left as an idea: snow everywhere is the opposite of the
 laptop work done the same night. The owner sent the link to Silvers' info editor; it and CyberZoio's repo are
 now pinned reference repos.
+Later the owner asked for the crash slots after all, built our way: `lef_crash_slots` keeps
+the reasons steeg's plugin learned (including caching the SteamID at authorization, because "No Steam
+logon" hides it at disconnect) but counts spots from its own cvar or the game's limit, since `sv_maxplayers`
+is -1 on this server. Holds expire by clock, checked when someone joins, because an empty server doesn't tick.

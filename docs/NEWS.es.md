@@ -8,6 +8,10 @@ líneas que empiezan con `-`. `tools/update_server.py` publica las secciones nue
 actualización que pasó la prueba (`tools/discord_news.py --dry-run` muestra cómo se verá). La
 versión en inglés ([NEWS.md](NEWS.md)) es solo para el repo y no se publica.
 
+## 2026-12-13 (3)
+
+- **Si se te cierra el juego, tu lugar te espera 5 minutos**: aunque el servidor se llene, nadie más puede ocuparlo mientras vuelves a entrar. El chat avisa a todos cuando pasa.
+
 ## 2026-12-13 (2)
 
 - **Comandos en español**: `!equipos`, `!pasar`, `!pedir` (el tank), `!votar`, `!rango`, `!puntos`, `!esperar`, `!pausa`, `!listo`... `!atajos` te muestra todos.

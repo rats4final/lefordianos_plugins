@@ -43,6 +43,11 @@ From the owner's night with friends: passing the tank "didn't work", griefers ki
 
 ### Later the same day
 
+- **Crash slots** (new `lef_crash_slots`): a player whose game crashes, freezes or is dropped by Steam keeps
+  their spot for 5 minutes (`lef_crashslots_minutes`); someone else who would take the last free spot is
+  turned away meanwhile. Counts the spots with `lef_crashslots_slots` or the game's own limit, not
+  l4dtoolz's `sv_maxplayers` (-1 on our server), which is why steeg's `crash_slots`, the idea behind it,
+  wasn't used. Admins: `sm_crashslots` / `sm_lugares` (`clear`).
 - **Shortcuts in Spanish** (new `lef_aliases`): `!equipos`, `!cambiar`, `!pasar`, `!pedir`, `!votar`,
   `!rango`, `!puntos`, `!esperar`, `!pausa`, `!listo`, `!rev` (admins)... run the usual commands, with the
   same rights. `!atajos` / `!shortcuts` lists them; skips names another plugin already has.

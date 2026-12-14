@@ -84,6 +84,7 @@ Kept unchanged in [`alliedmodders/`](alliedmodders/), one folder per author.
 | `l4d_tank_pass` (patched) | Tank Pass by Harry Potter (fbef0102) |
 | `discord_server_status` (patched) | Discord Server Status by Haze_of_dream |
 | `l4d2_santa_hats` (patched) | L4D2 Santa Hats by CyberZoio; hat model B.M.O.C. by Valve (TF2), prepared by Noel TF2 ([GameBanana 206125](https://gamebanana.com/mods/206125)) |
+| `lef_crash_slots` (ours, the idea) | Crash Reserved Slots (`crash_slots`) by steeg: keeping a crasher's spot, and which disconnect reasons mean a crash |
 | `lef_tank_help` | Uses the pass of Harry Potter's `l4d_tank_pass` and the control bars of `l4d_tank_control_eq` |
 | `lef_tanktime` | Port of Tank!Time! by Merc1less: its game rules, map data, Stripper map changes and VScript changes. Spanish phrases partly from Torpedo's translation |
 

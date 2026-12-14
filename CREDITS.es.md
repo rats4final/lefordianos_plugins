@@ -84,6 +84,7 @@ Guardados sin cambios en [`alliedmodders/`](alliedmodders/), una carpeta por aut
 | `l4d_tank_pass` (parchado) | Tank Pass de Harry Potter (fbef0102) |
 | `discord_server_status` (parchado) | Discord Server Status de Haze_of_dream |
 | `l4d2_santa_hats` (parchado) | L4D2 Santa Hats de CyberZoio; modelo del gorro B.M.O.C. de Valve (TF2), preparado por Noel TF2 ([GameBanana 206125](https://gamebanana.com/mods/206125)) |
+| `lef_crash_slots` (nuestro, la idea) | Crash Reserved Slots (`crash_slots`) de steeg: guardar el lugar del que crashea, y qué motivos de desconexión son un crash |
 | `lef_tank_help` | Usa el pase de `l4d_tank_pass` de Harry Potter y las barras de control de `l4d_tank_control_eq` |
 | `lef_tanktime` | Port del Tank!Time! de Merc1less: sus reglas de juego, datos de mapas, cambios de mapas de Stripper y cambios de VScripts. Frases en español en parte de la traducción de Torpedo |
 

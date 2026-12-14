@@ -45,6 +45,7 @@ Cada documento tiene su versión en español al lado (`*.es.md`); el selector de
 | [`lef_aliases`](plugins/lef_aliases/README.es.md) | Atajos en español e inglés para los comandos de siempre (`!equipos`, `!pasar`, `!votar`...); `!atajos` los muestra. |
 | [`lef_reports`](plugins/lef_reports/README.es.md) | `!bug` / `!idea` desde el juego al foro de reportes de Discord, con mapa, hora y puntaje. |
 | [`lef_news`](plugins/lef_news/README.es.md) | Cada jugador ve una vez en el chat las novedades de la última actualización; `!novedades`. |
+| [`lef_crash_slots`](plugins/lef_crash_slots/README.es.md) | Guarda 5 minutos el lugar de quien crasheó, para que nadie se lo quite mientras vuelve a abrir el juego. |
 | [`lef_map_cvars`](plugins/lef_map_cvars/README.es.md) | Ajustes del juego para mapas sueltos, que vuelven en los demás (The Park: las pastillas se quedan como pastillas, sin "mapa de los botiquines"). |
 | [`lef_tanktime`](plugins/lef_tanktime/README.es.md) | La mutación Taaannnk!! (mutation19) en versus: port del Tank!Time! de Merc1less con Left4DHooks; no hace nada en otros modos. |
 | [`lef_mode_plugins`](plugins/lef_mode_plugins/README.es.md) | Apaga plugins mientras un modo de juego está activo (los de tank/jefes de versus en mutation19). |

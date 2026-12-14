@@ -8,6 +8,10 @@ How it's written: one `## YYYY-MM-DD` section per update, newest on top, a few l
 (`tools/discord_news.py --dry-run` shows how it will look). Only the Spanish file
 ([NEWS.es.md](NEWS.es.md)) is posted; this English copy is for the repo.
 
+## 2026-12-13 (3)
+
+- **If your game crashes, your spot waits for you for 5 minutes**: even if the server fills up, nobody else can take it while you come back. Chat tells everyone when it happens.
+
 ## 2026-12-13 (2)
 
 - **Commands in Spanish**: `!equipos`, `!pasar`, `!pedir` (the tank), `!votar`, `!rango`, `!puntos`, `!esperar`, `!pausa`, `!listo`... `!atajos` shows them all.
