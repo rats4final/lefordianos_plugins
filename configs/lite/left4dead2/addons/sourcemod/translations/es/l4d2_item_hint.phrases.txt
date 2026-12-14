@@ -1,0 +1,343 @@
+"Phrases"
+{
+	"Announce_Vocalize_ITEM (C)"
+	{
+		"es"		"({green}Objeto{default}) {olive}{1}{default}: {2}"
+	}
+	"Announce_Vocalize_ITEM"
+	{
+		"es"		"(Objeto) {1}: {2}"
+	}
+	"Announce_Vocalize_INFECTED (C)"
+	{
+		"es"		"({green}Infectado{default}) {olive}{1}{default}: {red}{2}"
+	}
+	"Announce_Vocalize_INFECTED"
+	{
+		"es"		"(Infectado) {1}: {2}"
+	}
+	"Announce_Vocalize_SURVIVOR (C)"
+	{
+		"es"		"({green}Superviviente{default}) {olive}{1}{default}: {Blue}{2}"
+	}
+	"Announce_Vocalize_SURVIVOR"
+	{
+		"es"		"(Superviviente) {1}: {2}"
+	}
+	"MARKED_SURVIVOR_BY (C)"
+	{
+		"es"		"[{green}Marca{default}] Te marcó {olive}{1}"
+	}
+	"MARKED_SURVIVOR_BY"
+	{
+		"es"		"[Marca] Te marcó {1}"
+	}
+	"Announce_Spot_Marker (C)"
+	{
+		"es"		"({green}Lugar{default}) {olive}{1}{default} marcó un lugar"
+	}
+	"Announce_Spot_Marker"
+	{
+		"es"		"(Lugar) {1} marcó un lugar"
+	}
+	"Spot_Maker"
+	{
+		"es"		"{1} marcó aquí"
+	}
+	"Melee"
+	{
+		"es"		"¡Arma cuerpo a cuerpo!"
+	}
+	"Weapons"
+	{
+		"es"		"¡Armas!"
+	}
+	"First_Aid_Kit"
+	{
+		"es"		"¡Botiquín!"
+	}
+	"Defibrillator"
+	{
+		"es"		"¡Desfibrilador!"
+	}
+	"Pain_Pills"
+	{
+		"es"		"¡Pastillas!"
+	}
+	"Adrenaline"
+	{
+		"es"		"¡Adrenalina!"
+	}
+	"Bile_Bomb"
+	{
+		"es"		"¡Bomba de bilis!"
+	}
+	"Molotov"
+	{
+		"es"		"¡Molotov!"
+	}
+	"Pipe_Bomb"
+	{
+		"es"		"¡Bomba casera!"
+	}
+	"Laser_Sight"
+	{
+		"es"		"¡Mira láser!"
+	}
+	"Incendiary_UpgradePack"
+	{
+		"es"		"¡Paquete de munición incendiaria!"
+	}
+	"Explosive_UpgradePack"
+	{
+		"es"		"¡Paquete de munición explosiva!"
+	}
+	"Ammo"
+	{
+		"es"		"¡Munición!"
+	}
+	"Chainsaw"
+	{
+		"es"		"¡Motosierra!"
+	}
+	"Pistol"
+	{
+		"es"		"¡Pistola!"
+	}
+	"Magnum"
+	{
+		"es"		"¡Magnum!"
+	}
+	"Pump_Shotgun"
+	{
+		"es"		"¡Escopeta de bombeo!"
+	}
+	"Shotgun_Chrome"
+	{
+		"es"		"¡Escopeta cromada!"
+	}
+	"Uzi"
+	{
+		"es"		"¡Uzi!"
+	}
+	"Silenced_Smg"
+	{
+		"es"		"¡Subfusil silenciado!"
+	}
+	"MP5"
+	{
+		"es"		"¡MP5!"
+	}
+	"Rifle"
+	{
+		"es"		"¡Rifle M16!"
+	}
+	"SG552"
+	{
+		"es"		"¡SG552!"
+	}
+	"AK47"
+	{
+		"es"		"¡AK-47!"
+	}
+	"Desert_Rifle"
+	{
+		"es"		"¡Rifle de combate!"
+	}
+	"Shotgun_Spas"
+	{
+		"es"		"¡Escopeta SPAS!"
+	}
+	"Auto_Shotgun"
+	{
+		"es"		"¡Escopeta automática!"
+	}
+	"Hunting_Rifle"
+	{
+		"es"		"¡Rifle de caza!"
+	}
+	"Military_Sniper"
+	{
+		"es"		"¡Francotirador militar!"
+	}
+	"Scout"
+	{
+		"es"		"¡Scout!"
+	}
+	"AWP"
+	{
+		"es"		"¡AWP!"
+	}
+	"Grenade_Launcher"
+	{
+		"es"		"¡Lanzagranadas!"
+	}
+	"M60"
+	{
+		"es"		"¡M60!"
+	}
+	"Gas_Can"
+	{
+		"es"		"¡Bidón de gasolina!"
+	}
+	"Firework"
+	{
+		"es"		"¡Caja de fuegos artificiales!"
+	}
+	"Propane_Tank"
+	{
+		"es"		"¡Tanque de propano!"
+	}
+	"Oxygen_Tank"
+	{
+		"es"		"¡Tanque de oxígeno!"
+	}
+	"Gnome"
+	{
+		"es"		"¡Gnomo!"
+	}
+	"Cola"
+	{
+		"es"		"¡Cola!"
+	}
+	"50_Cal_Machine_Gun"
+	{
+		"es"		"¡Ametralladora calibre .50!"
+	}
+	"Minigun"
+	{
+		"es"		"¡Minigun!"
+	}
+	"Explosive_Ammo"
+	{
+		"es"		"¡Munición explosiva!"
+	}
+	"Incendiary_Ammo"
+	{
+		"es"		"¡Munición incendiaria!"
+	}
+	"Knife"
+	{
+		"es"		"¡Cuchillo!"
+	}
+	"Baseball_Bat"
+	{
+		"es"		"¡Bate de béisbol!"
+	}
+	"Cricket_Bat"
+	{
+		"es"		"¡Bate de críquet!"
+	}
+	"Crowbar"
+	{
+		"es"		"¡Palanca!"
+	}
+	"Electric_Guitar"
+	{
+		"es"		"¡Guitarra eléctrica!"
+	}
+	"Fireaxe"
+	{
+		"es"		"¡Hacha!"
+	}
+	"Frying_Pan"
+	{
+		"es"		"¡Sartén!"
+	}
+	"Katana"
+	{
+		"es"		"¡Katana!"
+	}
+	"Machete"
+	{
+		"es"		"¡Machete!"
+	}
+	"Nightstick"
+	{
+		"es"		"¡Porra!"
+	}
+	"Golf_Club"
+	{
+		"es"		"¡Palo de golf!"
+	}
+	"Pitchfork"
+	{
+		"es"		"¡Horca!"
+	}
+	"Shovel"
+	{
+		"es"		"¡Pala!"
+	}
+	"Boomer"
+	{
+		"es"		"¡Boomer!"
+	}
+	"Spitter"
+	{
+		"es"		"¡Spitter!"
+	}
+	"Smoker"
+	{
+		"es"		"¡Smoker!"
+	}
+	"Hunter"
+	{
+		"es"		"¡Hunter!"
+	}
+	"Jockey"
+	{
+		"es"		"¡Jockey!"
+	}
+	"Charger"
+	{
+		"es"		"¡Charger!"
+	}
+	"Tank"
+	{
+		"es"		"¡Tank!"
+	}
+	"Witch"
+	{
+		"es"		"¡Witch!"
+	}
+	"Witch_Bride"
+	{
+		"es"		"¡Witch novia!"
+	}
+	"Unknown Infected"
+	{
+		"es"		"Infectado desconocido"
+	}
+	"MARKED_SURVIVOR_BY_INFECTED (C)"
+	{
+		"es"		"[{green}Marca{default}] Te marcó el infectado {red}{1}"
+	}
+	"MARKED_SURVIVOR_BY_INFECTED"
+	{
+		"es"		"[Marca] Te marcó el infectado {1}"
+	}
+	"Announce_Infected_Mark_SURVIVOR (C)"
+	{
+		"es"		"({green}Infectado{default}) {green}{1}{default}: {Blue}{2}"
+	}
+	"Announce_Infected_Mark_SURVIVOR"
+	{
+		"es"		"(Infectado) {1}: {2}"
+	}
+	"Announce_Infected_Mark_ITEM (C)"
+	{
+		"es"		"({green}Infectado{default}) {green}{1}{default}: {2}"
+	}
+	"Announce_Infected_Mark_ITEM"
+	{
+		"es"		"(Infectado) {1}: {2}"
+	}
+	"Announce_Infected_Mark_SPOT (C)"
+	{
+		"es"		"({green}Infectado{default}) {green}{1}{default} marcó un lugar"
+	}
+	"Announce_Infected_Mark_SPOT"
+	{
+		"es"		"(Infectado) {1} marcó un lugar"
+	}
+}
