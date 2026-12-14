@@ -2,8 +2,9 @@
 
 # lef_crash_slots — Lefordianos Crash Slots
 
-When a player's game crashes, their spot on the server is kept for a few minutes, so a stranger can't
-take it while they restart the game. Left 4 Dead 2, any mode.
+When a regular's game crashes, their spot on the server is kept for a few minutes, so a stranger can't
+take it while they restart the game. Regulars are the players in `configs/lef_roster.cfg` (the same list the
+balanced shuffle of `lef_teams_panel` uses) and the admins in `admins.cfg`. Left 4 Dead 2, any mode.
 
 ## The problem it fixes
 
@@ -12,6 +13,9 @@ someone else joins in those minutes and the server reaches 8/8, the friend can't
 
 ## What it does
 
+- **Only for regulars.** Someone not in the roster or `admins.cfg` keeps nothing when they crash: a stranger
+  can't hold a spot. A friend who should count goes in the roster (their SteamID: `sm_roster` while they're
+  on, or `status` in the console); the list is read again on every map change.
 - **It tells a crash from leaving on purpose.** The game says why each player left. A crash or freeze
   ("timed out"), Steam dropping the player ("No Steam logon", "auth ticket has been canceled") or a map
   script removing them by mistake (`InputKill`) keep the spot for `lef_crashslots_minutes` (5). Leaving on
@@ -31,7 +35,8 @@ someone else joins in those minutes and the server reaches 8/8, the friend can't
 | Cvar | Default | What |
 |---|---|---|
 | `lef_crashslots_minutes` | `5` | Minutes a crashed player's spot is kept. `0` = off. |
-| `lef_crashslots_slots` | `0` | Player spots on the server. `0` = ask the game (`sv_maxplayers` if l4dtoolz sets it, otherwise the game's own limit). The server log says once per start which number it used. |
+| `lef_crashslots_regulars_only` | `1` | `1` = only regulars (roster and admins) get a kept spot. `0` = everyone. |
+| `lef_crashslots_slots` | `0` | Player spots on the server. `0` = ask the game (`sv_maxplayers` if l4dtoolz sets it, otherwise the game's own limit). The server log says once per start which number it used, and how many regulars the roster has. |
 
 Admins (`!admin` flag `b`): `sm_crashslots` / `sm_lugares` lists the kept spots and minutes left;
 `sm_crashslots clear` lets them all go (for example, the friend said they're not coming back).
@@ -49,7 +54,7 @@ someone joins, not with timers, because an empty L4D2 server doesn't tick.
 
 ## How to test it
 
-With one friend: set `sm_cvar lef_crashslots_slots 2` (so two people fill the server). Both join; you close
+With one friend (both of you in the roster or admins): set `sm_cvar lef_crashslots_slots 2` (so two people fill the server). Both join; you close
 the game from the Task Manager. After the timeout (~30 s), chat should say your spot is kept. Your friend
 asks someone else to join, or rejoins from a second account: they're turned away. You come back: you get in.
 Then set `lef_crashslots_slots` back to `0`.

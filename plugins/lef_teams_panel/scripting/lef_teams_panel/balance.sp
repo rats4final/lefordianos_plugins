@@ -7,7 +7,7 @@ void LoadRoster()
 	g_smRoster.Clear();
 
 	char path[PLATFORM_MAX_PATH];
-	BuildPath(Path_SM, path, sizeof(path), ROSTER_FILE);
+	BuildPath(Path_SM, path, sizeof(path), LEF_ROSTER_FILE);
 	if (!FileExists(path))
 	{
 		return;
@@ -16,7 +16,7 @@ void LoadRoster()
 	KeyValues kv = new KeyValues("Roster");
 	if (!kv.ImportFromFile(path))
 	{
-		LogError("Couldn't read %s", ROSTER_FILE);
+		LogError("Couldn't read %s", LEF_ROSTER_FILE);
 		delete kv;
 		return;
 	}
@@ -27,7 +27,7 @@ void LoadRoster()
 		do
 		{
 			kv.GetSectionName(id, sizeof(id));
-			NormalizeSteamId(id);
+			LefRoster_Normalize(id);
 
 			RosterEntry entry;
 			kv.GetString("name", entry.name, sizeof(entry.name), id);
@@ -38,27 +38,6 @@ void LoadRoster()
 	}
 
 	delete kv;
-}
-
-// Accepts STEAM_0:/STEAM_1: (made STEAM_1:, as L4D2 reports it), [U:1:n] and 7656... as given.
-void NormalizeSteamId(char[] id)
-{
-	TrimString(id);
-	if (strncmp(id, "steam_", 6, false) == 0)
-	{
-		for (int i = 0; i < 5; i++)
-		{
-			id[i] = CharToUpper(id[i]);
-		}
-		if (id[6] == '0')
-		{
-			id[6] = '1';
-		}
-	}
-	else if (id[0] == '[')
-	{
-		id[1] = CharToUpper(id[1]);
-	}
 }
 
 // A player's level for the balanced shuffle: from the roster (by any SteamID format), else the default.
@@ -93,7 +72,7 @@ int GetPlayerLevel(int client, bool &inRoster, char[] rosterName = "", int nameL
 		{
 			continue;
 		}
-		NormalizeSteamId(auth);
+		LefRoster_Normalize(auth);
 		if (g_smRoster.GetArray(auth, entry, sizeof(entry)))
 		{
 			inRoster = true;

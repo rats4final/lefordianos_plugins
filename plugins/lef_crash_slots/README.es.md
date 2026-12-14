@@ -2,8 +2,10 @@
 
 # lef_crash_slots — Lefordianos Crash Slots
 
-Cuando a un jugador se le cierra el juego, su lugar en el servidor queda guardado unos minutos, para que
-nadie de afuera se lo quite mientras vuelve a abrir el juego. Left 4 Dead 2, cualquier modo.
+Cuando a un habitual se le cierra el juego, su lugar en el servidor queda guardado unos minutos, para que
+nadie de afuera se lo quite mientras vuelve a abrir el juego. Los habituales son los jugadores de
+`configs/lef_roster.cfg` (la misma lista que usa el reparto balanceado de `lef_teams_panel`) y los admins de
+`admins.cfg`. Left 4 Dead 2, cualquier modo.
 
 ## El problema que arregla
 
@@ -12,6 +14,9 @@ queda libre, y si en esos minutos entra otra persona y el servidor llega a 8/8, 
 
 ## Qué hace
 
+- **Solo para habituales.** Alguien que no está en la lista ni en `admins.cfg` no guarda nada al crashear: un
+  desconocido no puede apartar un lugar. Un amigo que debería contar va en la lista (su SteamID: `sm_roster`
+  mientras está conectado, o `status` en la consola); la lista se vuelve a leer en cada cambio de mapa.
 - **Distingue un crash de una salida a propósito.** El juego dice por qué se fue cada jugador. Un crash o
   congelamiento ("timed out"), que Steam lo saque ("No Steam logon", "auth ticket has been canceled") o que
   un script del mapa lo saque por error (`InputKill`) guardan el lugar `lef_crashslots_minutes` (5) minutos.
@@ -31,7 +36,8 @@ queda libre, y si en esos minutos entra otra persona y el servidor llega a 8/8, 
 | Cvar | Por defecto | Qué |
 |---|---|---|
 | `lef_crashslots_minutes` | `5` | Minutos que se guarda el lugar de quien crasheó. `0` = apagado. |
-| `lef_crashslots_slots` | `0` | Lugares del servidor. `0` = preguntarle al juego (`sv_maxplayers` si l4dtoolz lo pone, si no el límite del propio juego). El log del servidor dice una vez por arranque qué número usó. |
+| `lef_crashslots_regulars_only` | `1` | `1` = solo los habituales (lista y admins) guardan lugar. `0` = todos. |
+| `lef_crashslots_slots` | `0` | Lugares del servidor. `0` = preguntarle al juego (`sv_maxplayers` si l4dtoolz lo pone, si no el límite del propio juego). El log del servidor dice una vez por arranque qué número usó, y cuántos habituales tiene la lista. |
 
 Admins (`!admin`, flag `b`): `sm_crashslots` / `sm_lugares` lista los lugares guardados y los minutos que
 quedan; `sm_crashslots clear` los libera todos (por ejemplo, si el amigo avisó que no vuelve).
@@ -49,7 +55,7 @@ tiempos se revisan cuando alguien entra, no con temporizadores, porque un servid
 
 ## Cómo probarlo
 
-Con un amigo: pon `sm_cvar lef_crashslots_slots 2` (así dos personas llenan el servidor). Entran los dos; tú
+Con un amigo (los dos en la lista o admins): pon `sm_cvar lef_crashslots_slots 2` (así dos personas llenan el servidor). Entran los dos; tú
 cierras el juego desde el Administrador de tareas. Después del timeout (~30 s), el chat debería decir que tu
 lugar quedó guardado. Tu amigo le pide a otra persona que entre, o entra con una segunda cuenta: se le
 rechaza. Tú vuelves: entras.

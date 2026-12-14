@@ -1,8 +1,8 @@
 /**
  * Lefordianos Crash Slots
  *
- * When a player's game crashes (or Steam drops them: "No Steam logon"), their spot on the server is
- * kept for a few minutes. If someone else joins meanwhile and would take the last free spot, they
+ * When a regular's game crashes (or Steam drops them: "No Steam logon"), their spot on the server is
+ * kept for a few minutes. Regulars are the players in configs/lef_roster.cfg and the admins. If someone else joins meanwhile and would take the last free spot, they
  * are turned away with a message, so the player who crashed can always come back. Someone who
  * leaves on purpose ("Disconnect by user.") or is kicked keeps nothing.
  *
@@ -16,15 +16,16 @@
 
 #include <sourcemod>
 #include <colors>
+#include <lef_roster>
 
-#define PLUGIN_VERSION "1.0.0"
+#define PLUGIN_VERSION "1.1.0"
 #define AUTH_LENGTH 64
 
 public Plugin myinfo =
 {
 	name        = "[L4D2] Lefordianos Crash Slots",
 	author      = "rats4final (idea: steeg's Crash Reserved Slots)",
-	description = "Keeps a crashed player's spot for a few minutes",
+	description = "Keeps a crashed regular's spot for a few minutes",
 	version     = PLUGIN_VERSION,
 	url         = "https://github.com/rats4final/lefordianos_plugins"
 };
@@ -35,7 +36,10 @@ enum struct Hold
 	char name[MAX_NAME_LENGTH];
 }
 
-ConVar g_cvMinutes, g_cvSlots, g_cvMaxPlayers;
+ConVar g_cvMinutes, g_cvSlots, g_cvRegularsOnly, g_cvMaxPlayers;
+
+// Our regulars' SteamIDs (normalized) from configs/lef_roster.cfg, read again on every map start.
+StringMap g_smRoster;
 
 // SteamID -> Hold. Expired holds are removed when they are looked at: an empty server doesn't
 // tick, so a timer could never be trusted to let a spot go.
@@ -45,6 +49,8 @@ StringMap g_smHolds;
 // gives the real one at disconnect.
 char g_sAuth[MAXPLAYERS + 1][AUTH_LENGTH];
 bool g_bReturned[MAXPLAYERS + 1];
+// Decided when they're authorized: at disconnect their SteamID may be gone.
+bool g_bRegular[MAXPLAYERS + 1];
 
 public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max)
 {
@@ -60,11 +66,14 @@ public void OnPluginStart()
 {
 	CreateConVar("lef_crash_slots_version", PLUGIN_VERSION, "Lefordianos Crash Slots version", FCVAR_NOTIFY | FCVAR_DONTRECORD);
 	g_cvMinutes = CreateConVar("lef_crashslots_minutes", "5", "Minutes a crashed player's spot is kept. 0 = off.", _, true, 0.0, true, 30.0);
+	g_cvRegularsOnly = CreateConVar("lef_crashslots_regulars_only", "1", "1 = only our regulars get a kept spot (configs/lef_roster.cfg and admins.cfg). 0 = everyone.", _, true, 0.0, true, 1.0);
 	g_cvSlots   = CreateConVar("lef_crashslots_slots", "0", "Player spots on the server. 0 = ask the game (sv_maxplayers if l4dtoolz sets it, else the game's own limit).", _, true, 0.0, true, 32.0);
 	AutoExecConfig(true, "lef_crash_slots");
 	LoadTranslations("lef_crash_slots.phrases");
 
 	g_smHolds = new StringMap();
+	g_smRoster = new StringMap();
+	LoadRoster();
 	HookEvent("player_disconnect", Event_PlayerDisconnect, EventHookMode_Pre);
 	RegAdminCmd("sm_crashslots", Cmd_Slots, ADMFLAG_GENERIC, "List the spots kept for players who crashed. sm_crashslots clear: let them all go.");
 	RegAdminCmd("sm_lugares", Cmd_Slots, ADMFLAG_GENERIC, "Lista los lugares guardados. sm_lugares clear: los libera.");
@@ -75,6 +84,7 @@ public void OnPluginStart()
 		if (IsClientConnected(i) && !IsFakeClient(i) && IsClientAuthorized(i))
 		{
 			GetClientAuthId(i, AuthId_Steam2, g_sAuth[i], sizeof(g_sAuth[]), false);
+			g_bRegular[i] = IsRegular(i, g_sAuth[i]);
 		}
 	}
 }
@@ -87,13 +97,16 @@ public void OnAllPluginsLoaded()
 
 public void OnMapStart()
 {
+	LoadRoster(); // Edits to the roster count from the next map, no command needed.
+
 	// Once per server start: how many spots it counts, so a wrong guess shows in the log.
 	static bool logged;
 	if (!logged)
 	{
 		logged = true;
-		LogMessage("Server spots: %d (lef_crashslots_slots %d, sv_maxplayers %d, game limit %d).", TotalSlots(),
-			g_cvSlots.IntValue, g_cvMaxPlayers != null ? g_cvMaxPlayers.IntValue : -1, GetMaxHumanPlayers());
+		LogMessage("Server spots: %d (lef_crashslots_slots %d, sv_maxplayers %d, game limit %d). Regulars in the roster: %d.",
+			TotalSlots(), g_cvSlots.IntValue, g_cvMaxPlayers != null ? g_cvMaxPlayers.IntValue : -1, GetMaxHumanPlayers(),
+			g_smRoster.Size);
 	}
 }
 
@@ -101,6 +114,7 @@ public void OnClientConnected(int client)
 {
 	g_sAuth[client][0] = '\0';
 	g_bReturned[client] = false;
+	g_bRegular[client] = false;
 }
 
 public void OnClientAuthorized(int client, const char[] auth)
@@ -110,6 +124,7 @@ public void OnClientAuthorized(int client, const char[] auth)
 		return;
 	}
 	strcopy(g_sAuth[client], sizeof(g_sAuth[]), auth);
+	g_bRegular[client] = IsRegular(client, auth);
 
 	int holds = ActiveHolds();
 	if (holds == 0)
@@ -152,11 +167,13 @@ void Event_PlayerDisconnect(Event event, const char[] name, bool dontBroadcast)
 	char auth[AUTH_LENGTH];
 	strcopy(auth, sizeof(auth), g_sAuth[client]);
 	g_sAuth[client][0] = '\0';
+	bool regular = g_bRegular[client];
+	g_bRegular[client] = false;
 
 	int minutes = g_cvMinutes.IntValue;
 	char reason[128];
 	event.GetString("reason", reason, sizeof(reason));
-	if (minutes <= 0 || !IsCrash(reason))
+	if (minutes <= 0 || !IsCrash(reason) || (g_cvRegularsOnly.BoolValue && !regular))
 	{
 		return;
 	}
@@ -188,6 +205,34 @@ bool IsCrash(const char[] reason)
 		|| StrContains(reason, "timed out") != -1
 		|| StrContains(reason, "auth ticket has been canceled") != -1
 		|| StrContains(reason, "InputKill") != -1;
+}
+
+// A regular: listed in the roster (by any SteamID format) or an admin in admins.cfg. Admin rights
+// aren't given yet at authorization, so admins.cfg is asked directly.
+bool IsRegular(int client, const char[] auth)
+{
+	return LefRoster_HasClient(g_smRoster, client) || FindAdminByIdentity(AUTHMETHOD_STEAM, auth) != INVALID_ADMIN_ID;
+}
+
+void LoadRoster()
+{
+	g_smRoster.Clear();
+
+	char path[PLATFORM_MAX_PATH];
+	BuildPath(Path_SM, path, sizeof(path), LEF_ROSTER_FILE);
+	KeyValues kv = new KeyValues("Roster");
+	if (FileExists(path) && kv.ImportFromFile(path) && kv.GotoFirstSubKey())
+	{
+		char id[64];
+		do
+		{
+			kv.GetSectionName(id, sizeof(id));
+			LefRoster_Normalize(id);
+			g_smRoster.SetValue(id, true);
+		}
+		while (kv.GotoNextKey());
+	}
+	delete kv;
 }
 
 bool IsRealAuth(const char[] auth)

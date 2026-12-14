@@ -35,6 +35,7 @@
 #include <sdktools>
 #include <left4dhooks>
 #include <colors>
+#include <lef_roster>
 #undef REQUIRE_PLUGIN
 #include <adminmenu>
 
@@ -54,7 +55,6 @@
 #define SLOT_TEAM_A    0
 #define SLOT_TEAM_B    1
 
-#define ROSTER_FILE    "configs/lef_roster.cfg"
 #define MAX_BALANCE    16   // 2^16 splits to try at most
 
 #define PANEL_TIME     20
