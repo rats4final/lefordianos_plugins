@@ -13,3 +13,4 @@ pause L4D2-Competitive-Rework/addons/sourcemod/scripting/pause.sp 2e955dcca58f98
 si_class_announce L4D2-Competitive-Rework/addons/sourcemod/scripting/si_class_announce.sp e34821a6df712d04e8f99bde6926b03767b62784
 l4d_tank_pass L4D1_2-Plugins/l4d_tank_pass/scripting/l4d_tank_pass.sp 688dcd41f75c51f9257c58754c3e4a23c3ded0d0
 l4d2_santa_hats cyberzoio-l4d2-plugins-public/l4d2_santa_hats/addons/sourcemod/scripting/l4d2_santa_hats.sp 00e400ae691426c778bb17fc5e558a4821f08686
+l4d2_pickup L4D2-Competitive-Rework/addons/sourcemod/scripting/l4d2_pickup.sp 6bdfbd80dd79e1697955d0afeaa9b7e5169a5cc3
