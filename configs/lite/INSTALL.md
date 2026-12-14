@@ -107,6 +107,7 @@ are new, and what was logged right before a crash.
 | Spanish/English command shortcuts | `addons/sourcemod/configs/lef_aliases.cfg` (`sm_aliases_reload`) |
 | `!bug` / `!idea` to Discord: the forum webhook (a password: in `cfg/secrets_server.cfg`), cooldown, forum tags | `cfg/sourcemod/lef_reports.cfg` |
 | In-game news: on/off, delay (the text itself comes from `docs/NEWS.md`) | `cfg/sourcemod/lef_news.cfg` |
+| Crash slots: minutes a crashed player's spot is kept, server spots (`0` = ask the game) | `cfg/sourcemod/lef_crash_slots.cfg` |
 | Top 10 web page for the MOTD | `lef_ranks_web_file` in `cfg/sourcemod/lef_ranks.cfg` |
 | Discord status message (webhook, address to connect) | `sm_discordstatus_webhook`, `sm_discordstatus_address` with `sm_cvar` in `cfg/secrets_server.cfg` (see [its README](../../plugins/discord_server_status/README.md)) |
 | Christmas hats on/off (turn off after the holidays) | `sm_cvar l4d2_santahat_enable 0` in `cfg/lefordianos/custom.cfg` (see [its README](../../plugins/l4d2_santa_hats/README.md)) |
