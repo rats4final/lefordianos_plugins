@@ -444,6 +444,11 @@ competitive configs.
       (punishes rushers: a rules change), shop / gifts (not vanilla), and copies of Harry's rescue timer and
       lockdown. Christmas: `l4d2_santa_hats` added (our Spanish copy; the
       server sends the model itself), `l4d2_xmas` parked as an idea below.
+    - Mart's `l4d_kick_si_bot_on_death` (t=344407, sent later): kicks AI special infected the moment they die,
+      and kills an incapacitated AI tank at once. The game already does it by itself about 7 seconds later
+      (our logs: 702 times "Kicked by Console : death anim finished"), so it would only let AI specials come
+      back sooner when the infected team is short of players, and cut the AI tank's death animation: a small
+      balance and look change with nothing broken to fix. **Not added.**
     - Silvers' `l4d_info_editor` is now a reference repo (`Mission_and_Weapons-Info_Editor`, link from the
       owner). Not used yet; it is the general tool if we ever need to change mission or weapon data.
 - [ ] **Christmas snow and greetings** (CyberZoio's `l4d2_xmas`, idea for next December): snow on every outdoor

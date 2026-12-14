@@ -493,6 +493,12 @@ competitivas más pesadas.
       CyberZoio (castiga al que se adelanta: cambio de reglas), tienda / regalos (no vanilla), y copias del
       temporizador de rescate y lockdown de Harry. Navidad: `l4d2_santa_hats` agregado (nuestra copia en
       español; el servidor manda el modelo solo), `l4d2_xmas` queda como idea más abajo.
+    - `l4d_kick_si_bot_on_death` de Mart (t=344407, mandado después): expulsa a los infectados especiales de la
+      IA apenas mueren, y mata al instante a un tank de la IA incapacitado. El juego ya lo hace solo unos 7
+      segundos después (nuestros logs: 702 veces "Kicked by Console : death anim finished"), así que solo haría
+      volver antes a los especiales de la IA cuando al equipo infectado le faltan jugadores, y cortaría la
+      animación de muerte del tank de la IA: un cambio chico de balance y de aspecto sin nada roto que
+      arreglar. **No se agregó.**
     - El `l4d_info_editor` de Silvers ahora es un repo de referencia (`Mission_and_Weapons-Info_Editor`, link
       del dueño). Todavía no se usa; es la herramienta general si alguna vez hay que cambiar datos de la
       campaña o de las armas.
