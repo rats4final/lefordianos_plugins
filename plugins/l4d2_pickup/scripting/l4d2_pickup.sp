@@ -69,7 +69,7 @@ public Plugin myinfo =
 	name = "L4D2 Pick-up Changes",
 	author = "Sir, A1m`",
 	description = "Alters a few things regarding picking up/giving items and incapped Players.",
-	version = "1.2.3-lef1",
+	version = "1.2.3-lef2",
 	url = "https://github.com/SirPlease/L4D2-Competitive-Rework/"
 }
 
@@ -90,8 +90,7 @@ public void OnPluginStart()
 	HookConVarChange(hSwitchFlags, CVarChanged);
 	HookConVarChange(hIncapPickupFlags, CVarChanged);
 
-	RegConsoleCmd("sm_secondary", ChangeSecondaryFlags);
-	LoadTranslations("l4d2_pickup.phrases");
+	// lef2: no sm_secondary. Our server only keeps passed pills from switching your gun; melee works as in vanilla.
 
 	if (bLateLoad) {
 		for (int i = 1; i <= MaxClients; i++) {
@@ -128,20 +127,6 @@ public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
 		}
 	}
 	return Plugin_Continue;
-}
-
-Action ChangeSecondaryFlags(int client, int args)
-{
-	if (IsValidClient(client)) {
-		if (iSwitchFlags[client] != 3) {
-			iSwitchFlags[client] = 3;
-			CPrintToChat(client, "%t", "Melee Switch Off");
-		} else {
-			iSwitchFlags[client] = 2;
-			CPrintToChat(client, "%t", "Melee Switch On");
-		}
-	}
-	return Plugin_Handled;
 }
 
 
