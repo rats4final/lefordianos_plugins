@@ -10,7 +10,7 @@ versión en inglés ([NEWS.md](NEWS.md)) es solo para el repo y no se publica.
 
 ## 2026-12-13 (3)
 
-- **Si se te cierra el juego, tu lugar te espera 5 minutos**: aunque el servidor se llene, nadie más puede ocuparlo mientras vuelves a entrar. El chat avisa a todos cuando pasa.
+- **Si eres de los habituales y se te cierra el juego, tu lugar te espera 5 minutos**: aunque el servidor se llene, nadie de afuera puede ocuparlo mientras vuelves a entrar. El chat avisa a todos cuando pasa.
 
 ## 2026-12-13 (2)
 

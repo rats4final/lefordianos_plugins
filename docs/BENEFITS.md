@@ -75,7 +75,7 @@ Silvers. Some players will notice:
   the Discord reports forum with the map, time and score, so the admins can find it.
 - **What's new** (`lef_news`): after an update, each player sees the news once in chat; `!novedades`
   shows them again. The same text goes to Discord.
-- **Your spot waits if your game crashes** (`lef_crash_slots`): for 5 minutes nobody else can take it.
+- **A regular's spot waits if their game crashes** (`lef_crash_slots`): for 5 minutes nobody else can take it.
 - **Top 10 in the welcome page** (MOTD), updated after every map (`lef_ranks`).
 - **`!votes`**: the game's own vote screen for:
   - changing the map, restarting, picking the next campaign;

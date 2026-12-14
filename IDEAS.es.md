@@ -468,7 +468,7 @@ competitivas más pesadas.
       `sv_maxplayers 8`. Sus mensajes son solo en inglés y muestran el SteamID a todos. Solo sirve con el
       servidor lleno (8/8) y un extraño entrando en esos minutos. **No se agregó**; después el dueño
       pidió la versión nuestra: `lef_crash_slots` (cuenta los lugares con `lef_crashslots_slots` o el límite
-      del juego, mensajes en español, sin SteamID).
+      del juego, mensajes en español, sin SteamID, solo habituales).
     - El `server_optimizer` de CyberZoio: borra entidades del mapa antes de que aparezcan: toda puerta que no
       sea de refugio, cerrada con llave, de rescate o de un evento, los vidrios rompibles, los objetos sueltos con física y
       los cuerpos decorativos. Puertas y ventanas son juego vanilla (cerrarle la puerta a un hunter). Su lista

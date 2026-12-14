@@ -10,7 +10,7 @@ How it's written: one `## YYYY-MM-DD` section per update, newest on top, a few l
 
 ## 2026-12-13 (3)
 
-- **If your game crashes, your spot waits for you for 5 minutes**: even if the server fills up, nobody else can take it while you come back. Chat tells everyone when it happens.
+- **If you're a regular and your game crashes, your spot waits for you for 5 minutes**: even if the server fills up, no outsider can take it while you come back. Chat tells everyone when it happens.
 
 ## 2026-12-13 (2)
 

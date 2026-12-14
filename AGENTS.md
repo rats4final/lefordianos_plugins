@@ -79,7 +79,8 @@ After moving a pin in `refs.txt`: run `upstream_diff.py` (port what changed, the
   (`build_lite.py` generates `configs/lef_news.cfg`); the CHANGELOG stays technical. A second update the
   same day: `## YYYY-MM-DD (2)` (only newer headings get posted).
 - Shared SourcePawn includes for our plugins live in `plugins/include/` (found by `lefbuild.local_includes`):
-  `lef_mapnames.inc` gives official map names (`LefMapName`). Use official names in anything players read.
+  `lef_mapnames.inc` gives official map names (`LefMapName`); `lef_roster.inc` reads the regulars list
+  (`configs/lef_roster.cfg`; `lef_teams_panel`, `lef_crash_slots`). Use official names in anything players read.
 - Config files the admin fills in (roster, keys) ship as `*.example.cfg` or in `cfg/sourcemod/`
   so an update never overwrites them. **Never commit secrets** (Steam API key) or real SteamIDs.
 
@@ -178,7 +179,7 @@ don't revive near a tank/special (`l4d2_sb_norevive`), Mart's and JustMadMan's n
 message (`plugins/discord_server_status`, patched); the plugins' dynamic lights left the package (old laptops); then
 every melee + riot shield on every map (`l4d2_melee_spawn_control`), lift music, damage restore, server rank, and
 Santa hats (`plugins/l4d2_santa_hats`, patched to Spanish; turn off in January with `l4d2_santahat_enable 0`), and `lef_crash_slots`
-(keeps a crasher's spot 5 minutes; untested with players). Patched copies of other people's plugins are listed in `tools/patched.txt`.
+(keeps a crashed regular's spot 5 minutes; untested with players). Patched copies of other people's plugins are listed in `tools/patched.txt`.
 `lef_comeback_bonus` exists but is not in the package (a balance change nobody has chosen yet).
 
 **The owner's server.** Windows, on the owner's PC: `F:\L4D2SERVER2026\l4d2-server` (WSL `/mnt/f/...`),

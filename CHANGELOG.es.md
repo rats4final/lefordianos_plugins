@@ -46,11 +46,13 @@ De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que s
 
 ### Más tarde el mismo día
 
-- **Lugares guardados** (nuevo `lef_crash_slots`): a un jugador al que se le cierra el juego, se le congela o
+- **Lugares guardados** (nuevo `lef_crash_slots`): a un habitual (en `configs/lef_roster.cfg` o `admins.cfg`;
+  los desconocidos no guardan nada) al que se le cierra el juego, se le congela o
   lo saca Steam se le guarda el lugar 5 minutos (`lef_crashslots_minutes`); mientras tanto, a otro que
   ocuparía el último lugar libre se le rechaza. Cuenta los lugares con `lef_crashslots_slots` o el límite del
   propio juego, no con el `sv_maxplayers` de l4dtoolz (-1 en nuestro servidor), por eso no se usó el
-  `crash_slots` de steeg, del que sale la idea. Admins: `sm_crashslots` / `sm_lugares` (`clear`).
+  `crash_slots` de steeg, del que sale la idea. Admins: `sm_crashslots` / `sm_lugares` (`clear`). El lector de la lista pasó a
+  `plugins/include/lef_roster.inc`, compartido con `lef_teams_panel`.
 - **Atajos en español** (nuevo `lef_aliases`): `!equipos`, `!cambiar`, `!pasar`, `!pedir`, `!votar`,
   `!rango`, `!puntos`, `!esperar`, `!pausa`, `!listo`, `!rev` (admins)... hacen lo de los comandos de
   siempre, con los mismos permisos. `!atajos` / `!shortcuts` los muestra; salta los nombres que otro

@@ -80,7 +80,7 @@ Silvers. Algunas que los jugadores van a notar:
   de reportes de Discord con el mapa, la hora y el puntaje, así los admins lo encuentran.
 - **Novedades** (`lef_news`): después de una actualización, cada jugador ve lo nuevo una vez en el chat;
   `!novedades` lo muestra otra vez. El mismo texto va a Discord.
-- **Tu lugar te espera si se te cierra el juego** (`lef_crash_slots`): por 5 minutos nadie más puede ocuparlo.
+- **El lugar de un habitual lo espera si se le cierra el juego** (`lef_crash_slots`): por 5 minutos nadie más puede ocuparlo.
 - **Top 10 en la página de bienvenida** (MOTD), actualizado después de cada mapa (`lef_ranks`).
 - **`!votes`**: la pantalla de votación del propio juego para:
   - cambiar de mapa, reiniciar, elegir la próxima campaña;

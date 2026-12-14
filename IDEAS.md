@@ -422,7 +422,7 @@ competitive configs.
       would kick **everyone** who joins. It needs `sv_maxplayers 8` first. Its messages are English only and
       show the SteamID to everyone. It only helps when the server is full (8/8) and a stranger joins in
       those minutes. **Not added**; then the owner asked for our own version:
-      `lef_crash_slots` (counts spots with `lef_crashslots_slots` or the game's limit, Spanish messages, no SteamID).
+      `lef_crash_slots` (counts spots with `lef_crashslots_slots` or the game's limit, Spanish messages, no SteamID, regulars only).
     - CyberZoio's `server_optimizer`: deletes entities from the map before they spawn: every door that
       isn't a saferoom, locked, rescue or scripted door, breakable window glass, loose physics props and static
       ragdolls. Doors and windows are vanilla gameplay (closing a door on a hunter). Its list of protected
