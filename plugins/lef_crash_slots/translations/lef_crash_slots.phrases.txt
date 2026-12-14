@@ -1,0 +1,32 @@
+"Phrases"
+{
+	"Held"
+	{
+		"#format"	"{1:s},{2:d}"
+		"en"		"{olive}[Lugares]{default} {green}{1}{default} lost their game (crash or Steam): their spot is kept for {green}{2}{default} minutes."
+	}
+	"Returned"
+	{
+		"#format"	"{1:N}"
+		"en"		"{olive}[Lugares]{default} {green}{1}{default} is back: their spot was waiting for them."
+	}
+	"Kick Full"
+	{
+		"#format"	"{1:d}"
+		"en"		"Server full: {1} spot(s) are kept for players whose game crashed. Try again in a few minutes."
+	}
+	"Cleared"
+	{
+		"en"		"{olive}[Lugares]{default} Every kept spot was let go."
+	}
+	"List Header"
+	{
+		"#format"	"{1:d},{2:d},{3:d}"
+		"en"		"{olive}[Lugares]{default} Kept spots: {green}{1}{default}. Server spots: {2}, players connected: {3}."
+	}
+	"List Item"
+	{
+		"#format"	"{1:s},{2:d}"
+		"en"		"  {green}{1}{default}: {2} min left"
+	}
+}

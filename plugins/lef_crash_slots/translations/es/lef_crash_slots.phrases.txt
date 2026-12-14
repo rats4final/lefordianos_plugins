@@ -1,0 +1,27 @@
+"Phrases"
+{
+	"Held"
+	{
+		"es"		"{olive}[Lugares]{default} A {green}{1}{default} se le cerró el juego (o lo sacó Steam): su lugar queda guardado {green}{2}{default} minutos."
+	}
+	"Returned"
+	{
+		"es"		"{olive}[Lugares]{default} {green}{1}{default} volvió: su lugar lo estaba esperando."
+	}
+	"Kick Full"
+	{
+		"es"		"Servidor lleno: hay {1} lugar(es) guardado(s) para jugadores a los que se les cerró el juego. Prueba de nuevo en unos minutos."
+	}
+	"Cleared"
+	{
+		"es"		"{olive}[Lugares]{default} Se liberaron todos los lugares guardados."
+	}
+	"List Header"
+	{
+		"es"		"{olive}[Lugares]{default} Lugares guardados: {green}{1}{default}. Lugares del servidor: {2}, jugadores conectados: {3}."
+	}
+	"List Item"
+	{
+		"es"		"  {green}{1}{default}: quedan {2} min"
+	}
+}
