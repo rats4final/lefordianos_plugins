@@ -179,7 +179,8 @@ don't revive near a tank/special (`l4d2_sb_norevive`), Mart's and JustMadMan's n
 message (`plugins/discord_server_status`, patched); the plugins' dynamic lights left the package (old laptops); then
 every melee + riot shield on every map (`l4d2_melee_spawn_control`), lift music, damage restore, server rank, and
 Santa hats (`plugins/l4d2_santa_hats`, patched to Spanish; turn off in January with `l4d2_santahat_enable 0`), and `lef_crash_slots`
-(keeps a crashed regular's spot 5 minutes; untested with players). Patched copies of other people's plugins are listed in `tools/patched.txt`.
+(keeps a crashed regular's spot 5 minutes; untested with players). 2026-12-14, untested in game: `!marcar`
+(`l4d2_item_hint`), `lef_net_warn`, `lef_weapon_spawns` (balance change on purpose), `plugins/l4d2_pickup`, `l4d_versus_waitforfinalefix`. Patched copies of other people's plugins are listed in `tools/patched.txt`.
 `lef_comeback_bonus` exists but is not in the package (a balance change nobody has chosen yet).
 
 **The owner's server.** Windows, on the owner's PC: `F:\L4D2SERVER2026\l4d2-server` (WSL `/mnt/f/...`),

@@ -6,6 +6,28 @@ Lo que se hizo, por fecha. Los detalles y razones
 están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores está en
 [docs/BENEFITS.es.md](docs/BENEFITS.es.md).
 
+
+## 2026-12-14
+
+- **`!marcar`** (`l4d2_item_hint` de Harry): marcar armas, objetos, lugares, la witch y compañeros con Shift+E,
+  el comando de voz "Mira" o `!mark`/`!marcar`. Los supervivientes no pueden marcar infectados especiales
+  (elección del dueño: los mostraría a través de las paredes); los infectados marcan con Shift+E también
+  (Shift solo es caminar). Frases en español nuestras.
+- **`lef_net_warn`** (nuevo): aviso privado cuando los datos perdidos, el choke o el ping de un jugador siguen
+  mal casi un minuto, con el arreglo de siempre y el link a `/rendimiento` (sacado del `hostfile`);
+  `!conexion`/`sm_net`, `sm_net_all` para admins.
+- **`lef_weapon_spawns`** (nuevo, del `l4d2_weapon_spawn_variety` de Sir): los lugares de armas al azar le dan a
+  la segunda mitad lo que tuvo la primera; las tiradas de la primera mitad usan probabilidades dentro de cada
+  tipo de arma (por defecto: menos AK y francotirador militar, más MP5/SG552/Scout/AWP; el 25% de las escopetas
+  de nivel 2 en lugares `tier2_any` pasan a rifle); los lugares fijos de subfusil/escopeta de nivel 1 pasan a
+  grupos; las armas de CS se precargan al empezar el mapa; se mantiene la cantidad de cada lugar. Las muertes
+  por arma de nuestros logs (403 partidas) están en su README.
+- **`l4d2_pickup`** (nuestra copia en español del de ZoneMod): las pastillas que te pasan y el arma cuerpo a
+  cuerpo que recoges no te cambian el arma (`pickup_switch_flags 3`); los cortes al levantar a un compañero
+  están apagados (`pickup_incap_flags 0`, vanilla).
+- **`l4d_versus_waitforfinalefix`** (Harry): arregla a los infectados trabados en "Esperando a que empiece el
+  final".
+- `lef_aliases`: `!marcar`, `!conexion`/`!red`, `!melee`.
 ## 2026-12-13
 
 De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que se suicidan, y mapas.

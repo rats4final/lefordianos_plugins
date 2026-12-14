@@ -80,6 +80,13 @@ Silvers. Algunas que los jugadores van a notar:
   de reportes de Discord con el mapa, la hora y el puntaje, así los admins lo encuentran.
 - **Novedades** (`lef_news`): después de una actualización, cada jugador ve lo nuevo una vez en el chat;
   `!novedades` lo muestra otra vez. El mismo texto va a Discord.
+- **`!marcar`** (`l4d2_item_hint`, también Shift+E o el comando de voz "Mira"): marca un arma, objeto, lugar, la
+  witch o un compañero para que tu equipo lo vea brillar.
+- **Avisos de conexión** (`lef_net_warn`): si tu conexión sigue perdiendo datos o con lag, te avisa en privado
+  qué pasa y cómo arreglarlo; `!conexion` muestra tus números.
+- **Las mismas armas al azar para los dos equipos** (`lef_weapon_spawns`).
+- **Las pastillas que te pasan no te cambian el arma** (`l4d2_pickup`), ni recoger un arma cuerpo a cuerpo
+  (`!melee` para cambiarlo).
 - **El lugar de un habitual lo espera si se le cierra el juego** (`lef_crash_slots`): por 5 minutos nadie más puede ocuparlo.
 - **Top 10 en la página de bienvenida** (MOTD), actualizado después de cada mapa (`lef_ranks`).
 - **`!votes`**: la pantalla de votación del propio juego para:
@@ -152,6 +159,9 @@ su config:
 - **Bots sobrevivientes**: reciben 15% menos daño de los jugadores infectados.
 - **Todas las armas cuerpo a cuerpo en todos los mapas**, con el escudo antidisturbios (en vanilla cada
   campaña tiene las suyas).
+- **Probabilidades de armas más parejas** (`lef_weapon_spawns`): los lugares al azar dan menos AK y
+  francotiradores militares y más MP5, SG552, Scout y AWP, y un cuarto de las escopetas de "cualquier nivel 2"
+  pasa a ser rifle. El tipo de arma de cada lugar sigue como en vanilla.
 - **Elecciones de juego de ZoneMod**:
   - sin bunny-hop, jockeys más ruidosos, orden fijo de aparición de infectados, sin spitter mientras hay
     tank;

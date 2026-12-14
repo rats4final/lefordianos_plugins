@@ -12,7 +12,7 @@ pinned in [`tools/refs.txt`](tools/refs.txt), so the setup can be rebuilt with o
 | Repo | Main author(s) | What we use it for |
 |---|---|---|
 | [L4D2-Competitive-Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) | Sir (SirPlease), with the Confogl Team, A1m`, Forgetest, Visor, Jahze, ProdigySim and the many contributors in its README | Most of the bug fixes and QoL plugins, ZoneMod stripper configs, extensions (sourcescramble, collisionhook, actions, builtinvotes) |
-| [L4D1_2-Plugins](https://github.com/fbef0102/L4D1_2-Plugins) | Harry Potter (fbef0102) | `l4d_afk_commands`, `gamemode-based_configs`, mission manager/ACS, many fixes |
+| [L4D1_2-Plugins](https://github.com/fbef0102/L4D1_2-Plugins) | Harry Potter (fbef0102) | `l4d_afk_commands`, `gamemode-based_configs`, `!marcar` (`l4d2_item_hint`, with BHaType and fdxx), mission manager/ACS, many fixes |
 | [Game-Private_Plugin](https://github.com/fbef0102/Game-Private_Plugin) | Harry Potter (fbef0102) | Server tutorials (Stripper, l4dtoolz, tickrate) |
 | [MoYu_Server_Stupid_Plugins](https://github.com/Target5150/MoYu_Server_Stupid_Plugins) | Forgetest (Target5150) and contributors | Fixes; ideas for `lef_score_info` |
 | [Left4DHooks](https://github.com/SilvDev/Left4DHooks) | Silvers (SilverShot) | The library almost every plugin uses |
@@ -85,6 +85,9 @@ Kept unchanged in [`alliedmodders/`](alliedmodders/), one folder per author.
 | `discord_server_status` (patched) | Discord Server Status by Haze_of_dream |
 | `l4d2_santa_hats` (patched) | L4D2 Santa Hats by CyberZoio; hat model B.M.O.C. by Valve (TF2), prepared by Noel TF2 ([GameBanana 206125](https://gamebanana.com/mods/206125)) |
 | `lef_crash_slots` (ours, the idea) | Crash Reserved Slots (`crash_slots`) by steeg: keeping a crasher's spot, and which disconnect reasons mean a crash |
+| `lef_net_warn` | Nothing copied; the idea came from asking friends for `net_graph` screenshots |
+| `lef_weapon_spawns` | T1 Weapon Spawn Variety (`l4d2_weapon_spawn_variety`) by Sir: same guns in both halves, fixed tier 1 spots as pools |
+| `l4d2_pickup` (patched) | L4D2 Pick-up Changes by Sir and A1m` (competitive repo) |
 | `lef_tank_help` | Uses the pass of Harry Potter's `l4d_tank_pass` and the control bars of `l4d_tank_control_eq` |
 | `lef_tanktime` | Port of Tank!Time! by Merc1less: its game rules, map data, Stripper map changes and VScript changes. Spanish phrases partly from Torpedo's translation |
 

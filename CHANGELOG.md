@@ -5,6 +5,24 @@
 What was built, by date. Details and reasons are
 in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](docs/BENEFITS.md).
 
+
+## 2026-12-14
+
+- **`!marcar`** (Harry's `l4d2_item_hint`): mark guns, items, places, the witch and teammates with Shift+E, the
+  "Look" vocalize or `!mark`/`!marcar`. Survivors can't mark special infected (owner's choice: it would show
+  them through walls); infected mark with Shift+E too (plain Shift is walking). Spanish phrases ours.
+- **`lef_net_warn`** (new): private warning when a player's packet loss, choke or ping stays bad for most of
+  a minute, with the usual fix and the `/rendimiento` link (found from the `hostfile`); `!conexion`/`sm_net`,
+  `sm_net_all` for admins.
+- **`lef_weapon_spawns`** (new, from Sir's `l4d2_weapon_spawn_variety`): random gun spots give the second half
+  what the first half had; first-half rolls re-weighted inside each kind of gun (defaults: fewer AK and
+  military sniper, more MP5/SG552/Scout/AWP; 25% of tier 2 shotguns on `tier2_any` spots become rifles); fixed
+  T1 SMG/shotgun spots become pools; CS guns precached on map start; spot counts kept. Kills per gun from our
+  logs (403 games) in its README.
+- **`l4d2_pickup`** (our Spanish copy of ZoneMod's): passed pills and picked-up melee don't switch the gun
+  (`pickup_switch_flags 3`); the incap pick-up interruptions are off (`pickup_incap_flags 0`, vanilla).
+- **`l4d_versus_waitforfinalefix`** (Harry): fixes infected stuck on "Waiting for the finale to begin".
+- `lef_aliases`: `!marcar`, `!conexion`/`!red`, `!melee`.
 ## 2026-12-13
 
 From the owner's night with friends: passing the tank "didn't work", griefers killing themselves, and maps.

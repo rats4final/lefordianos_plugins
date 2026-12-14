@@ -525,6 +525,34 @@ Qué significa para nosotros:
 - Plan: seguir con el servidor de L4D2 normal; cuando salga Outbreak, correr un servidor de prueba al lado y
   cambiar solo cuando Left4DHooks y las extensiones que usamos estén listas.
 
+### Lluvia de ideas con el dueño (2026-12-14)
+
+- **Hecho el mismo día:** `!marcar` (`l4d2_item_hint`), `lef_net_warn`, `lef_weapon_spawns` (mismas armas en las
+  dos mitades + probabilidades más parejas), `l4d2_pickup` (no cambia el arma), `l4d_versus_waitforfinalefix`.
+- **Le gustaron, para después:** un resumen de cada mapa en Discord (puntaje, MVP, daño al tank, datos
+  chistosos: las piezas existen, y ya podemos publicar en Discord); "jugadas de la noche" en la página de
+  demos (anotar el minuto de un skeet, un tank muerto rápido o un quad cap, y listarlo junto a la demo).
+- **Ofrecido, no elegido (por ahora):** `!faltan` (pedir jugadores en Discord), un aviso en Discord cuando
+  arranca la noche, una página por jugador, logros del grupo, sugerir equipos parejos tras un mapa muy
+  desparejo, consejos para nuevos, un reporte nocturno para el admin, un vigilante para un servidor colgado;
+  los plugins `l4d_forcefinalestart_fix` (el final de Dead Center 4 / The Passing 3 que nunca arranca si un
+  superviviente quedó fuera del ascensor: recomendado), `l4d_finale_stage_fix`, `l4d2_reload_fix`,
+  `temphealthfix`, `l4d_witch_bash_wandering`, `l4d_witch_behind_fix`, `physics_object_pushfix`, `fix_engine`,
+  `finalefix`, `l4dffannounce`, `l4d_witch_damage_announce`, AFK a espectador, `l4d_kickloadstuckers`,
+  `l4d_drop`, `noteam_nudging`, `l4d2_team_kill_reactions`, `savechat`, `l4d2_cs_kill_hud`.
+- **Revisado y corregido:** `hunter_growl_sound_fix` es sobre el micrófono que hace gruñir a los infectados; el
+  `l4d2_voice_mechanics_fix` de ZoneMod (ya lo tenemos) lo cubre. `l4d_rock_lagcomp` es compensación de lag
+  para *dispararle* a las rocas del tank, con sus propios valores de daño (solo NeoMod): cambio de balance, no
+  se agregó.
+- **Arreglos chicos de Stripper de NeoMod / AceMod** (contados el 2026-12-14 contra ZoneMod, mapas oficiales):
+  NeoMod tiene ~300 entradas que ZoneMod no tiene en 37 mapas, AceMod ~160 en 27. Por tipo: objetos para
+  cubrirse (NeoMod 122), cambios de autos y contenedores que el tank golpea (24: menos o movidos), arreglos de
+  "molestias" (22: paredes invisibles donde los supervivientes se traban, tablas rompibles, una puerta que abre
+  al revés), cambios de rutas y saferooms (ya en `docs/MAPS.md`), escaleras para infectados (15), lugares de
+  trampa bloqueados (10: pararse en carpas, setos, un bus). Vale la pena tomar: las paredes invisibles contra
+  trabarse, las escaleras de infectados y los bloqueos de trampas; no los objetos ni los autos (cambian la
+  sensación y el balance de los mapas).
+
 ## Más adelante
 
 - **Expulsiones más amables para configs de rendimiento** (idea, 2026-11-08): `cl_survivor_light_enable 0`,
@@ -579,6 +607,10 @@ Qué significa para nosotros:
 
 ## Hecho
 
+- **Marcar, avisos de conexión, armas** (2026-12-14, de la lluvia de ideas): `!marcar` (`l4d2_item_hint`, sin
+  marcar infectados especiales), `lef_net_warn`, `lef_weapon_spawns` (mismas armas en las dos mitades,
+  probabilidades más parejas: cambio de balance elegido a propósito), `l4d2_pickup` (parchado, en español),
+  `l4d_versus_waitforfinalefix`. Todavía no probado con jugadores.
 - **Atajos, reportes, novedades, votar revivir** (2026-12-13, más tarde el mismo día, elegidos por el dueño):
   `lef_aliases` (atajos en español/inglés, `!atajos`), `lef_reports` (`!bug` / `!idea` al foro de Discord),
   `lef_news` (novedades una vez en el chat, `!novedades`; el texto sale de `docs/NEWS.es.md`), la votación

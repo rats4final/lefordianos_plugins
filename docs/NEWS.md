@@ -8,8 +8,12 @@ How it's written: one `## YYYY-MM-DD` section per update, newest on top, a few l
 (`tools/discord_news.py --dry-run` shows how it will look). Only the Spanish file
 ([NEWS.es.md](NEWS.es.md)) is posted; this English copy is for the repo.
 
-## 2026-12-13 (3)
+## 2026-12-14
 
+- **`!marcar`**: look at a gun, a medkit, a place or the witch and type `!marcar` (or Shift+E, or the "Look" vocalize): your team sees it glow and it shows in chat.
+- **The same guns for both teams**: where the first team found an AK, the second does too. Rare guns (MP5, SG552, Scout, AWP) show up a bit more, and the AK, tier 2 shotguns and military sniper a bit less.
+- **Your gun no longer switches** when someone passes you pills or you pick up a melee weapon (`!melee` if you prefer it does).
+- **If your connection is bad** (losing packets or a high ping), the server tells you privately what's wrong and how to fix it. `!conexion` shows your numbers any time.
 - **If you're a regular and your game crashes, your spot waits for you for 5 minutes**: even if the server fills up, no outsider can take it while you come back. Chat tells everyone when it happens.
 
 ## 2026-12-13 (2)

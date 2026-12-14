@@ -473,6 +473,32 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
 - Plan: keep the normal L4D2 server; when Outbreak ships, run a test server next to it and switch only
   when Left4DHooks and the extensions we use are ready.
 
+### Brainstorm with the owner (2026-12-14)
+
+- **Built the same day:** `!marcar` (`l4d2_item_hint`), `lef_net_warn`, `lef_weapon_spawns` (same guns in both
+  halves + gentler odds), `l4d2_pickup` (no gun switch), `l4d_versus_waitforfinalefix`.
+- **Liked, for later:** a recap of each map in Discord (score, MVP, tank damage, funny stats: the pieces exist,
+  and we can post to Discord now); "plays of the night" on the demos page (note the minute of a skeet, a fast
+  tank kill or a quad cap, and list it next to that map's demo).
+- **Offered, not taken (for now):** `!faltan` (ask Discord for players), a Discord ping when the night starts,
+  a web page per player, group achievements, suggesting balanced teams after a lopsided map, tips for new
+  players, a nightly admin report, a watchdog for a frozen server; plugins `l4d_forcefinalestart_fix`
+  (Dead Center 4 / The Passing 3 finale never starting if a survivor stayed out of the elevator: recommended),
+  `l4d_finale_stage_fix`, `l4d2_reload_fix`, `temphealthfix`, `l4d_witch_bash_wandering`, `l4d_witch_behind_fix`,
+  `physics_object_pushfix`, `fix_engine`, `finalefix`, `l4dffannounce`, `l4d_witch_damage_announce`, AFK to
+  spectator, `l4d_kickloadstuckers`, `l4d_drop`, `noteam_nudging`, `l4d2_team_kill_reactions`, `savechat`,
+  `l4d2_cs_kill_hud`.
+- **Checked and corrected:** `hunter_growl_sound_fix` is about the mic making infected growl; ZoneMod's
+  `l4d2_voice_mechanics_fix` (already ours) covers it. `l4d_rock_lagcomp` is lag compensation for *shooting*
+  tank rocks, with its own damage values (NeoMod only): a balance change, not added.
+- **NeoMod / AceMod small Stripper fixes** (counted 2026-12-14 against ZoneMod, official maps): NeoMod has ~300
+  entries ZoneMod lacks on 37 maps, AceMod ~160 on 27. By kind: cover props (NeoMod 122), hittable changes
+  (24: fewer or moved cars and dumpsters), "nuisance" fixes (22: clips where survivors get stuck, breakable
+  boards, a door that opens the other way), route and saferoom reworks (already in `docs/MAPS.md`), infected
+  ladders (15), exploit spots blocked (10: standing on tents, hedges, a bus). Worth taking: the stuck-spot
+  clips, infected ladders and exploit blocks; not the props or hittables (they change the maps' feel and
+  balance).
+
 ## Later
 
 - **Friendlier kicks for performance configs** (idea, 2026-11-08): `cl_survivor_light_enable 0`,
@@ -526,6 +552,10 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
 
 ## Done
 
+- **Marking, connection warnings, guns** (2026-12-14, from the brainstorm): `!marcar` (`l4d2_item_hint`, no
+  marking special infected), `lef_net_warn`, `lef_weapon_spawns` (same guns in both halves, gentler odds:
+  a balance change chosen on purpose), `l4d2_pickup` (patched, Spanish), `l4d_versus_waitforfinalefix`.
+  Not yet tested with players.
 - **Shortcuts, reports, news, revive vote** (2026-12-13, later the same day, owner's picks):
   `lef_aliases` (Spanish/English shortcuts, `!atajos`), `lef_reports` (`!bug` / `!idea` to the Discord
   forum), `lef_news` (update news once in chat, `!novedades`; text from `docs/NEWS.md`), the revive vote

@@ -109,6 +109,8 @@ cuáles son nuevos, y qué se registró justo antes de un crash.
 | `!bug` / `!idea` a Discord: el webhook del foro (es una contraseña: en `cfg/secrets_server.cfg`), espera, etiquetas | `cfg/sourcemod/lef_reports.cfg` |
 | Novedades en el juego: prendido/apagado, demora (el texto sale de `docs/NEWS.es.md`) | `cfg/sourcemod/lef_news.cfg` |
 | Lugares guardados: minutos que se guarda el lugar del habitual que crasheó, solo habituales, lugares del servidor (`0` = preguntarle al juego) | `cfg/sourcemod/lef_crash_slots.cfg` |
+| Avisos de conexión: límites de datos perdidos, choke y ping, espera, link a la guía | `cfg/sourcemod/lef_net_warn.cfg` |
+| Armas: mismas armas en las dos mitades, probabilidades dentro de cada tipo (volver a vanilla: `lef_weapons_weights 0`, `lef_weapons_t1_pools 0`) | `cfg/sourcemod/lef_weapon_spawns.cfg` (ver [su README](../../plugins/lef_weapon_spawns/README.es.md)) |
 | Página del top 10 para el MOTD | `lef_ranks_web_file` en `cfg/sourcemod/lef_ranks.cfg` |
 | Mensaje de estado en Discord (webhook, dirección para entrar) | `sm_discordstatus_webhook`, `sm_discordstatus_address` con `sm_cvar` en `cfg/secrets_server.cfg` (ver [su README](../../plugins/discord_server_status/README.es.md)) |
 | Gorros de Navidad (apagar después de las fiestas) | `sm_cvar l4d2_santahat_enable 0` en `cfg/lefordianos/custom.cfg` (ver [su README](../../plugins/l4d2_santa_hats/README.es.md)) |

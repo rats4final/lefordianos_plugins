@@ -243,3 +243,13 @@ Later the owner asked for the crash slots after all, built our way: `lef_crash_s
 the reasons steeg's plugin learned (including caching the SteamID at authorization, because "No Steam
 logon" hides it at disconnect) but counts spots from its own cvar or the game's limit, since `sv_maxplayers`
 is -1 on this server. Holds expire by clock, checked when someone joins, because an empty server doesn't tick.
+
+**2026-12-14.** A brainstorm with the owner turned into five additions the same day: `!marcar`, connection
+warnings, the same guns in both halves with gentler odds, no gun switch on passed pills, and a finale fix for
+custom maps. Two plugins I had described from memory were wrong once read: `hunter_growl_sound_fix` is about the
+microphone making infected growl (already handled by ZoneMod's voice mechanics fix), and `l4d_rock_lagcomp` is
+about shooting rocks, not being hit by them. The gun odds came from data: our own logs (403 games) count kills
+per gun, and the AK, SPAS, auto shotgun and military sniper dominate while the Counter-Strike guns barely
+exist. The plugin keeps the kind of gun the game chose on each spot (only which rifle, which sniper), because
+we don't know the game's own odds between kinds and forcing ours could have filled maps with snipers. Survivors
+can't mark special infected: it would be a 10-second wallhack.

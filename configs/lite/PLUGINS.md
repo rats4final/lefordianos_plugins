@@ -414,6 +414,31 @@ These fix engine/game bugs and keep the vanilla behaviour the game *meant* to ha
   *ES: (nuestro) cuando a un habitual (de la lista o admin) se le cierra el juego (o lo saca Steam), su lugar queda guardado 5
   minutos; mientras tanto, a otro que ocuparía el último lugar libre se le rechaza. Idea del `crash_slots`
   de steeg. Agregado el 2026-12-13.*
+- [x] **Ours** `lef_net_warn`: tells a player privately when their connection keeps losing packets, choking
+      or lagging, what usually fixes it, and the `/rendimiento` guide; `!conexion` shows your numbers,
+      `sm_net_all` everyone's (admins). *Added 2026-12-14.*
+  *ES: (nuestro) le avisa en privado a un jugador cuando su conexión sigue perdiendo datos, con choke o con
+  lag, qué suele arreglarlo y la guía `/rendimiento`; `!conexion` muestra tus números. Agregado el 2026-12-14.*
+- [x] **Ours** `lef_weapon_spawns`: the second half gets the first half's random guns; random spots re-rolled
+      with gentler odds inside each kind (fewer AKs, military snipers; more MP5, SG552, Scout, AWP), a quarter of
+      tier 2 shotguns on "any tier 2" spots become rifles. **Balance change chosen on purpose** (owner
+      2026-12-14). Based on Sir's `l4d2_weapon_spawn_variety`. *Added 2026-12-14.*
+  *ES: (nuestro) la segunda mitad recibe las armas al azar de la primera; los lugares al azar tiran con
+  probabilidades más parejas dentro de cada tipo (menos AK y francotirador militar; más MP5, SG552, Scout, AWP).
+  **Cambio de balance elegido a propósito.** Agregado el 2026-12-14.*
+- [x] **Our patched copy** `l4d2_pickup` (Sir, A1m`, ZoneMod): passed pills or a picked-up melee don't switch
+      your gun (`!melee` turns melee switching back on); the "pick-up cut by spit/tank" part is off.
+  *ES: las pastillas que te pasan o un arma cuerpo a cuerpo que recoges no te cambian el arma en la mano
+  (`!melee` lo vuelve a activar); la parte de cortar el levantar por ácido/tank está apagada.*
+- [x] **Harry** `l4d2_item_hint`: `!marcar` (or Shift+E, or the "Look" vocalize) marks a gun, item, place, the
+      witch or a teammate for your team, with a glow, an on-screen hint and a chat line. Survivors can't mark
+      special infected (it would show them through walls). Spanish phrases ours. *Added 2026-12-14.*
+  *ES: `!marcar` (o Shift+E, o el comando de voz "Mira") marca un arma, objeto, lugar, la witch o un compañero
+  para tu equipo. Los supervivientes no pueden marcar infectados especiales. Agregado el 2026-12-14.*
+- [x] **Harry** `l4d_versus_waitforfinalefix`: infected stuck on "Waiting for the finale to begin" in the
+      second half (some custom maps) can spawn again; `sm_fix_wff` for admins.
+  *ES: los infectados trabados en "Esperando a que empiece el final" en la segunda mitad (algunos mapas
+  custom) pueden volver a aparecer.*
 - [x] **Harry** `gamemode-based_configs`: runs `cfg/sourcemod/gamemode_cvars/<mode>.cfg` on map start
       and whenever the game mode changes (`versus.cfg`, `coop.cfg`, `realism.cfg`, `mutation12.cfg`...).
       Per-mode settings without confogl. **Note:** it doesn't undo a mode's settings, so every mode

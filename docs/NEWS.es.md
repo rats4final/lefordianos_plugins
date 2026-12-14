@@ -8,8 +8,12 @@ líneas que empiezan con `-`. `tools/update_server.py` publica las secciones nue
 actualización que pasó la prueba (`tools/discord_news.py --dry-run` muestra cómo se verá). La
 versión en inglés ([NEWS.md](NEWS.md)) es solo para el repo y no se publica.
 
-## 2026-12-13 (3)
+## 2026-12-14
 
+- **`!marcar`**: mira un arma, un botiquín, un lugar o a la witch y escribe `!marcar` (o Shift+E, o el comando de voz "Mira"): tu equipo lo ve brillar y sale en el chat.
+- **Las mismas armas para los dos equipos**: donde el primer equipo encontró una AK, el segundo también. Además las armas raras (MP5, SG552, Scout, AWP) salen un poco más y la AK, las escopetas de nivel 2 y el francotirador militar un poco menos.
+- **Ya no te cambia el arma** cuando te pasan pastillas o recoges un arma cuerpo a cuerpo (`!melee` si prefieres que sí).
+- **Si tu conexión anda mal** (pierde datos o tienes mucho ping), el servidor te avisa en privado qué pasa y cómo arreglarlo. `!conexion` te muestra tus números cuando quieras.
 - **Si eres de los habituales y se te cierra el juego, tu lugar te espera 5 minutos**: aunque el servidor se llene, nadie de afuera puede ocuparlo mientras vuelves a entrar. El chat avisa a todos cuando pasa.
 
 ## 2026-12-13 (2)

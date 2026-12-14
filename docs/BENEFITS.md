@@ -75,6 +75,12 @@ Silvers. Some players will notice:
   the Discord reports forum with the map, time and score, so the admins can find it.
 - **What's new** (`lef_news`): after an update, each player sees the news once in chat; `!novedades`
   shows them again. The same text goes to Discord.
+- **`!marcar`** (`l4d2_item_hint`, also Shift+E or the "Look" vocalize): mark a gun, item, place, the witch or a
+  teammate so your team sees it glow.
+- **Connection warnings** (`lef_net_warn`): if your connection keeps losing packets or lagging, you're told
+  privately what's wrong and how to fix it; `!conexion` shows your numbers.
+- **The same random guns for both teams** (`lef_weapon_spawns`).
+- **Passed pills don't switch your gun** (`l4d2_pickup`), nor does picking up a melee weapon (`!melee` to change).
 - **A regular's spot waits if their game crashes** (`lef_crash_slots`): for 5 minutes nobody else can take it.
 - **Top 10 in the welcome page** (MOTD), updated after every map (`lef_ranks`).
 - **`!votes`**: the game's own vote screen for:
@@ -138,6 +144,9 @@ These change vanilla, so they're listed honestly. Each can be turned off in `PLU
 - **Tank and witch chance**: tank 60%, witch 50% per map, the same for both teams (vanilla uses its own odds).
 - **Survivor bots**: take 15% less damage from infected players.
 - **Every melee weapon on every map**, riot shield included (vanilla gives each campaign its own set).
+- **Gentler gun odds** (`lef_weapon_spawns`): random spots give fewer AKs and military snipers and more MP5,
+  SG552, Scout and AWP, and a quarter of the "any tier 2" shotguns become rifles. The kind of gun on each spot
+  stays vanilla.
 - **ZoneMod gameplay picks**:
   - no bunny-hopping, louder jockeys, fixed SI spawn order, no spitter while a tank is up;
   - SI regain health when they despawn;

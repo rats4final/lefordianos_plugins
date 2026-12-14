@@ -12,7 +12,7 @@ en [`tools/refs.txt`](tools/refs.txt), así todo se puede rearmar con un solo co
 | Repo | Autor(es) principal(es) | Para qué lo usamos |
 |---|---|---|
 | [L4D2-Competitive-Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) | Sir (SirPlease), con el Confogl Team, A1m`, Forgetest, Visor, Jahze, ProdigySim y los muchos colaboradores de su README | La mayoría de las correcciones y plugins de comodidad, configs de stripper de ZoneMod, extensiones (sourcescramble, collisionhook, actions, builtinvotes) |
-| [L4D1_2-Plugins](https://github.com/fbef0102/L4D1_2-Plugins) | Harry Potter (fbef0102) | `l4d_afk_commands`, `gamemode-based_configs`, mission manager/ACS, muchas correcciones |
+| [L4D1_2-Plugins](https://github.com/fbef0102/L4D1_2-Plugins) | Harry Potter (fbef0102) | `l4d_afk_commands`, `gamemode-based_configs`, `!marcar` (`l4d2_item_hint`, con BHaType y fdxx), mission manager/ACS, muchas correcciones |
 | [Game-Private_Plugin](https://github.com/fbef0102/Game-Private_Plugin) | Harry Potter (fbef0102) | Tutoriales de servidor (Stripper, l4dtoolz, tickrate) |
 | [MoYu_Server_Stupid_Plugins](https://github.com/Target5150/MoYu_Server_Stupid_Plugins) | Forgetest (Target5150) y colaboradores | Correcciones; ideas para `lef_score_info` |
 | [Left4DHooks](https://github.com/SilvDev/Left4DHooks) | Silvers (SilverShot) | La librería que usa casi todo plugin |
@@ -85,6 +85,9 @@ Guardados sin cambios en [`alliedmodders/`](alliedmodders/), una carpeta por aut
 | `discord_server_status` (parchado) | Discord Server Status de Haze_of_dream |
 | `l4d2_santa_hats` (parchado) | L4D2 Santa Hats de CyberZoio; modelo del gorro B.M.O.C. de Valve (TF2), preparado por Noel TF2 ([GameBanana 206125](https://gamebanana.com/mods/206125)) |
 | `lef_crash_slots` (nuestro, la idea) | Crash Reserved Slots (`crash_slots`) de steeg: guardar el lugar del que crashea, y qué motivos de desconexión son un crash |
+| `lef_net_warn` | Nada copiado; la idea viene del pedido de capturas de `net_graph` a los amigos |
+| `lef_weapon_spawns` | T1 Weapon Spawn Variety (`l4d2_weapon_spawn_variety`) de Sir: mismas armas en las dos mitades y lugares fijos de nivel 1 como grupos |
+| `l4d2_pickup` (parchado) | L4D2 Pick-up Changes de Sir y A1m` (repo competitivo) |
 | `lef_tank_help` | Usa el pase de `l4d_tank_pass` de Harry Potter y las barras de control de `l4d_tank_control_eq` |
 | `lef_tanktime` | Port del Tank!Time! de Merc1less: sus reglas de juego, datos de mapas, cambios de mapas de Stripper y cambios de VScripts. Frases en español en parte de la traducción de Torpedo |
 

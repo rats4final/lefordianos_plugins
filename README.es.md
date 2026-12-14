@@ -46,6 +46,8 @@ Cada documento tiene su versión en español al lado (`*.es.md`); el selector de
 | [`lef_reports`](plugins/lef_reports/README.es.md) | `!bug` / `!idea` desde el juego al foro de reportes de Discord, con mapa, hora y puntaje. |
 | [`lef_news`](plugins/lef_news/README.es.md) | Cada jugador ve una vez en el chat las novedades de la última actualización; `!novedades`. |
 | [`lef_crash_slots`](plugins/lef_crash_slots/README.es.md) | Guarda 5 minutos el lugar de quien crasheó, para que nadie se lo quite mientras vuelve a abrir el juego. |
+| [`lef_net_warn`](plugins/lef_net_warn/README.es.md) | Le avisa en privado a un jugador cuando su conexión sigue perdiendo datos, con choke o con lag, con el arreglo y la guía; `!conexion`. |
+| [`lef_weapon_spawns`](plugins/lef_weapon_spawns/README.es.md) | Las mismas armas al azar en las dos mitades; probabilidades más parejas entre armas del mismo tipo (menos AK, más MP5). |
 | [`lef_map_cvars`](plugins/lef_map_cvars/README.es.md) | Ajustes del juego para mapas sueltos, que vuelven en los demás (The Park: las pastillas se quedan como pastillas, sin "mapa de los botiquines"). |
 | [`lef_tanktime`](plugins/lef_tanktime/README.es.md) | La mutación Taaannnk!! (mutation19) en versus: port del Tank!Time! de Merc1less con Left4DHooks; no hace nada en otros modos. |
 | [`lef_mode_plugins`](plugins/lef_mode_plugins/README.es.md) | Apaga plugins mientras un modo de juego está activo (los de tank/jefes de versus en mutation19). |
@@ -57,6 +59,7 @@ Cada documento tiene su versión en español al lado (`*.es.md`); el selector de
 | [`l4d_tank_pass`](plugins/l4d_tank_pass/README.es.md) | Copia parchada del pase de tank de Harry Potter: la votación "elegir el tank" funciona, y pasar no gasta una barra de control. |
 | [`discord_server_status`](plugins/discord_server_status/README.es.md) | Copia parchada del estado en Discord de Haze_of_dream: un mensaje con el mapa, los jugadores y el puntaje, en español, sin el webhook en git. |
 | [`l4d2_santa_hats`](plugins/l4d2_santa_hats/README.es.md) | Copia parchada de los gorros de Santa de CyberZoio para las fiestas: chat y menús en español en vez de portugués |
+| [`l4d2_pickup`](plugins/l4d2_pickup/README.es.md) | Copia parchada de los cambios al recoger de ZoneMod: las pastillas que te pasan o un arma cuerpo a cuerpo no te cambian el arma; mensaje en español |
 | [`l4d_thirdpersonshoulderblock`](plugins/l4d_thirdpersonshoulderblock/README.es.md) | Copia parchada del bloqueo de tercera persona del repo competitivo: le dice al jugador por qué lo pasaron a espectadores y cómo volver. |
 
 ## Compilar
