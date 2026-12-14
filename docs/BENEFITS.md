@@ -80,7 +80,7 @@ Silvers. Some players will notice:
 - **Connection warnings** (`lef_net_warn`): if your connection keeps losing packets or lagging, you're told
   privately what's wrong and how to fix it; `!conexion` shows your numbers.
 - **The same random guns for both teams** (`lef_weapon_spawns`).
-- **Passed pills don't switch your gun** (`l4d2_pickup`), nor does picking up a melee weapon (`!melee` to change).
+- **Passed pills don't switch your gun** (`l4d2_pickup`).
 - **A regular's spot waits if their game crashes** (`lef_crash_slots`): for 5 minutes nobody else can take it.
 - **Top 10 in the welcome page** (MOTD), updated after every map (`lef_ranks`).
 - **`!votes`**: the game's own vote screen for:

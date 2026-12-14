@@ -19,10 +19,12 @@ in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](d
   military sniper, more MP5/SG552/Scout/AWP; 25% of tier 2 shotguns on `tier2_any` spots become rifles); fixed
   T1 SMG/shotgun spots become pools; CS guns precached on map start; spot counts kept. Kills per gun from our
   logs (403 games) in its README.
-- **`l4d2_pickup`** (our Spanish copy of ZoneMod's): passed pills and picked-up melee don't switch the gun
-  (`pickup_switch_flags 3`); the incap pick-up interruptions are off (`pickup_incap_flags 0`, vanilla).
+- **`l4d2_pickup`** (our patched copy of ZoneMod's, 1.2.3-lef2): passed pills don't switch the gun
+  (`pickup_switch_flags 2`); melee pick-ups stay vanilla and the per-player `!secondary` toggle is removed
+  (owner: pills only); the incap pick-up interruptions are off (`pickup_incap_flags 0`, vanilla).
 - **`l4d_versus_waitforfinalefix`** (Harry): fixes infected stuck on "Waiting for the finale to begin".
-- `lef_aliases`: `!marcar`, `!conexion`/`!red`, `!melee`.
+- `lef_aliases`: `!marcar`, `!conexion`/`!red`.
+
 ## 2026-12-13
 
 From the owner's night with friends: passing the tank "didn't work", griefers killing themselves, and maps.

@@ -426,10 +426,11 @@ These fix engine/game bugs and keep the vanilla behaviour the game *meant* to ha
   *ES: (nuestro) la segunda mitad recibe las armas al azar de la primera; los lugares al azar tiran con
   probabilidades más parejas dentro de cada tipo (menos AK y francotirador militar; más MP5, SG552, Scout, AWP).
   **Cambio de balance elegido a propósito.** Agregado el 2026-12-14.*
-- [x] **Our patched copy** `l4d2_pickup` (Sir, A1m`, ZoneMod): passed pills or a picked-up melee don't switch
-      your gun (`!melee` turns melee switching back on); the "pick-up cut by spit/tank" part is off.
-  *ES: las pastillas que te pasan o un arma cuerpo a cuerpo que recoges no te cambian el arma en la mano
-  (`!melee` lo vuelve a activar); la parte de cortar el levantar por ácido/tank está apagada.*
+- [x] **Our patched copy** `l4d2_pickup` (Sir, A1m`, ZoneMod): passed pills don't switch your gun. Melee
+      pick-ups stay vanilla (owner's choice, the `!secondary` toggle is removed); the "pick-up cut by
+      spit/tank" part is off.
+  *ES: las pastillas que te pasan no te cambian el arma en la mano. Recoger un arma cuerpo a cuerpo sigue como
+  en vanilla (elección del dueño); la parte de cortar el levantar por ácido/tank está apagada.*
 - [x] **Harry** `l4d2_item_hint`: `!marcar` (or Shift+E, or the "Look" vocalize) marks a gun, item, place, the
       witch or a teammate for your team, with a glow, an on-screen hint and a chat line. Survivors can't mark
       special infected (it would show them through walls). Spanish phrases ours. *Added 2026-12-14.*
@@ -725,8 +726,8 @@ carpeta de repo); **AM** = `from_alliedmodders`. `dhooks` ya viene incluido en S
 > valores por defecto de cada plugin.*
 
 **Survivors · Supervivientes**
-- [ ] `optional/l4d2_pickup`: picking up pills/melee doesn't switch your weapon; pick-ups get interrupted when incapped by spit/tank.
-  *ES: agarrar pastillas/cuerpo a cuerpo no te cambia el arma; recoger se interrumpe si te derriba el ácido o el tank.*
+- [x] `optional/l4d2_pickup`: in use as our patched copy (pills only, see above).
+  *ES: en uso como copia parchada nuestra (solo pastillas, ver arriba).*
 - [ ] `optional/l4dhots`: pills and adrenaline heal over time instead of instantly.
   *ES: las pastillas y la adrenalina curan de a poco en vez de al instante.*
 - [ ] `optional/starting_items`: everyone starts each round with items.

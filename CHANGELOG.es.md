@@ -22,12 +22,14 @@ están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores es
   de nivel 2 en lugares `tier2_any` pasan a rifle); los lugares fijos de subfusil/escopeta de nivel 1 pasan a
   grupos; las armas de CS se precargan al empezar el mapa; se mantiene la cantidad de cada lugar. Las muertes
   por arma de nuestros logs (403 partidas) están en su README.
-- **`l4d2_pickup`** (nuestra copia en español del de ZoneMod): las pastillas que te pasan y el arma cuerpo a
-  cuerpo que recoges no te cambian el arma (`pickup_switch_flags 3`); los cortes al levantar a un compañero
-  están apagados (`pickup_incap_flags 0`, vanilla).
+- **`l4d2_pickup`** (nuestra copia parchada del de ZoneMod, 1.2.3-lef2): las pastillas que te pasan no te
+  cambian el arma (`pickup_switch_flags 2`); recoger un arma cuerpo a cuerpo sigue como en vanilla y se quitó
+  el `!secondary` de cada jugador (el dueño: solo las pastillas); los cortes al levantar a un compañero están
+  apagados (`pickup_incap_flags 0`, vanilla).
 - **`l4d_versus_waitforfinalefix`** (Harry): arregla a los infectados trabados en "Esperando a que empiece el
   final".
-- `lef_aliases`: `!marcar`, `!conexion`/`!red`, `!melee`.
+- `lef_aliases`: `!marcar`, `!conexion`/`!red`.
+
 ## 2026-12-13
 
 De la noche del dueño con amigos: pasar el tank "no funcionaba", griefers que se suicidan, y mapas.

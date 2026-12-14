@@ -85,8 +85,7 @@ Silvers. Algunas que los jugadores van a notar:
 - **Avisos de conexión** (`lef_net_warn`): si tu conexión sigue perdiendo datos o con lag, te avisa en privado
   qué pasa y cómo arreglarlo; `!conexion` muestra tus números.
 - **Las mismas armas al azar para los dos equipos** (`lef_weapon_spawns`).
-- **Las pastillas que te pasan no te cambian el arma** (`l4d2_pickup`), ni recoger un arma cuerpo a cuerpo
-  (`!melee` para cambiarlo).
+- **Las pastillas que te pasan no te cambian el arma** (`l4d2_pickup`).
 - **El lugar de un habitual lo espera si se le cierra el juego** (`lef_crash_slots`): por 5 minutos nadie más puede ocuparlo.
 - **Top 10 en la página de bienvenida** (MOTD), actualizado después de cada mapa (`lef_ranks`).
 - **`!votes`**: la pantalla de votación del propio juego para:

@@ -59,7 +59,7 @@ Every doc has a Spanish version next to it (`*.es.md`); the plugin picker is a s
 | [`l4d_tank_pass`](plugins/l4d_tank_pass/) | Patched copy of Harry Potter's tank pass: the "choose the tank" vote works, and a pass doesn't eat a control bar. |
 | [`discord_server_status`](plugins/discord_server_status/) | Patched copy of Haze_of_dream's Discord status: one message with the map, players and score, in Spanish, the webhook kept out of git. |
 | [`l4d2_santa_hats`](plugins/l4d2_santa_hats/) | Patched copy of CyberZoio's Santa hats for the holidays: Spanish chat and menus instead of Portuguese |
-| [`l4d2_pickup`](plugins/l4d2_pickup/) | Patched copy of ZoneMod's pick-up changes: passed pills or a picked-up melee don't switch your gun; Spanish message |
+| [`l4d2_pickup`](plugins/l4d2_pickup/) | Patched copy of ZoneMod's pick-up changes: passed pills don't switch your gun (melee stays vanilla) |
 | [`l4d_thirdpersonshoulderblock`](plugins/l4d_thirdpersonshoulderblock/) | Patched copy of the competitive repo's third person block: tells the player why they were moved to spectators and how to come back. |
 
 ## Building
