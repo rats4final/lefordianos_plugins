@@ -1,0 +1,31 @@
+"Phrases"
+{
+	"Warn Loss"
+	{
+		"es"		"{olive}[Conexión]{default} Tu conexión está perdiendo el {green}{1}%%{default} de los datos: los disparos y movimientos llegan tarde o no llegan. Casi siempre es el Wi-Fi: un cable, o acercarte al router, es lo que más ayuda."
+	}
+	"Warn Choke"
+	{
+		"es"		"{olive}[Conexión]{default} El servidor no alcanza a mandarte todo ({green}{1}%%{default} de choke). Escribe {green}rate 30000{default} en la consola, o usa el archivo de ajustes de la guía."
+	}
+	"Warn Ping"
+	{
+		"es"		"{olive}[Conexión]{default} Tu ping está alto ({green}{1} ms{default}): todo lo que haces llega tarde. Cierra descargas, streams o videos mientras juegas."
+	}
+	"Guide"
+	{
+		"es"		"{olive}[Conexión]{default} Guía corta: abre {green}{1}{default} en tu navegador."
+	}
+	"Check Command"
+	{
+		"es"		"{olive}[Conexión]{default} {green}!conexion{default} te muestra tus números cuando quieras."
+	}
+	"Your Net"
+	{
+		"es"		"{olive}[Conexión]{default} Ping {green}{1} ms{default}, datos perdidos {green}{2}%%{default}, choke {green}{3}%%{default}."
+	}
+	"All Good"
+	{
+		"es"		"{olive}[Conexión]{default} Tu conexión se ve bien."
+	}
+}

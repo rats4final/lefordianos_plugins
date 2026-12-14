@@ -1,0 +1,36 @@
+"Phrases"
+{
+	"Warn Loss"
+	{
+		"#format"	"{1:d}"
+		"en"		"{olive}[Connection]{default} Your connection is losing {green}{1}%%{default} of its data: shots and movement arrive late or not at all. It's usually Wi-Fi: a cable, or getting closer to the router, helps most."
+	}
+	"Warn Choke"
+	{
+		"#format"	"{1:d}"
+		"en"		"{olive}[Connection]{default} The server can't send you everything ({green}{1}%%{default} choke). Type {green}rate 30000{default} in the console, or use the settings file from the guide."
+	}
+	"Warn Ping"
+	{
+		"#format"	"{1:d}"
+		"en"		"{olive}[Connection]{default} Your ping is high ({green}{1} ms{default}): everything you do arrives late. Close downloads, streams or videos while you play."
+	}
+	"Guide"
+	{
+		"#format"	"{1:s}"
+		"en"		"{olive}[Connection]{default} Short guide: open {green}{1}{default} in your browser."
+	}
+	"Check Command"
+	{
+		"en"		"{olive}[Connection]{default} {green}!conexion{default} shows your numbers at any time."
+	}
+	"Your Net"
+	{
+		"#format"	"{1:d},{2:d},{3:d}"
+		"en"		"{olive}[Connection]{default} Ping {green}{1} ms{default}, packet loss {green}{2}%%{default}, choke {green}{3}%%{default}."
+	}
+	"All Good"
+	{
+		"en"		"{olive}[Connection]{default} Your connection looks fine."
+	}
+}
