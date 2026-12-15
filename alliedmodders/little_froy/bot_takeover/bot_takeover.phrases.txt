@@ -1,0 +1,23 @@
+"Phrases"
+{
+	"waiting"
+	{
+		"en"		"there is currently a free survivor bot available, observe this character to takeover"
+		"chi"		"当前有空闲的生还者机器人，旁观该角色以进行接管"
+	}
+	"can_takeover"
+	{
+		"en"		"press the \"Use\" button (default E) once to takeover the current observer character"
+		"chi"		"按一次\"使用\"键(默认E)接管当前旁观角色"
+	}
+	"done"
+	{
+		"en"		"character selected"
+		"chi"		"已选择接管角色"
+	}
+	"no_free_bot"
+	{
+		"en"		"currently, there are no free survivor bot available for takeover"
+		"chi"		"暂无可供接管的空闲角色"
+	}
+}
