@@ -1,0 +1,19 @@
+"Phrases"
+{
+	"waiting"
+	{
+		"es"		"Hay un bot superviviente libre: míralo (clic para cambiar de cámara) para tomarlo"
+	}
+	"can_takeover"
+	{
+		"es"		"Pulsa una vez Usar (E) para tomar a este bot"
+	}
+	"done"
+	{
+		"es"		"Bot elegido: confirma en la barra de abajo para tomar el control"
+	}
+	"no_free_bot"
+	{
+		"es"		"Ahora no hay ningún bot superviviente libre para tomar"
+	}
+}

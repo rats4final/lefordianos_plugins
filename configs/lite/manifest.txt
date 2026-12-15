@@ -244,6 +244,21 @@ sp   @repo/alliedmodders/JustMadMan/l4d2_who_vomit_me/l4d2_who_vomit_me.sp
 file @repo/alliedmodders/JustMadMan/l4d2_who_vomit_me/l4d2_who_vomit_me.phrases.txt addons/sourcemod/translations/l4d2_who_vomit_me.phrases.txt
 # BatoSaiX: survivor bots don't revive while a tank or special infected is near (settings: lefordianos/common.cfg).
 sp   @repo/alliedmodders/BatoSaiX/l4d2_sb_norevive/l4d2_sb_norevive.sp
+# Smarter survivor bots (owner's picks, 2026-12-15). Our fixed copies of the melee and medkit ones are under "Ours".
+# BatoSaiX: bots keep their gun out instead of drawing the pistol while it still has reserve ammo.
+sp   @repo/alliedmodders/BatoSaiX/l4d2_bot_no_auto_secondary/l4d2_bot_no_auto_secondary.sp
+# BatoSaiX: bots get out of (and don't walk into) acid and fire, dodge rocks and the charger, keep away from
+# the witch and don't regroup into a tank. Covers what Silvers' Push Away From Danger did, so that one isn't used.
+sp   @repo/alliedmodders/BatoSaiX/l4d2_sb_hazard_avoidance/l4d2_sb_hazard_avoidance.sp
+# Silvers: health below which bots use first aid (30) or pills/adrenaline (50). Patches the game with
+# SourceScramble (shipped above); its Windows gamedata matched the server's server.dll on 2026-12-15.
+sp   @repo/alliedmodders/SilverShot/l4d_bot_healing/l4d_bot_healing.sp
+# Zheldorg: an AI special infected hit on a ladder no longer gets its aim knocked and backs off the ladder.
+sp   @repo/alliedmodders/Zheldorg/l4d2_SI_bot_OnLadderGlitchFix/l4d2_SI_bot_OnLadderGlitchFix.sp
+# little_froy: a dead survivor watches a free survivor bot and presses Use (E) to take it, then confirms on the
+# game's takeover bar (bot_takeover_skip 0). A balance change chosen on purpose (owner 2026-12-15, for 3v3).
+sp   @repo/alliedmodders/little_froy/bot_takeover/bot_takeover.sp
+file @repo/alliedmodders/little_froy/bot_takeover/bot_takeover.phrases.txt addons/sourcemod/translations/bot_takeover.phrases.txt
 # Garphyield: fills the game's own "server rank" display (Valve's ranking is gone) from the players served. Decorative.
 sp   @repo/alliedmodders/Garphyield/L4D2_WorldWideRankTracker/L4D2_WorldWideRankTracker.sp
 # CyberZoio's 1.6.1 of Silvers' Lift Music: the game's jukebox songs in elevators and on the Swamp Fever ferry.
@@ -297,6 +312,11 @@ ours lef_weapon_spawns
 # Our Spanish copy of ZoneMod's l4d2_pickup: passed pills / a picked-up melee don't switch your gun.
 ours l4d2_pickup
 ours discord_server_status
+# Survivor bots (owner 2026-12-15): M60 (grenade launcher off by default); our fixed copies of MoRanYue's melee fix and
+# BatoSaiX's "no medkit with infected near" (ghost infected don't count).
+ours lef_bot_t3
+ours l4d2_bot_melee_fix
+ours l4d2_bot_medkit_threat_blocker
 # Christmas hats on survivors and specials (owner 2026-12-13; turn off after the holidays: l4d2_santahat_enable 0).
 # Our Spanish copy of CyberZoio's plugin. The hat model is sent to players by the server itself (sv_allowdownload).
 ours l4d2_santa_hats
