@@ -160,7 +160,7 @@ After moving a pin in `refs.txt`: run `upstream_diff.py` (port what changed, the
 - WSL machine with 16 GB shared with other work: check `free -g` before heavy runs.
   Builds here are light.
 
-## Where things stand (2026-12-13)
+## Where things stand (2026-12-15)
 
 The full dated story (what broke, what was tried, why each choice was made) is in
 [docs/HISTORY.md](docs/HISTORY.md): read it before revisiting an old decision. This is the short version.
@@ -180,7 +180,11 @@ message (`plugins/discord_server_status`, patched); the plugins' dynamic lights 
 every melee + riot shield on every map (`l4d2_melee_spawn_control`), lift music, damage restore, server rank, and
 Santa hats (`plugins/l4d2_santa_hats`, patched to Spanish; turn off in January with `l4d2_santahat_enable 0`), and `lef_crash_slots`
 (keeps a crashed regular's spot 5 minutes; untested with players). 2026-12-14, untested in game: `!marcar`
-(`l4d2_item_hint`), `lef_net_warn`, `lef_weapon_spawns` (balance change on purpose), `plugins/l4d2_pickup`, `l4d_versus_waitforfinalefix`. Patched copies of other people's plugins are listed in `tools/patched.txt`.
+(`l4d2_item_hint`), `lef_net_warn`, `lef_weapon_spawns` (balance change on purpose), `plugins/l4d2_pickup`, `l4d_versus_waitforfinalefix`. 2026-12-15, untested in game: survivor bot plugins from the owner's downloads
+(`l4d2_bot_no_auto_secondary`, `l4d2_sb_hazard_avoidance`, `l4d_bot_healing`, `l4d2_SI_bot_OnLadderGlitchFix`,
+`bot_takeover` (two steps, balance change on purpose), patched `plugins/l4d2_bot_melee_fix` and
+`plugins/l4d2_bot_medkit_threat_blocker`, our `lef_bot_t3`). Patched copies of other people's plugins from the
+reference repos are listed in `tools/patched.txt` (forum downloads keep their original in `alliedmodders/`).
 `lef_comeback_bonus` exists but is not in the package (a balance change nobody has chosen yet).
 
 **The owner's server.** Windows, on the owner's PC: `F:\L4D2SERVER2026\l4d2-server` (WSL `/mnt/f/...`),
@@ -213,7 +217,7 @@ its own short `AGENTS.md`): SourceMod/MetaMod, the lite package, and the server'
 - Route/saferoom changes on maps are decided in [docs/MAPS.md](docs/MAPS.md). DuckDNS (`dns-update.ps1`)
   is built but not in use (the owner postponed it).
 
-**Waiting on the owner:** survivor bot AI plugins, karma sound files, FastDL host.
+**Waiting on the owner:** karma sound files, FastDL host.
 
 **Still to verify with players:** crash recovery (`lef_match` 1.1.0; test steps in its README), votes and `!wait` with real people, the jockey "longer
 stagger" report, Crash Course c9m2 transition, Big Wat Night, the "bogus payload data" lobby error

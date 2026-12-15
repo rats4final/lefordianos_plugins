@@ -48,6 +48,7 @@ Every doc has a Spanish version next to it (`*.es.md`); the plugin picker is a s
 | [`lef_crash_slots`](plugins/lef_crash_slots/) | Keeps a crashed player's spot for 5 minutes, so nobody takes it while they restart the game. |
 | [`lef_net_warn`](plugins/lef_net_warn/) | Tells a player privately when their connection keeps losing packets, choking or lagging, with the fix and the guide; `!conexion`. |
 | [`lef_weapon_spawns`](plugins/lef_weapon_spawns/) | Same random guns in both halves; gentler odds between guns of the same kind (fewer AKs, more MP5s). |
+| [`lef_bot_t3`](plugins/lef_bot_t3/) | Survivor bots pick up the M60 (the grenade launcher is optional; the guns themselves stay vanilla). |
 | [`lef_map_cvars`](plugins/lef_map_cvars/) | Game settings for single maps, put back on the others (The Park: pills stay pills, no "medkit map"). |
 | [`lef_tanktime`](plugins/lef_tanktime/) | The Taaannnk!! mutation (mutation19) for versus: port of Merc1less' Tank!Time! with Left4DHooks; idle in other modes. |
 | [`lef_mode_plugins`](plugins/lef_mode_plugins/) | Turns plugins off while a game mode is on (versus tank/boss plugins in mutation19). |
@@ -60,6 +61,8 @@ Every doc has a Spanish version next to it (`*.es.md`); the plugin picker is a s
 | [`discord_server_status`](plugins/discord_server_status/) | Patched copy of Haze_of_dream's Discord status: one message with the map, players and score, in Spanish, the webhook kept out of git. |
 | [`l4d2_santa_hats`](plugins/l4d2_santa_hats/) | Patched copy of CyberZoio's Santa hats for the holidays: Spanish chat and menus instead of Portuguese |
 | [`l4d2_pickup`](plugins/l4d2_pickup/) | Patched copy of ZoneMod's pick-up changes: passed pills don't switch your gun (melee stays vanilla) |
+| [`l4d2_bot_melee_fix`](plugins/l4d2_bot_melee_fix/) | Patched copy of MoRanYue's bot melee fix: bots with a melee weapon use it on hordes and specials (distances fixed, never on a tank or boomer). |
+| [`l4d2_bot_medkit_threat_blocker`](plugins/l4d2_bot_medkit_threat_blocker/) | Patched copy of BatoSaiX's: bots don't take out the first aid kit with infected near (ghost infected don't count). |
 | [`l4d_thirdpersonshoulderblock`](plugins/l4d_thirdpersonshoulderblock/) | Patched copy of the competitive repo's third person block: tells the player why they were moved to spectators and how to come back. |
 
 ## Building

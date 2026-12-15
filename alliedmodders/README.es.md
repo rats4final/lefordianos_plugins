@@ -23,6 +23,11 @@ original se queda aquí, para poder compararlos siempre.
 | Garphyield | `L4D2_WorldWideRankTracker` | AlliedModders | — |
 | BatoSaiX | `l4d2_sb_norevive` (1.7.2) | AlliedModders | — |
 | Haze_of_dream | `discord_server_status` (1.0) | AlliedModders | [`discord_server_status`](../plugins/discord_server_status/README.es.md) |
+| BatoSaiX | `l4d2_bot_no_auto_secondary` (1.8.2), `l4d2_sb_hazard_avoidance` (2.13.1), `l4d2_bot_medkit_threat_blocker` (1.4.0) | AlliedModders | [`l4d2_bot_medkit_threat_blocker`](../plugins/l4d2_bot_medkit_threat_blocker/README.es.md) |
+| SilverShot | `l4d_bot_healing` (Bot Healing Values 2.4, con su gamedata) | AlliedModders | — |
+| Zheldorg | `l4d2_SI_bot_OnLadderGlitchFix` (0.6) | AlliedModders | — |
+| little_froy | `bot_takeover` (4.7, con sus frases; el español es nuestro) | AlliedModders | — |
+| MoRanYue | `l4d2_bot_melee_fix` (1.0, del `l4d2_sb_ai_improver` de Emana202) | AlliedModders | [`l4d2_bot_melee_fix`](../plugins/l4d2_bot_melee_fix/README.es.md) |
 
 Las versiones y enlaces al foro de cada uno están en [CREDITS.es.md](../CREDITS.es.md). No se guardan archivos compilados (`.smx`, `.so`, `.dll`).
 

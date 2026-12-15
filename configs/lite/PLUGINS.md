@@ -692,6 +692,45 @@ carpeta de repo); **AM** = `from_alliedmodders`. `dhooks` ya viene incluido en S
   *ES: votación para cambiar el modo de juego (coop, realismo, versus, mutaciones). Usa una votación
   por menú, no la pantalla de votación del juego. Combina bien con `gamemode-based_configs` (sección 5).*
 
+**Survivor bots (AlliedModders, owner's picks 2026-12-15) · Bots supervivientes (AlliedModders, elegidos por el dueño)**
+- [x] **AM** `l4d2_bot_no_auto_secondary` (BatoSaiX, 1.8.2): bots keep their gun out instead of drawing the
+      pistol while it still has reserve ammo.
+  *ES: los bots siguen con su arma en vez de sacar la pistola mientras le quedan balas de reserva.*
+- [x] **Our patched copy** `l4d2_bot_melee_fix` (MoRanYue, from Emana202's `l4d2_sb_ai_improver`): a bot with a
+      melee weapon uses it on hordes and specials. Our fix: distances were wrong (it barely did anything),
+      only visible living targets, never on a tank or boomer. One bot per team may pick up a melee weapon.
+  *ES: un bot con arma cuerpo a cuerpo la usa contra hordas y especiales. Nuestro arreglo: las distancias
+  estaban mal (casi no hacía nada), solo objetivos vivos y a la vista, nunca contra un tank o un boomer.
+  Un bot por equipo puede recoger un arma cuerpo a cuerpo.*
+- [x] **Our patched copy** `l4d2_bot_medkit_threat_blocker` (BatoSaiX, 1.4.0): bots don't take out the first aid
+      kit with visible infected near, and stop a heal if one shows up (the kit isn't used up). Our fix:
+      ghost infected don't count.
+  *ES: los bots no sacan el botiquín con infectados a la vista cerca, y cortan la curación si aparece uno
+  (el botiquín no se gasta). Nuestro arreglo: los fantasmas no cuentan.*
+- [x] **AM** `l4d_bot_healing` (Silvers, 2.4): bots use first aid below 30 health and pills/adrenaline below 50.
+      Patches the game through SourceScramble; Windows gamedata checked against the server's `server.dll`.
+  *ES: los bots usan el botiquín con menos de 30 de vida y pastillas/adrenalina con menos de 50.*
+- [x] **AM** `l4d2_sb_hazard_avoidance` (BatoSaiX, 2.13.1): bots get out of acid and fire and don't walk into it,
+      step away from where spit will land, don't revive someone lying in acid, dodge rocks and the charger,
+      keep away from the witch and don't regroup into a tank. Try first: watch that bots don't leave a
+      pinned teammate. Used instead of Silvers' Push Away From Danger (it covers that one).
+  *ES: los bots salen del ácido y del fuego y no entran, se apartan de donde va a caer el escupitajo, no
+  levantan a alguien tirado en ácido, esquivan rocas y al charger, se alejan de la witch y no se juntan
+  hacia un tank. A probar: que no abandonen a un compañero atrapado. Se usa en vez del Push Away From
+  Danger de Silvers (este ya lo cubre).*
+- [x] **AM** `l4d2_SI_bot_OnLadderGlitchFix` (Zheldorg, 0.6): an AI special infected hit on a ladder no longer
+      backs off and gets stuck there.
+  *ES: un infectado especial bot al que le disparan en una escalera ya no retrocede y se traba ahí.*
+- [x] **AM** `bot_takeover` (little_froy, 4.7): a dead survivor watches a free survivor bot, presses Use (E)
+      and confirms on the game's takeover bar to play as it. **Balance change chosen on purpose** (owner,
+      for 3v3 with a bot). Spanish phrases are ours.
+  *ES: un superviviente muerto mira a un bot libre, pulsa Usar (E) y confirma en la barra del juego para
+  jugar con él. **Cambio de balance elegido a propósito** (dueño, para 3v3 con un bot).*
+- [x] **Ours** `lef_bot_t3`: bots pick up the M60; the grenade launcher only with `lef_bot_t3_weapons 3` (marked tier 2, as in Silvers' Info
+      Editor; clip and damage stay vanilla). Not DeathChaos25's 2015 Bots Pickup T3s (heavy and buggy).
+  *ES: los bots recogen la M60; el lanzagranadas solo con `lef_bot_t3_weapons 3` (marcadas como nivel 2, como en el Info Editor de
+  Silvers; cargador y daño siguen como en vanilla).*
+
 **Looked at, not suggested · Revisados, no sugeridos**
 - Checked 2026-12-13, sent by the owner (details in IDEAS): `crash_slots` (steeg; keeps a crasher's slot,
   but kicks everyone while a slot is held unless `sv_maxplayers` is set, and only helps on a full server),

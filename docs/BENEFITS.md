@@ -102,7 +102,10 @@ Silvers. Some players will notice:
 - Pass pills with Reload; hittables glow while a tank is up; dead commons' ragdolls disappear.
 - **Santa hats** for the holidays (each player can take theirs off with `!gorro`).
 - The game's jukebox songs play in elevators and on the Swamp Fever ferry.
-- **Smarter survivor bots**: they don't go revive someone while a tank or a special infected is near.
+- **Smarter survivor bots**: they don't go revive someone while a tank or a special infected is near; they keep
+  their gun out instead of the pistol, use melee weapons on the horde, wait to heal until no infected are close
+  (first aid below 30 health, pills below 50), get out of fire and acid, dodge rocks, the charger and spit, keep
+  away from the witch, and pick up the M60. AI specials no longer get stuck on ladders.
 - **Server status on Discord**: one message with the map, who's playing and the score, while the server is on.
 - **Slow PC?** A guide at `/rendimiento` on the server's web page (net_graph, video options, an autoexec),
   and no extra dynamic lights from plugins.
@@ -143,6 +146,8 @@ Silvers. Some players will notice:
 These change vanilla, so they're listed honestly. Each can be turned off in `PLUGINS.md` or its config:
 - **Tank and witch chance**: tank 60%, witch 50% per map, the same for both teams (vanilla uses its own odds).
 - **Survivor bots**: take 15% less damage from infected players.
+- **Taking a bot after dying** (`bot_takeover`, for 3v3 with a bot): a dead survivor can watch the free bot, press
+  Use (E) and confirm to play as it. In vanilla versus the dead only watch.
 - **Every melee weapon on every map**, riot shield included (vanilla gives each campaign its own set).
 - **Gentler gun odds** (`lef_weapon_spawns`): random spots give fewer AKs and military snipers and more MP5,
   SG552, Scout and AWP, and a quarter of the "any tier 2" shotguns become rifles. The kind of gun on each spot

@@ -499,6 +499,113 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
   clips, infected ladders and exploit blocks; not the props or hittables (they change the maps' feel and
   balance).
 
+### From the AlliedModders plugin list (2026-12-14)
+
+The owner saved sourcemod.net's L4D plugin list (~1700 plugins, ~1000 updated since 2021). Only names and
+one-line descriptions were read, not the code: before adding any, the owner sends the `.sp` and we check
+Windows support, ZoneMod clashes and Spanish phrases. `p=` is the thread (`forums.alliedmods.net/showthread.php?p=`).
+WhatsApp announcements were looked at the same day: no webhook for groups (only Meta's paid Business API, or
+unofficial bots that risk a ban). A one-click `wa.me` link from `discord_news.py` would work; **not for now**.
+
+- [ ] **Fireworks Party** (Silvers, p=1441088): firework crates explode with real fireworks. Looks only; may
+  cost some FPS on the old laptops.
+- [x] **Smarter survivor bots** (the owner's open item). In versus, bots fill in when there are fewer than 8 of us.
+  **Done 2026-12-15** from the `.sp` files the owner downloaded (none tested in game yet; details in the CHANGELOG):
+  - MoRanYue's **Survivor Bot Melee Fix** (p=2845505) as our patched `l4d2_bot_melee_fix`: as sent it barely
+    worked (squared distances compared with plain numbers: targets only ~63 units away). Also fixed: dead and
+    hidden targets, melee on a tank or boomer, a VScript move order every tick.
+  - BatoSaiX's **no medkit with infected near** (p=2846697) as our patched `l4d2_bot_medkit_threat_blocker`
+    (ghost infected don't count) and **no switching to the secondary** (p=2844342, 1.8.2). little_froy's variant
+    of the latter (p=2845914) wasn't used: it forces the gun back every 0.1 s, which would undo the melee fix.
+  - Silvers' **Bot Healing Values** (p=2785360): Windows gamedata checked against the server's `server.dll`.
+  - Zheldorg's **Special Infected Bot On Ladder Glitch Fix** (p=2780716).
+  - BatoSaiX's **Survivor Bots Avoidance** (p=2845028, now `l4d2_sb_hazard_avoidance` 2.13.1). It also covers
+    fire and acid, so Silvers' **Push Away From Danger** is **not** used (owner, 2026-12-15: two plugins moving
+    the same bot would fight). Watch that bots don't leave a pinned teammate; if it misbehaves, swap in Silvers'.
+  - little_froy's **bot takeover** (p=2819160, 4.7): the button is Use (E) now (not Shift), and the owner chose
+    two steps (E, then the game's takeover bar; `bot_takeover_skip 0`). If the bar doesn't respond in versus,
+    `bot_takeover_skip 1`. Spanish phrases ours. Balance change chosen on purpose (3v3 with a bot).
+  - **M60 and grenade launcher**: our `lef_bot_t3` (default M60 only, owner 2026-12-15: no bots firing grenades
+    next to the team; `lef_bot_t3_weapons 3` adds the launcher) sets their weapon tier to 2 (the Info Editor trick a forum reply
+    suggested), nothing else. Not DeathChaos25's Bots Pickup T3s (p=2292165): BloodyBlade's 2026 copy only updated
+    the syntax and kept the bugs. Not the forum's full Info Editor config either: it also gave the grenade
+    launcher 5 shots and changed damage for humans.
+  - Also seen: MoRanYue's **No Camera Shake When Bots Shoot You** (p=2846057). Older, covered by the ones
+    above: Omixsat's Dynamic Tank / Witch Avoidance (2022), DingbatFlat's `sb_fix` (2021).
+  - *Bots better than a human* (a balance change against the infected team; not taken): BatoSaiX's
+    Instant Reaction Time, auto shove (also little_froy's), No Recoil, Triple Reserve Ammo; NoroHime's
+    Indomitable Bot; little_froy's damage-taken reduction.
+- [ ] **Give and take items with bots, pass grenades to teammates** (idea): Silvers' **Gear Transfer**
+  (p=1294082, updated 2026-06) does both: survivors hand over molotovs, pipe bombs, bile jars, kits, defibs
+  and ammo packs, and bots give and grab them by themselves. Its `.sp` is on Silvers' site, not in our
+  reference repos. Pills and adrenaline can already be passed in the game.
+- [ ] **AI tank** (what the three plugins do). In versus an AI tank only shows up when nobody on the infected
+  team takes it (a short infected team, or a human tank that lost control), so it matters little for us;
+  more for coop or party modes:
+  - BRU7US' **Smart AI Tank** (p=2711270, 2021): ignores a survivor on a mounted machine gun, goes for the
+    nearest survivor, doesn't let you melee its back; by cvar it can go after incapacitated or vomited
+    survivors (incapacitated ones only on Hard and Expert).
+  - Omixsat's **Tactical Tanks** (p=2789848, 2022): the AI tank uses jump attacks, haymakers (the big
+    overhead punch) and jumping haymakers, with percentages you set.
+  - cravenge's **Vigilant Tank Behavior** (p=2760493, 2021): the AI tank attacks right away instead of
+    standing idle until it sees someone (like on finales). TightyWhitey's Tank Auto Chase (2026) does the same.
+  - Related: blueblur's **Stucked Tank Teleport** (p=2828726): a stuck AI tank is moved near the survivors
+    instead of dying. We already have `smart_ai_rock` (AI tank rock throws).
+- [ ] **Game modes** found in the list (each would be its own mode, see "Gameplay ideas"):
+  - **Keep Playing** (Zazalng, p=2836097, v0.2): everyone starts as a survivor; whoever dies joins the
+    infected and hunts the rest. A party mode for friends; early version.
+  - **Murder** (p=2844335) and **Trouble in Terrorist Town** (p=2844983) (HaTs41, 2026-06): hidden-killer
+    and hidden-traitor games, like Garry's Mod. Far from L4D, just for a laugh.
+  - **PvP Modes** (Mezo123451A, p=2830005, 2026-08): team deathmatch and free-for-all between survivors.
+    The owner finds it interesting (2026-12-14).
+  - **Zombie Master** (gvazdas, p=2841702, preview): a player replaces the AI Director (coop and survival).
+  - **Survival Tank** (marcel1231, p=2812333): survival with tanks only.
+  - Scavenge: ScavengeRemixDS (scavenge on coop/versus maps), Scavenge Hardcore (alpha), Earendil's
+    Saferoom Lock: Scavenge (fill cans to open the saferoom).
+  - Helpers for "Big coop" / "Bigger versus": Lux's AutoTakeOver 5+ and Character_manager, gabuch2's HUD
+    Display Manager (5+ survivors), bullet28's Wrong Voice Owner Fix (repeated characters), lippnc's Extra
+    First Aid Kits 5+.
+  - **Plugins that change versus itself** (balance changes; the owner wants them as ideas, 2026-12-14), each
+    best as its own mode or a switch:
+    - PatPeter's **Finale Escape Bonus** (p=2847152, 2026-11): extra points for survivors who escape on a
+      versus finale, and it says whether the trailing team can still catch up.
+    - TightyWhitey's **"new director" set** (2026-06): the game's AI Director decides when hordes come, when
+      the tank and witch appear, which items spawn and how intense it gets. These plugins replace those
+      decisions with their own: **Horde Director** (hordes on timers and by progress, p=2841440), **Boss
+      Director** (p=2841442), **Item Director** (p=2844183), **Director Intensity 2.0** (p=2844182),
+      **Zero Interval** (no hordes or specials while survivors stand still, p=2841443). A different pace
+      from vanilla; made for coop first.
+    - **Zombie Character Select** (p=1118704): infected pick their class while a ghost (also in the Practice idea).
+    - eyal282's **Only Finale Frustration** (p=2777233): the tank only loses control from frustration on finales.
+  - Not usable: Versus Tank Rush and Mass Zombie are L4D1 only; Chaos Mod (2020) and Evil Random Events
+    (discontinued) are abandoned; RPG, shops and perks aren't vanilla.
+- [ ] **Mutant specials and tanks, for a crazy night** (a party mode, each its own mode; nothing chosen yet):
+  - Psyk0tik's **Mutant Tanks** (p=2555153, GitHub `Psykotikism/Mutant_Tanks`, updated 2026-12): every tank
+    gets a type with powers from a list of 30+ (fire, ice, teleport, clones, throwing commons...), picked by
+    config. Works in every game mode and can be limited to versus (`mt_gamemodetypes 2`), so a "mutant
+    tanks" mode is mostly config. The most complete and maintained of all.
+  - Silvers' **Mutant Zombies** (p=1623308, 2026-09): new uncommon commons (bomb, fire, ghost, mind, smoke,
+    spit, tesla).
+  - little_froy's **special infected enhances** (p=2837919, 2025): 7 small changes, one per special; e.g.
+    the boomer's explosion flings people, the charger explodes when it starts pounding, the hunter's attack
+    makes you bleed.
+  - Silvers' **Charger Actions** (p=2605254: jump while charging, throw survivors aside instead of
+    grabbing, ...) and **Charger Steering** (p=1656847: turn while charging); King_OXO's **Hunter Advanced
+    Jump** (p=2744447, several jumps); Silvers' **Jockey Auto Jump** (p=2653898); Marttt's **Spitter Extra
+    Projectiles** (p=2739386) and **SI Doors Use** (p=2774797, specials open doors); disawar1's **Special
+    Infected Slap/Shove** (p=2716362); Zheka1998's **Spitter Mines** (p=2847581, 2026-12: spit becomes mines).
+  - Tanks: edshot99's **Tank Splitting** (p=2832336); Silvers' **Tank Rock Bounces** / **Tank Rock Pops
+    Explosives** (p=2807009, p=2807008); Moun's **Tank Jump Earthquake** (p=2829549); King_OXO's Random Tank
+    Rock With Props (p=2757193); thaivanco123's **Last Boss Reworked** (p=2837644, special tank types, 2026).
+  - Witches: Lux's **Hellwitch** (p=2844826, 2026); Dragokas' DragoWitches (Witch Duplicator: kill one, get
+    two; Ghost witch; Walking witch).
+- **Also proposed the same day, waiting for the owner to pick** (fixes and notices): Jockey Ride Stuck Fix
+  (p=2756577), Heal Revive Exploit Fix (p=2521272), Marttt's Healing / Timed Button Distance Exploit Fix
+  (p=2796406, p=2796348), Choose Door Fix (p=2777016), Block bugpause (p=2846965), Car Alarm Announcer
+  (p=2847155), Who Left The Safe Area Announcer (p=2846950), Dragokas' chat Christmas tree on a finale win
+  (p=2744906). Ladder Server Crash Fix (p=2771026) only if that crash shows up. Common Infected Lagfix is
+  Linux only.
+
 ## Later
 
 - **Friendlier kicks for performance configs** (idea, 2026-11-08): `cl_survivor_light_enable 0`,
@@ -552,6 +659,10 @@ maps, same gameplay and Workshop add-ons ([wiki](https://left4dead.fandom.com/wi
 
 ## Done
 
+- **Smarter survivor bots** (2026-12-15, owner's picks from the AlliedModders list): `l4d2_bot_no_auto_secondary`,
+  `l4d2_bot_melee_fix` (patched: it barely worked as sent), `l4d2_bot_medkit_threat_blocker` (patched: ghosts),
+  `l4d_bot_healing`, `l4d2_sb_hazard_avoidance` (instead of Silvers' push away), `l4d2_SI_bot_OnLadderGlitchFix`,
+  `bot_takeover` (two steps; balance change on purpose) and our `lef_bot_t3`. Not yet tested in game.
 - **Marking, connection warnings, guns** (2026-12-14, from the brainstorm): `!marcar` (`l4d2_item_hint`, no
   marking special infected), `lef_net_warn`, `lef_weapon_spawns` (same guns in both halves, gentler odds:
   a balance change chosen on purpose), `l4d2_pickup` (patched, Spanish), `l4d_versus_waitforfinalefix`.

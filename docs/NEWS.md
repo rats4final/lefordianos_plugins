@@ -8,6 +8,14 @@ How it's written: one `## YYYY-MM-DD` section per update, newest on top, a few l
 (`tools/discord_news.py --dry-run` shows how it will look). Only the Spanish file
 ([NEWS.es.md](NEWS.es.md)) is posted; this English copy is for the repo.
 
+## 2026-12-15
+
+- **Smarter bots**: they no longer draw the pistol for no reason, use melee weapons on the horde, don't start healing with infected on top of them, and heal at better moments.
+- **Bots dodge**: they get out of fire and acid (and don't walk in), step away from where spit will land, dodge tank rocks and the charger, and keep away from the witch.
+- **Bots pick up the M60.**
+- **If you die and there's a bot left on your team, you can play as it**: while dead, look at the bot, press **E** and confirm on the bar below.
+- AI infected no longer get stuck backing off ladders when shot.
+
 ## 2026-12-14
 
 - **`!marcar`**: look at a gun, a medkit, a place or the witch and type `!marcar` (or Shift+E, or the "Look" vocalize): your team sees it glow and it shows in chat.

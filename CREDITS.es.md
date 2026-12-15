@@ -53,6 +53,13 @@ Guardados sin cambios en [`alliedmodders/`](alliedmodders/), una carpeta por aut
 | CyberZoio | L4D2 Santa Hats (`l4d2_santa_hats`) | 1.5.3 | [GitHub](https://github.com/CyberZoio/cyberzoio-l4d2-plugins-public) |
 | BatoSaiX | Survivor Bots - No Revive Under Threat (`l4d2_sb_norevive`) | 1.7.2 | AlliedModders (descargado el 2026-12-13) |
 | Haze_of_dream | Discord Server Status (`discord_server_status`) | 1.0 | AlliedModders (descargado el 2026-12-13) |
+| BatoSaiX | Prevent Survivor Bots from switching to their secondary (`l4d2_bot_no_auto_secondary`) | 1.8.2 | [p=2844342](https://forums.alliedmods.net/showthread.php?p=2844342) (descargado el 2026-12-15) |
+| BatoSaiX | Survivor Bots SI & Tank and Witch Avoidance (`l4d2_sb_hazard_avoidance`) | 2.13.1 | [p=2845028](https://forums.alliedmods.net/showthread.php?p=2845028) (descargado el 2026-12-15) |
+| BatoSaiX | Prevent Survivor Bots from switching to their Medkits (`l4d2_bot_medkit_threat_blocker`) | 1.4.0 | [p=2846697](https://forums.alliedmods.net/showthread.php?p=2846697) (descargado el 2026-12-15) |
+| SilverShot (Silvers) | Bot Healing Values (`l4d_bot_healing`) | 2.4 | [p=2785360](https://forums.alliedmods.net/showthread.php?p=2785360) |
+| Zheldorg | Special Infected Bot On Ladder Glitch Fix (`l4d2_SI_bot_OnLadderGlitchFix`) | 0.6 | [p=2780716](https://forums.alliedmods.net/showthread.php?p=2780716) |
+| little_froy | bot takeover (after death) (`bot_takeover`) | 4.7 | [p=2819160](https://forums.alliedmods.net/showthread.php?p=2819160) |
+| MoRanYue, del `l4d2_sb_ai_improver` de Emana202 | Survivor Bot Melee Fix (`l4d2_bot_melee_fix`) | 1.0 | [p=2845505](https://forums.alliedmods.net/showthread.php?p=2845505) (descargado el 2026-12-15) |
 | NoroHime | Announce Health (`l4d_announce_healer`) | 1.2.1 | [Perfil de Steam](https://steamcommunity.com/id/NoroHime/) |
 | SilverShot (Silvers) | Fire Glow (`l4d_fire_glow`) | 1.8 | [t=186617](https://forums.alliedmods.net/showthread.php?t=186617) |
 | SilverShot (Silvers) | Bots Ignore PipeBombs and Shoot (`l4d_pipebomb_ignore`) | 2.0 | [t=333464](https://forums.alliedmods.net/showthread.php?t=333464) |
@@ -88,6 +95,9 @@ Guardados sin cambios en [`alliedmodders/`](alliedmodders/), una carpeta por aut
 | `lef_net_warn` | Nada copiado; la idea viene del pedido de capturas de `net_graph` a los amigos |
 | `lef_weapon_spawns` | T1 Weapon Spawn Variety (`l4d2_weapon_spawn_variety`) de Sir: mismas armas en las dos mitades y lugares fijos de nivel 1 como grupos |
 | `l4d2_pickup` (parchado) | L4D2 Pick-up Changes de Sir y A1m` (repo competitivo) |
+| `l4d2_bot_melee_fix` (parchado) | Survivor Bot Melee Fix de MoRanYue, del `l4d2_sb_ai_improver` de Emana202 |
+| `l4d2_bot_medkit_threat_blocker` (parchado) | Prevent Survivor Bots from switching to their Medkits de BatoSaiX |
+| `lef_bot_t3` | El ajuste "Tier 2" del Weapons Info Editor de Silvers, sugerido en el hilo Bots Pickup T3s de DeathChaos25 |
 | `lef_tank_help` | Usa el pase de `l4d_tank_pass` de Harry Potter y las barras de control de `l4d_tank_control_eq` |
 | `lef_tanktime` | Port del Tank!Time! de Merc1less: sus reglas de juego, datos de mapas, cambios de mapas de Stripper y cambios de VScripts. Frases en español en parte de la traducción de Torpedo |
 

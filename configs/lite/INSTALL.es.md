@@ -115,6 +115,8 @@ cuáles son nuevos, y qué se registró justo antes de un crash.
 | Mensaje de estado en Discord (webhook, dirección para entrar) | `sm_discordstatus_webhook`, `sm_discordstatus_address` con `sm_cvar` en `cfg/secrets_server.cfg` (ver [su README](../../plugins/discord_server_status/README.es.md)) |
 | Gorros de Navidad (apagar después de las fiestas) | `sm_cvar l4d2_santahat_enable 0` en `cfg/lefordianos/custom.cfg` (ver [su README](../../plugins/l4d2_santa_hats/README.es.md)) |
 | Cuándo los bots no reviven (distancia a tank / especial / común / witch) | `l4d2_sbnorevive_*_range` en `cfg/lefordianos/common.cfg` |
+| Bots supervivientes: vida para botiquín / pastillas (`l4d_bot_healing_first` 30, `_pills` 50), cuerpo a cuerpo (`l4d2_bot_melee_fix_*`), botiquín con infectados cerca (`l4d2_bot_medkit_block_*`), esquivar peligros (`l4d2_sbavoid_*`), M60, y el lanzagranadas con `lef_bot_t3_weapons 3` | el `cfg/sourcemod/<plugin>.cfg` de cada plugin, o `sm_cvar` en `cfg/lefordianos/custom.cfg` |
+| Tomar un bot al morir: solo Usar (E) en vez de E + la barra del juego | `sm_cvar bot_takeover_skip 1` en `cfg/lefordianos/custom.cfg` |
 | Ajustes para mapas sueltos (The Park: las pastillas no se convierten en botiquines) | `addons/sourcemod/configs/lef_map_cvars.cfg` (`sm_mapcvars_reload`) |
 | Orden del menú `!admin` | `addons/sourcemod/configs/adminmenu_sorting.txt` |
 | Reducción de daño a bots (15%), avisos de ritmo/infectado guardado, panel de inicio y `!wait` | `cfg/sourcemod/lef_bot_protect.cfg`, `lef_game_hints.cfg`, `lef_round_start.cfg` |

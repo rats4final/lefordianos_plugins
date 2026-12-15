@@ -7,6 +7,34 @@ están en [IDEAS.es.md](IDEAS.es.md); lo que cada parte le da a los jugadores es
 [docs/BENEFITS.es.md](docs/BENEFITS.es.md).
 
 
+## 2026-12-15
+
+Bots supervivientes más listos: lo que eligió el dueño de la lista de plugins de AlliedModders (2026-12-14). Ninguno probado en partida todavía.
+
+- **`l4d2_bot_no_auto_secondary`** (BatoSaiX 1.8.2): los bots no sacan la pistola mientras su arma tiene balas de reserva.
+- **`l4d2_bot_melee_fix`** (nuestra copia parchada del 1.0 de MoRanYue, 1.0-lef1): los bots con arma cuerpo a cuerpo
+  la usan contra hordas y especiales. Arreglado: comparaba distancias al cuadrado con números normales (objetivos
+  solo a ~63 unidades, conteo de horda siempre 0), contaba comunes muertos y objetivos detrás de paredes, iba con
+  el cuerpo a cuerpo contra tank y boomer, y mandaba un `CommandABot` de VScript en cada tick por bot (ahora cada
+  0,3 s, y se cancela al terminar). `sb_max_team_melee_weapons` pasa a 1.
+- **`l4d2_bot_medkit_threat_blocker`** (nuestra copia parchada del 1.4.0 de BatoSaiX, 1.4.0-lef1): nada de botiquín
+  con infectados a la vista cerca; los infectados fantasma ya no cuentan (en versus bloquearían la curación casi siempre).
+- **`l4d_bot_healing`** (Silvers 2.4): los bots usan el botiquín con menos de 30 de vida y pastillas con menos de 50.
+  Parche de memoria con SourceScramble; su firma de Windows y los cuatro puntos del parche se comprobaron contra
+  el `server.dll` del servidor.
+- **`l4d2_sb_hazard_avoidance`** (BatoSaiX 2.13.1): ácido, fuego, donde cae el escupitajo, rocas, charger, witch, no
+  juntarse hacia un tank. Reemplaza el plan de agregar el `l4d_push_danger` de Silvers (este lo cubre; dos plugins
+  moviendo al mismo bot se pelearían).
+- **`l4d2_SI_bot_OnLadderGlitchFix`** (Zheldorg 0.6): los especiales bot a los que les disparan en una escalera no
+  pierden la mira ni retroceden.
+- **`bot_takeover`** (little_froy 4.7): un superviviente muerto mira a un bot libre, pulsa Usar (E) y confirma en la
+  barra del juego (`bot_takeover_skip 0`, elección del dueño). Cambio de balance a propósito. Frases en español nuestras.
+- **`lef_bot_t3`** (nuevo): los bots recogen la M60 poniendo su nivel de arma en 2 con Left4DHooks; el
+  lanzagranadas solo con `lef_bot_t3_weapons 3` (dueño: por defecto `1`, solo la M60); el nivel original vuelve al apagarlo o descargarlo. En vez del Bots Pickup
+  T3s de DeathChaos25 (2015; la versión de BloodyBlade solo cambió la sintaxis: revisa 2048 entidades cada 5 s y
+  mira el índice del arreglo en vez de la entidad) y de la config del Info Editor del foro (que también cambiaba
+  cargador y daño para los humanos).
+
 ## 2026-12-14
 
 - **`!marcar`** (`l4d2_item_hint` de Harry): marcar armas, objetos, lugares, la witch y compañeros con Shift+E,

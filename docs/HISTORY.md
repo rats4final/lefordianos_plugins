@@ -253,3 +253,17 @@ per gun, and the AK, SPAS, auto shotgun and military sniper dominate while the C
 exist. The plugin keeps the kind of gun the game chose on each spot (only which rifle, which sniper), because
 we don't know the game's own odds between kinds and forcing ours could have filled maps with snipers. Survivors
 can't mark special infected: it would be a 10-second wallhack.
+
+**2026-12-15.** The owner read sourcemod.net's L4D plugin list with me and picked the survivor bot plugins, then
+downloaded the `.sp` files (AlliedModders blocks scripted downloads, and the threads are too new for the
+Internet Archive). Reading the code changed three plans. MoRanYue's melee fix compared squared distances with
+plain numbers, so bots only reacted to infected about 63 units away: as sent it did almost nothing, so we carry
+a fixed copy. BatoSaiX's "no medkit with infected near" counted ghost infected, which in versus would have
+stopped bots from ever healing. The only "bots use T3 guns" plugin (2015, and a 2026 copy that only modernized
+the syntax) scans every entity every 5 seconds and has index bugs; a forum reply pointed at the Info Editor's
+"Tier 2" setting, but its suggested config also changed the grenade launcher's clip and damage for humans, so
+`lef_bot_t3` sets only the tier, through Left4DHooks. BatoSaiX's avoidance plugin turned out to cover fire and
+acid too, so Silvers' push-away plugin was dropped rather than have two plugins steer the same bot. Silvers'
+bot healing patches the game's code: its Windows signature and the four patch bytes were checked against the
+owner's `server.dll` before adding it. For the bot takeover the owner chose two steps (E, then the game's
+takeover bar) over one, so nobody takes a bot by accident.

@@ -6,6 +6,32 @@ What was built, by date. Details and reasons are
 in [IDEAS.md](IDEAS.md); what each part gives players is in [docs/BENEFITS.md](docs/BENEFITS.md).
 
 
+## 2026-12-15
+
+Smarter survivor bots: the owner's picks from the AlliedModders plugin list (2026-12-14). None tested in game yet.
+
+- **`l4d2_bot_no_auto_secondary`** (BatoSaiX 1.8.2): bots don't draw the pistol while their gun has reserve ammo.
+- **`l4d2_bot_melee_fix`** (our patched copy of MoRanYue's 1.0, 1.0-lef1): bots with a melee weapon use it on
+  hordes and specials. Fixed: distances compared squared against plain numbers (targets only ~63 units away, horde
+  count always 0), dead commons counted, targets behind walls, tank/boomer as melee targets, a VScript
+  `CommandABot` sent every tick per bot (now every 0.3 s, and cancelled when the approach ends).
+  `sb_max_team_melee_weapons` becomes 1.
+- **`l4d2_bot_medkit_threat_blocker`** (our patched copy of BatoSaiX's 1.4.0, 1.4.0-lef1): no first aid kit with
+  visible infected near; ghost infected no longer count (in versus they would block healing almost always).
+- **`l4d_bot_healing`** (Silvers 2.4): bots use first aid below 30 health and pills below 50. SourceScramble
+  memory patch; its Windows signature and the four patch spots were checked against the server's `server.dll`.
+- **`l4d2_sb_hazard_avoidance`** (BatoSaiX 2.13.1): acid, fire, spit landing spots, rocks, charger, witch, no
+  regrouping into a tank. Replaces the plan to add Silvers' `l4d_push_danger` (it covers it; two plugins
+  steering the same bot would fight).
+- **`l4d2_SI_bot_OnLadderGlitchFix`** (Zheldorg 0.6): AI specials hit on a ladder keep their aim and don't back off.
+- **`bot_takeover`** (little_froy 4.7): a dead survivor watches a free bot, presses Use (E) and confirms on the
+  takeover bar (`bot_takeover_skip 0`, owner's choice). Balance change on purpose. Spanish phrases ours.
+- **`lef_bot_t3`** (new): bots pick up the M60 by setting its weapon tier to 2 with Left4DHooks; the grenade
+  launcher only with `lef_bot_t3_weapons 3` (owner: default `1`, M60 only); the original tier comes back when turned off or unloaded. Instead of
+  DeathChaos25's Bots Pickup T3s (2015; BloodyBlade's update only changed the syntax: scans 2048 entities every
+  5 s, checks the array index instead of the entity) and of the Info Editor config from the forum (which also
+  changed clip and damage for humans).
+
 ## 2026-12-14
 
 - **`!marcar`** (Harry's `l4d2_item_hint`): mark guns, items, places, the witch and teammates with Shift+E, the

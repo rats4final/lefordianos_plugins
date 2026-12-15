@@ -108,7 +108,11 @@ Silvers. Algunas que los jugadores van a notar:
   comunes desaparecen.
 - **Gorros de Santa** por las fiestas (cada uno puede quitarse el suyo con `!gorro`).
 - Las canciones de la rocola del juego suenan en los ascensores y en el ferry de Swamp Fever.
-- **Bots más listos**: no van a revivir a nadie si hay un tank o un infectado especial cerca.
+- **Bots más listos**: no van a revivir a nadie si hay un tank o un infectado especial cerca; siguen con su
+  arma en vez de la pistola, usan el arma cuerpo a cuerpo contra la horda, esperan a que no haya infectados
+  cerca para curarse (botiquín con menos de 30 de vida, pastillas con menos de 50), salen del fuego y del
+  ácido, esquivan rocas, al charger y el escupitajo, se alejan de la witch y recogen la M60.
+  Los especiales bot ya no se traban en las escaleras.
 - **Estado del servidor en Discord**: un mensaje con el mapa, quién juega y el puntaje, mientras está prendido.
 - **¿PC lenta?** Una guía en `/rendimiento` en la página del servidor (net_graph, opciones de video, un
   autoexec), y sin luces dinámicas extra de plugins.
@@ -156,6 +160,8 @@ su config:
 - **Probabilidad de tank y witch**: tank 60%, witch 50% por mapa, igual para los dos equipos (vanilla usa sus propias
   probabilidades).
 - **Bots sobrevivientes**: reciben 15% menos daño de los jugadores infectados.
+- **Tomar un bot al morir** (`bot_takeover`, para 3v3 con un bot): un superviviente muerto puede mirar al bot
+  libre, pulsar Usar (E) y confirmar para jugar con él. En el versus vanilla los muertos solo miran.
 - **Todas las armas cuerpo a cuerpo en todos los mapas**, con el escudo antidisturbios (en vanilla cada
   campaña tiene las suyas).
 - **Probabilidades de armas más parejas** (`lef_weapon_spawns`): los lugares al azar dan menos AK y

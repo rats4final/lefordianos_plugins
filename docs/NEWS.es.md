@@ -8,6 +8,14 @@ líneas que empiezan con `-`. `tools/update_server.py` publica las secciones nue
 actualización que pasó la prueba (`tools/discord_news.py --dry-run` muestra cómo se verá). La
 versión en inglés ([NEWS.md](NEWS.md)) es solo para el repo y no se publica.
 
+## 2026-12-15
+
+- **Bots más listos**: ya no sacan la pistola sin necesidad, usan el arma cuerpo a cuerpo contra la horda, no se ponen a curarse con infectados encima y se curan con mejor criterio.
+- **Los bots esquivan**: salen del fuego y del ácido (y no se meten), se apartan de donde va a caer el escupitajo, esquivan las rocas del tank y al charger, y no se acercan a la witch.
+- **Los bots recogen la M60.**
+- **Si te matan y queda un bot en tu equipo, puedes jugar con él**: mientras estás muerto, mira al bot, pulsa **E** y confirma en la barra de abajo.
+- Los infectados bot ya no se traban retrocediendo en las escaleras cuando les disparan.
+
 ## 2026-12-14
 
 - **`!marcar`**: mira un arma, un botiquín, un lugar o a la witch y escribe `!marcar` (o Shift+E, o el comando de voz "Mira"): tu equipo lo ve brillar y sale en el chat.

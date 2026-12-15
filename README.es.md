@@ -48,6 +48,7 @@ Cada documento tiene su versión en español al lado (`*.es.md`); el selector de
 | [`lef_crash_slots`](plugins/lef_crash_slots/README.es.md) | Guarda 5 minutos el lugar de quien crasheó, para que nadie se lo quite mientras vuelve a abrir el juego. |
 | [`lef_net_warn`](plugins/lef_net_warn/README.es.md) | Le avisa en privado a un jugador cuando su conexión sigue perdiendo datos, con choke o con lag, con el arreglo y la guía; `!conexion`. |
 | [`lef_weapon_spawns`](plugins/lef_weapon_spawns/README.es.md) | Las mismas armas al azar en las dos mitades; probabilidades más parejas entre armas del mismo tipo (menos AK, más MP5). |
+| [`lef_bot_t3`](plugins/lef_bot_t3/README.es.md) | Los bots supervivientes recogen la M60 (el lanzagranadas es opcional; las armas siguen como en vanilla). |
 | [`lef_map_cvars`](plugins/lef_map_cvars/README.es.md) | Ajustes del juego para mapas sueltos, que vuelven en los demás (The Park: las pastillas se quedan como pastillas, sin "mapa de los botiquines"). |
 | [`lef_tanktime`](plugins/lef_tanktime/README.es.md) | La mutación Taaannnk!! (mutation19) en versus: port del Tank!Time! de Merc1less con Left4DHooks; no hace nada en otros modos. |
 | [`lef_mode_plugins`](plugins/lef_mode_plugins/README.es.md) | Apaga plugins mientras un modo de juego está activo (los de tank/jefes de versus en mutation19). |
@@ -60,6 +61,8 @@ Cada documento tiene su versión en español al lado (`*.es.md`); el selector de
 | [`discord_server_status`](plugins/discord_server_status/README.es.md) | Copia parchada del estado en Discord de Haze_of_dream: un mensaje con el mapa, los jugadores y el puntaje, en español, sin el webhook en git. |
 | [`l4d2_santa_hats`](plugins/l4d2_santa_hats/README.es.md) | Copia parchada de los gorros de Santa de CyberZoio para las fiestas: chat y menús en español en vez de portugués |
 | [`l4d2_pickup`](plugins/l4d2_pickup/README.es.md) | Copia parchada de los cambios al recoger de ZoneMod: las pastillas que te pasan no te cambian el arma (el cuerpo a cuerpo sigue como en vanilla) |
+| [`l4d2_bot_melee_fix`](plugins/l4d2_bot_melee_fix/README.es.md) | Copia parchada del arreglo de cuerpo a cuerpo de MoRanYue: los bots con arma cuerpo a cuerpo la usan contra hordas y especiales (distancias arregladas, nunca contra un tank o un boomer). |
+| [`l4d2_bot_medkit_threat_blocker`](plugins/l4d2_bot_medkit_threat_blocker/README.es.md) | Copia parchada de la de BatoSaiX: los bots no sacan el botiquín con infectados cerca (los fantasmas no cuentan). |
 | [`l4d_thirdpersonshoulderblock`](plugins/l4d_thirdpersonshoulderblock/README.es.md) | Copia parchada del bloqueo de tercera persona del repo competitivo: le dice al jugador por qué lo pasaron a espectadores y cómo volver. |
 
 ## Compilar

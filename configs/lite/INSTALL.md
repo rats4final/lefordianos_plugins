@@ -114,6 +114,8 @@ are new, and what was logged right before a crash.
 | Discord status message (webhook, address to connect) | `sm_discordstatus_webhook`, `sm_discordstatus_address` with `sm_cvar` in `cfg/secrets_server.cfg` (see [its README](../../plugins/discord_server_status/README.md)) |
 | Christmas hats on/off (turn off after the holidays) | `sm_cvar l4d2_santahat_enable 0` in `cfg/lefordianos/custom.cfg` (see [its README](../../plugins/l4d2_santa_hats/README.md)) |
 | When bots don't revive (tank / special / common / witch distance) | `l4d2_sbnorevive_*_range` in `cfg/lefordianos/common.cfg` |
+| Survivor bots: health for first aid / pills (`l4d_bot_healing_first` 30, `_pills` 50), melee (`l4d2_bot_melee_fix_*`), medkit with infected near (`l4d2_bot_medkit_block_*`), avoidance (`l4d2_sbavoid_*`), M60, plus the grenade launcher with `lef_bot_t3_weapons 3` | each plugin's `cfg/sourcemod/<plugin>.cfg`, or `sm_cvar` in `cfg/lefordianos/custom.cfg` |
+| Taking a bot after dying: one press of Use (E) instead of E + the takeover bar | `sm_cvar bot_takeover_skip 1` in `cfg/lefordianos/custom.cfg` |
 | Settings for single maps (The Park: pills aren't turned into kits) | `addons/sourcemod/configs/lef_map_cvars.cfg` (`sm_mapcvars_reload`) |
 | Order of the `!admin` menu | `addons/sourcemod/configs/adminmenu_sorting.txt` |
 | Bot damage reduction (15%), pace/holding warnings, start panel and `!wait` | `cfg/sourcemod/lef_bot_protect.cfg`, `lef_game_hints.cfg`, `lef_round_start.cfg` |

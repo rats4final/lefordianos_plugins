@@ -23,6 +23,11 @@ the original stays here, so we can always compare against it.
 | Garphyield | `L4D2_WorldWideRankTracker` | AlliedModders | — |
 | BatoSaiX | `l4d2_sb_norevive` (1.7.2) | AlliedModders | — |
 | Haze_of_dream | `discord_server_status` (1.0) | AlliedModders | [`discord_server_status`](../plugins/discord_server_status/) |
+| BatoSaiX | `l4d2_bot_no_auto_secondary` (1.8.2), `l4d2_sb_hazard_avoidance` (2.13.1), `l4d2_bot_medkit_threat_blocker` (1.4.0) | AlliedModders | [`l4d2_bot_medkit_threat_blocker`](../plugins/l4d2_bot_medkit_threat_blocker/) |
+| SilverShot | `l4d_bot_healing` (Bot Healing Values 2.4, with its gamedata) | AlliedModders | — |
+| Zheldorg | `l4d2_SI_bot_OnLadderGlitchFix` (0.6) | AlliedModders | — |
+| little_froy | `bot_takeover` (4.7, with its phrases; Spanish is ours) | AlliedModders | — |
+| MoRanYue | `l4d2_bot_melee_fix` (1.0, from Emana202's `l4d2_sb_ai_improver`) | AlliedModders | [`l4d2_bot_melee_fix`](../plugins/l4d2_bot_melee_fix/) |
 
 Versions and forum links for each one are in [CREDITS.md](../CREDITS.md). Compiled files (`.smx`, `.so`, `.dll`) are not kept.
 

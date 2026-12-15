@@ -553,6 +553,122 @@ Qué significa para nosotros:
   trabarse, las escaleras de infectados y los bloqueos de trampas; no los objetos ni los autos (cambian la
   sensación y el balance de los mapas).
 
+### De la lista de plugins de AlliedModders (2026-12-14)
+
+El dueño guardó la lista de plugins de L4D de sourcemod.net (~1700 plugins, ~1000 actualizados desde 2021). Solo
+se leyeron los nombres y la descripción de una línea, no el código: antes de agregar alguno, el dueño manda el
+`.sp` y revisamos que funcione en Windows, que no choque con ZoneMod y las frases en español. `p=` es el hilo
+(`forums.alliedmods.net/showthread.php?p=`). Ese día también se vieron los anuncios por WhatsApp: no hay webhook
+para grupos (solo la API de pago de Meta, o bots no oficiales que arriesgan un bloqueo del número). Serviría un
+enlace `wa.me` de un clic desde `discord_news.py`; **no por ahora**.
+
+- [ ] **Fireworks Party** (Silvers, p=1441088): las cajas de fuegos artificiales explotan con fuegos de
+  verdad. Solo es visual; puede costar algo de FPS en las laptops viejas.
+- [x] **Bots supervivientes más listos** (el pendiente del dueño). En versus, los bots llenan los lugares cuando
+  somos menos de 8.
+  **Hecho 2026-12-15** con los `.sp` que bajó el dueño (ninguno probado en partida todavía; detalles en el CHANGELOG):
+  - **Survivor Bot Melee Fix** de MoRanYue (p=2845505) como nuestro `l4d2_bot_melee_fix` parchado: tal como vino
+    casi no funcionaba (comparaba distancias al cuadrado con números normales: objetivos solo a ~63 unidades).
+    También arreglado: objetivos muertos y ocultos, cuerpo a cuerpo contra tank o boomer, una orden de movimiento
+    de VScript en cada tick.
+  - De BatoSaiX, **no sacar el botiquín con infectados cerca** (p=2846697) como nuestro
+    `l4d2_bot_medkit_threat_blocker` parchado (los fantasmas no cuentan) y **no cambiar a la pistola** (p=2844342,
+    1.8.2). La variante de little_froy de este último (p=2845914) no se usó: fuerza el arma de vuelta cada 0,1 s, y
+    eso desharía el arreglo del cuerpo a cuerpo.
+  - **Bot Healing Values** de Silvers (p=2785360): su gamedata de Windows se comprobó contra el `server.dll` del servidor.
+  - **Special Infected Bot On Ladder Glitch Fix** de Zheldorg (p=2780716).
+  - **Survivor Bots Avoidance** de BatoSaiX (p=2845028, ahora `l4d2_sb_hazard_avoidance` 2.13.1). También cubre el
+    fuego y el ácido, así que el **Push Away From Danger** de Silvers **no** se usa (dueño, 2026-12-15: dos plugins
+    moviendo al mismo bot se pelearían). Fijarse que los bots no abandonen a un compañero atrapado; si se porta
+    mal, cambiarlo por el de Silvers.
+  - **bot takeover** de little_froy (p=2819160, 4.7): ahora la tecla es Usar (E), no Shift, y el dueño eligió dos
+    pasos (E y luego la barra del juego; `bot_takeover_skip 0`). Si la barra no responde en versus,
+    `bot_takeover_skip 1`. Frases en español nuestras. Cambio de balance elegido a propósito (3v3 con un bot).
+  - **M60 y lanzagranadas**: nuestro `lef_bot_t3` (por defecto solo la M60, dueño 2026-12-15: nada de bots
+    disparando granadas al lado del equipo; `lef_bot_t3_weapons 3` suma el lanzagranadas) pone su nivel de arma en 2 (el truco del Info Editor que sugirió
+    una respuesta del foro), nada más. No el Bots Pickup T3s de DeathChaos25 (p=2292165): la copia de 2026 de
+    BloodyBlade solo actualizó la sintaxis y dejó los errores. Tampoco la config completa del Info Editor del foro:
+    también le daba 5 tiros al lanzagranadas y cambiaba el daño para los humanos.
+  - También visto: **No Camera Shake When Bots Shoot You** de MoRanYue (p=2846057). Más viejos, cubiertos por los
+    de arriba: Dynamic Tank / Witch Avoidance de Omixsat (2022), `sb_fix` de DingbatFlat (2021).
+  - *Bots mejores que un humano* (un cambio de balance contra el equipo infectado; no se toman): de BatoSaiX,
+    Instant Reaction Time, empujón automático (también el de little_froy), No Recoil, Triple Reserve Ammo;
+    Indomitable Bot de NoroHime; la reducción de daño de little_froy.
+- [ ] **Dar y quitar objetos a los bots, pasar granadas a los compañeros** (idea): **Gear Transfer** de Silvers
+  (p=1294082, actualizado 2026-06) hace las dos cosas: los supervivientes se pasan molotovs, pipe bombs, bilis,
+  botiquines, desfibriladores y paquetes de munición, y los bots los dan y los toman solos. Su `.sp` está en la
+  página de Silvers, no en nuestros repos de referencia. Las pastillas y la adrenalina ya se pueden pasar en el juego.
+- [ ] **Tank IA** (qué hacen los tres plugins). En versus un tank IA solo aparece cuando nadie del equipo
+  infectado lo toma (faltan infectados, o un tank humano perdió el control), así que nos importa poco; más para
+  coop o modos de fiesta:
+  - **Smart AI Tank** de BRU7US (p=2711270, 2021): ignora al que está en una ametralladora fija, va por el
+    superviviente más cercano, no deja que le peguen por la espalda con melee; por cvar puede ir por los caídos o
+    los vomitados (a los caídos solo en Avanzado y Experto).
+  - **Tactical Tanks** de Omixsat (p=2789848, 2022): el tank IA usa ataques con salto, haymakers (el golpe grande
+    por arriba) y haymakers con salto, con porcentajes que uno elige.
+  - **Vigilant Tank Behavior** de cravenge (p=2760493, 2021): el tank IA ataca enseguida en vez de quedarse quieto
+    hasta ver a alguien (como en los finales). Tank Auto Chase de TightyWhitey (2026) hace lo mismo.
+  - Relacionado: **Stucked Tank Teleport** de blueblur (p=2828726): un tank IA trabado se mueve cerca de los
+    supervivientes en vez de morir. Ya tenemos `smart_ai_rock` (las rocas del tank IA).
+- [ ] **Modos de juego** encontrados en la lista (cada uno sería su propio modo, ver "Ideas de gameplay"):
+  - **Keep Playing** (Zazalng, p=2836097, v0.2): todos empiezan como supervivientes; el que muere pasa a los
+    infectados y caza al resto. Un modo de fiesta para amigos; versión temprana.
+  - **Murder** (p=2844335) y **Trouble in Terrorist Town** (p=2844983) (HaTs41, 2026-06): juegos de asesino
+    oculto y traidor oculto, como en Garry's Mod. Lejos de L4D, solo para reírse.
+  - **PvP Modes** (Mezo123451A, p=2830005, 2026-08): todos contra todos y por equipos entre supervivientes.
+    Al dueño le parece interesante (2026-12-14).
+  - **Zombie Master** (gvazdas, p=2841702, vista previa): un jugador reemplaza al Director de la IA (coop y
+    supervivencia).
+  - **Survival Tank** (marcel1231, p=2812333): supervivencia solo con tanks.
+  - Scavenge: ScavengeRemixDS (scavenge en mapas de coop/versus), Scavenge Hardcore (alfa), Saferoom Lock:
+    Scavenge de Earendil (llenar bidones para abrir el saferoom).
+  - Ayudas para "Coop grande" / "Versus más grande": AutoTakeOver 5+ y Character_manager de Lux, HUD Display
+    Manager de gabuch2 (5+ supervivientes), Wrong Voice Owner Fix de bullet28 (personajes repetidos), Extra
+    First Aid Kits 5+ de lippnc.
+  - **Plugins que cambian el versus mismo** (cambios de balance; el dueño los quiere como ideas, 2026-12-14),
+    mejor cada uno como su propio modo o un interruptor:
+    - **Finale Escape Bonus** de PatPeter (p=2847152, 2026-11): puntos extra para los supervivientes que escapan
+      en un final de versus, y dice si el equipo que va perdiendo todavía puede alcanzar.
+    - **El set de "director nuevo"** de TightyWhitey (2026-06): el Director de la IA del juego decide cuándo
+      vienen las hordas, cuándo aparecen el tank y la witch, qué objetos salen y qué tan intenso se pone. Estos
+      plugins reemplazan esas decisiones por las suyas: **Horde Director** (hordas por tiempo y por avance,
+      p=2841440), **Boss Director** (p=2841442), **Item Director** (p=2844183), **Director Intensity 2.0**
+      (p=2844182), **Zero Interval** (sin hordas ni especiales mientras los supervivientes no avanzan,
+      p=2841443). Un ritmo distinto al vanilla; hechos primero para coop.
+    - **Zombie Character Select** (p=1118704): los infectados eligen su clase siendo fantasma (también en la idea
+      de Práctica).
+    - **Only Finale Frustration** de eyal282 (p=2777233): el tank solo pierde el control por frustración en los finales.
+  - No sirven: Versus Tank Rush y Mass Zombie son solo de L4D1; Chaos Mod (2020) y Evil Random Events
+    (discontinuado) están abandonados; RPG, tiendas y perks no son vanilla.
+- [ ] **Especiales y tanks mutantes, para una noche loca** (un modo de fiesta, cada uno su propio modo; nada
+  elegido todavía):
+  - **Mutant Tanks** de Psyk0tik (p=2555153, GitHub `Psykotikism/Mutant_Tanks`, actualizado 2026-12): cada tank
+    recibe un tipo con poderes de una lista de más de 30 (fuego, hielo, teletransporte, clones, lanzar
+    comunes...), elegidos por config. Funciona en todos los modos y se puede limitar a versus
+    (`mt_gamemodetypes 2`), así que un modo "tanks mutantes" es casi solo config. El más completo y mantenido.
+  - **Mutant Zombies** de Silvers (p=1623308, 2026-09): comunes poco comunes nuevos (bomba, fuego, fantasma,
+    mente, humo, ácido, tesla).
+  - **special infected enhances** de little_froy (p=2837919, 2025): 7 cambios chicos, uno por especial; p. ej.
+    la explosión del boomer lanza a la gente, el charger explota cuando empieza a golpear, el ataque del hunter
+    te hace sangrar.
+  - **Charger Actions** de Silvers (p=2605254: saltar mientras carga, tirar a los supervivientes a un lado en
+    vez de agarrarlos, ...) y **Charger Steering** (p=1656847: girar mientras carga); **Hunter Advanced Jump** de
+    King_OXO (p=2744447, varios saltos); **Jockey Auto Jump** de Silvers (p=2653898); **Spitter Extra
+    Projectiles** (p=2739386) y **SI Doors Use** (p=2774797, los especiales abren puertas) de Marttt; **Special
+    Infected Slap/Shove** de disawar1 (p=2716362); **Spitter Mines** de Zheka1998 (p=2847581, 2026-12: el
+    escupitajo se vuelve minas).
+  - Tanks: **Tank Splitting** de edshot99 (p=2832336); **Tank Rock Bounces** / **Tank Rock Pops Explosives** de
+    Silvers (p=2807009, p=2807008); **Tank Jump Earthquake** de Moun (p=2829549); Random Tank Rock With Props de
+    King_OXO (p=2757193); **Last Boss Reworked** de thaivanco123 (p=2837644, tipos especiales de tank, 2026).
+  - Witches: **Hellwitch** de Lux (p=2844826, 2026); DragoWitches de Dragokas (Witch Duplicator: matas una,
+    salen dos; Ghost witch; Walking witch).
+- **También propuestos ese día, esperando que el dueño elija** (arreglos y avisos): Jockey Ride Stuck Fix
+  (p=2756577), Heal Revive Exploit Fix (p=2521272), Healing / Timed Button Distance Exploit Fix de Marttt
+  (p=2796406, p=2796348), Choose Door Fix (p=2777016), Block bugpause (p=2846965), Car Alarm Announcer
+  (p=2847155), Who Left The Safe Area Announcer (p=2846950), el arbolito de Navidad en el chat al ganar un
+  final de Dragokas (p=2744906). Ladder Server Crash Fix (p=2771026) solo si aparece ese crash. Common
+  Infected Lagfix es solo para Linux.
+
 ## Más adelante
 
 - **Expulsiones más amables para configs de rendimiento** (idea, 2026-11-08): `cl_survivor_light_enable 0`,
@@ -607,6 +723,11 @@ Qué significa para nosotros:
 
 ## Hecho
 
+- **Bots supervivientes más listos** (2026-12-15, elegidos por el dueño de la lista de AlliedModders):
+  `l4d2_bot_no_auto_secondary`, `l4d2_bot_melee_fix` (parchado: tal como vino casi no funcionaba),
+  `l4d2_bot_medkit_threat_blocker` (parchado: fantasmas), `l4d_bot_healing`, `l4d2_sb_hazard_avoidance` (en vez
+  del de Silvers que empuja), `l4d2_SI_bot_OnLadderGlitchFix`, `bot_takeover` (dos pasos; cambio de balance a
+  propósito) y nuestro `lef_bot_t3`. Todavía no probado en partida.
 - **Marcar, avisos de conexión, armas** (2026-12-14, de la lluvia de ideas): `!marcar` (`l4d2_item_hint`, sin
   marcar infectados especiales), `lef_net_warn`, `lef_weapon_spawns` (mismas armas en las dos mitades,
   probabilidades más parejas: cambio de balance elegido a propósito), `l4d2_pickup` (parchado, en español),
